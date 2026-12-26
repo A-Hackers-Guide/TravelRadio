@@ -81,15 +81,19 @@ final class StationsModel {
     // MARK: Loading
 
     func handleMove(_ loc: CLLocation, settings: AppSettings) {
-        updateDistances(from: loc.coordinate)
-        guard customPlace == nil, settings.autoRefresh else { return }
-        if let last = lastFetchLocation {
-            if loc.distance(from: last) / 1000 >= settings.autoRefreshKm { refresh(at: loc.coordinate, settings: settings) }
-        } else if lastFetch == nil || Date().timeIntervalSince(lastFetch!) > 1800 || origin.map({ Geo.distanceKm($0, loc.coordinate) > 5 }) ?? true {
+        guard customPlace == nil else { return }
+        let fetchedFrom = lastFetchLocation ?? origin.map { CLLocation(latitude: $0.latitude, longitude: $0.longitude) }
+        let movedKm = fetchedFrom.map { loc.distance(from: $0) / 1000 } ?? .infinity
+        let stale = lastFetch.map { Date().timeIntervalSince($0) > 1800 } ?? true
+        let farFromData = movedKm > settings.radiusKm / 3
+        if stations.isEmpty || farFromData || (settings.autoRefresh && (movedKm >= settings.autoRefreshKm || (lastFetchLocation == nil && stale))) {
             refresh(at: loc.coordinate, settings: settings)
         } else {
-            lastFetchLocation = loc
-            Task { await self.reverseGeocode(loc.coordinate) }
+            updateDistances(from: loc.coordinate)
+            if lastFetchLocation == nil {
+                lastFetchLocation = fetchedFrom
+                Task { await self.reverseGeocode(loc.coordinate) }
+            }
         }
     }
 
@@ -155,6 +159,18 @@ final class StationsModel {
                 stations[i].hdStreams = result.hd[stations[i].id] ?? []
                 stations[i].streamChecked = true
             }
+            // TuneIn's local list fills gaps (matched by band + frequency, nearest tower wins).
+            let tunein = await ExtraSources.tuneInLocal(lat: coord.latitude, lon: coord.longitude)
+            for item in tunein {
+                let candidates = stations.indices.filter {
+                    stations[$0].stream == nil && stations[$0].band.isAM == (item.band == .am)
+                        && abs(stations[$0].frequency - item.frequency) < (item.band == .am ? 1 : 0.05)
+                }
+                guard let i = candidates.min(by: { stations[$0].distanceKm < stations[$1].distanceKm }) else { continue }
+                stations[i].stream = StreamInfo(url: "tunein:\(item.guideID)", name: item.name, homepage: nil, favicon: item.image,
+                                                tags: [item.genre, item.subtext].compactMap { $0 }, codec: item.format?.uppercased(),
+                                                bitrate: item.bitrate, language: nil, uuid: nil, hls: false, votes: nil)
+            }
             var online = result.unmatchedOnline
             if list.isEmpty || settings.showOnlineNearby {
                 // Outside North America the FCC has nothing, so lean on geotagged streams.
@@ -183,7 +199,7 @@ final class StationsModel {
 
     /// Second pass: search by call sign for the closest stations still missing a stream.
     private func deepMatchMissing() async {
-        let missing = stations.filter { $0.stream == nil && $0.band != .translator && $0.signalBars > 0 }.prefix(40)
+        let missing = stations.filter { $0.stream == nil && $0.band != .translator && $0.signalBars > 0 }.prefix(80)
         await withTaskGroup(of: (String, StreamInfo?, [StreamInfo]).self) { group in
             var it = missing.makeIterator()
             var running = 0
@@ -192,7 +208,7 @@ final class StationsModel {
                 group.addTask { let r = await StreamService.shared.deepMatch(st); return (st.id, r.0, r.1) }
                 return true
             }
-            while running < 4, addNext() { running += 1 }
+            while running < 6, addNext() { running += 1 }
             for await (id, main, hd) in group {
                 if Task.isCancelled { break }
                 if let i = stations.firstIndex(where: { $0.id == id }) {

@@ -231,8 +231,54 @@ actor StreamService {
         }
         let hits = list.filter { Self.tokens($0.name + " " + ($0.homepage ?? "").replacingOccurrences(of: ".", with: " ")).contains(call) }
         let hd = hits.filter { Self.hdNumber($0.name) != nil }.map(\.stream)
-        let main = hits.filter { Self.hdNumber($0.name) == nil }.max { ($0.votes ?? 0) < ($1.votes ?? 0) }?.stream
+        var main = hits.filter { Self.hdNumber($0.name) == nil }
+            .filter { rb in
+                // Same call letters on the other band (WSB-AM vs WSB-FM) — prefer the matching frequency if named.
+                let toks = Self.tokens(rb.name)
+                let other = st.band.isAM ? toks.contains("FM") : toks.contains("AM")
+                return !other || toks.contains(Self.freqKey(st))
+            }
+            .max { ($0.votes ?? 0) < ($1.votes ?? 0) }?.stream
+        if main == nil { main = await ExtraSources.iHeart(for: st) }
+        if main == nil { main = await probeTriton(st) }
         return (main, hd)
+    }
+
+    // MARK: StreamTheWorld probing
+
+    private final class NoRedirect: NSObject, URLSessionTaskDelegate {
+        func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                        newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+            completionHandler(nil)
+        }
+    }
+
+    private lazy var probeSession: URLSession = {
+        let c = URLSessionConfiguration.ephemeral
+        c.timeoutIntervalForRequest = 8
+        return URLSession(configuration: c, delegate: NoRedirect(), delegateQueue: nil)
+    }()
+    private var probeCache: [String: StreamInfo?] = [:]
+
+    /// Many US stations stream from StreamTheWorld under predictable mount names (WIXVFM, WSBAM…).
+    func probeTriton(_ st: Station) async -> StreamInfo? {
+        let call = st.baseCall
+        guard call.range(of: "^[KWC][A-Z]{2,3}$", options: .regularExpression) != nil else { return nil }
+        if let c = probeCache[call + st.band.rawValue] { return c }
+        let mounts = st.band == .am ? ["\(call)AM", call] : ["\(call)FM", "\(call)FMAAC", call]
+        var found: StreamInfo?
+        for m in mounts {
+            guard let u = URL(string: "https://playerservices.streamtheworld.com/api/livestream-redirect/\(m).mp3") else { continue }
+            var req = URLRequest(url: u)
+            req.httpMethod = "HEAD"
+            if let (_, resp) = try? await probeSession.data(for: req), let code = (resp as? HTTPURLResponse)?.statusCode, code == 302 || code == 200 {
+                found = StreamInfo(url: u.absoluteString, name: "\(st.callSign) \(st.dialLabel)", homepage: nil, favicon: nil,
+                                   tags: [], codec: "MP3", bitrate: nil, language: nil, uuid: nil, hls: false, votes: nil)
+                break
+            }
+        }
+        probeCache[call + st.band.rawValue] = found
+        return found
     }
 
     // MARK: Networks / sister streams

@@ -41,6 +41,8 @@ final class RadioPlayer: NSObject {
     private var sleepTask: Task<Void, Never>?
     private var stallRetries = 0
     private var listenTimer: Timer?
+    private var feedTask: Task<Void, Never>?
+    private var resolvedURL: String?
 
     var isPlaying: Bool { state == .playing || state == .loading }
     var title: String { stream?.name.isEmpty == false && stream?.name != station?.callSign ? stream!.name : (station?.callSign ?? "") }
@@ -89,11 +91,20 @@ final class RadioPlayer: NSObject {
     private func start(_ s: StreamInfo) async {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, policy: .longFormAudio)
         try? AVAudioSession.sharedInstance().setActive(true)
-        guard let url = await Self.resolvePlaylist(s.url) else {
+        var raw = s.url
+        if raw.hasPrefix("tunein:") {
+            guard let r = await ExtraSources.resolveTuneIn(String(raw.dropFirst(7))) else {
+                state = .failed("TuneIn didn't return a stream for this station.")
+                return
+            }
+            raw = r
+        }
+        guard let url = await Self.resolvePlaylist(raw) else {
             state = .failed("That stream address doesn't work.")
             return
         }
         guard stream == s else { return } // user switched meanwhile
+        resolvedURL = url.absoluteString
         teardown()
         let asset = AVURLAsset(url: url, options: ["AVURLAssetHTTPHeaderFieldsKey": ["Icy-MetaData": "1", "User-Agent": "TravelRadio/1.0"]])
         let item = AVPlayerItem(asset: asset)
@@ -129,6 +140,21 @@ final class RadioPlayer: NSObject {
         NotificationCenter.default.addObserver(self, selector: #selector(itemStalled(_:)), name: .AVPlayerItemFailedToPlayToEndTime, object: item)
         p.play()
         updateNowPlayingInfo()
+        startFeedPolling(for: s)
+    }
+
+    /// Poll an out-of-band now-playing feed when the stream itself is silent about songs.
+    private func startFeedPolling(for s: StreamInfo) {
+        feedTask?.cancel()
+        guard let mount = NowPlayingFeeds.tritonMount(for: resolvedURL ?? s.url) else { return }
+        feedTask = Task { [weak self] in
+            while !Task.isCancelled {
+                if let t = await NowPlayingFeeds.tritonNowPlaying(mount: mount) {
+                    await MainActor.run { if self?.stream == s { self?.receivedTitle(t) } }
+                }
+                try? await Task.sleep(nanoseconds: 20_000_000_000)
+            }
+        }
     }
 
     @objc private func itemStalled(_ n: Notification) {
@@ -170,6 +196,7 @@ final class RadioPlayer: NSObject {
     }
 
     private func teardown() {
+        feedTask?.cancel()
         player?.pause()
         statusObs = nil
         timeControlObs = nil
@@ -343,14 +370,35 @@ extension RadioPlayer: AVPlayerItemMetadataOutputPushDelegate {
     nonisolated func metadataOutput(_ output: AVPlayerItemMetadataOutput, didOutputTimedMetadataGroups groups: [AVTimedMetadataGroup], from track: AVPlayerItemTrack?) {
         let items = groups.flatMap(\.items)
         Task {
-            var title: String?
+            var streamTitle: String?, title: String?, artist: String?, other: String?
             for item in items {
-                if let v = try? await item.load(.stringValue), !v.isEmpty {
-                    let key = (item.identifier?.rawValue ?? "").lowercased()
-                    if key.contains("streamtitle") || key.contains("title") || title == nil { title = v }
-                }
+                guard let v = try? await item.load(.stringValue), !v.isEmpty else { continue }
+                let id = (item.identifier?.rawValue ?? "").lowercased()
+                let common = item.commonKey
+                if id.contains("streamtitle") || id.contains("icy") { streamTitle = v }
+                else if common == .commonKeyTitle || id.contains("tit2") || id.hasSuffix("/title") { title = v }
+                else if common == .commonKeyArtist || id.contains("tpe1") || id.hasSuffix("/artist") { artist = v }
+                else if other == nil, !id.contains("priv"), !id.contains("url"), !id.contains("tlen") { other = v }
             }
-            if let title { await MainActor.run { self.receivedTitle(title) } }
+            var result: String?
+            if let streamTitle { result = streamTitle }
+            else if let title, let artist, !artist.isEmpty { result = "\(artist) - \(title)" }
+            else if let title { result = title }
+            else { result = other }
+            // iHeart-style "title=\"Song\",artist=\"Artist\"" payloads
+            if let r = result, r.contains("title=\""), let t = Self.field("title", in: r) {
+                let a = Self.field("artist", in: r) ?? ""
+                result = a.isEmpty ? t : "\(a) - \(t)"
+            }
+            if let result { await MainActor.run { self.receivedTitle(result) } }
         }
+    }
+
+    nonisolated static func field(_ name: String, in s: String) -> String? {
+        guard let r = s.range(of: "\(name)=\"") else { return nil }
+        let rest = s[r.upperBound...]
+        guard let end = rest.firstIndex(of: "\"") else { return nil }
+        let v = String(rest[..<end]).trimmingCharacters(in: .whitespaces)
+        return v.isEmpty ? nil : v
     }
 }

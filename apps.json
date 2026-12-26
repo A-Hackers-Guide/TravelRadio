@@ -1,0 +1,39 @@
+{
+  "name": "TravelRadio",
+  "identifier": "com.ahackersguide.travelradio.source",
+  "subtitle": "Every AM & FM station around you",
+  "description": "Official source for TravelRadio.",
+  "iconURL": "https://raw.githubusercontent.com/A-Hackers-Guide/TravelRadio/main/docs/icon.png",
+  "website": "https://github.com/A-Hackers-Guide/TravelRadio",
+  "tintColor": "#F28C28",
+  "apps": [
+    {
+      "name": "TravelRadio",
+      "bundleIdentifier": "com.ahackersguide.travelradio",
+      "developerName": "A-Hackers-Guide",
+      "subtitle": "Every AM & FM station around you",
+      "localizedDescription": "TravelRadio finds every licensed AM, FM, low-power FM and translator station around you using the FCC database, shows its call sign, frequency, power, tower location, coverage and more, and tunes it in over the internet. HD Radio subchannels, sister streams (like K-LOVE Christmas), song info with album art and music videos, a car-radio dial, playlists, Wrapped, and road-trip auto refresh.",
+      "iconURL": "https://raw.githubusercontent.com/A-Hackers-Guide/TravelRadio/main/docs/icon.png",
+      "tintColor": "#F28C28",
+      "category": "entertainment",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "localizedDescription": "First release: FCC station finder for every AM/FM station near you, streams from Radio Browser, TuneIn, iHeart and StreamTheWorld, HD subchannels, sister streams, song info with album art and music videos, car-radio dial, map, playlists, Wrapped, Liquid Glass, Mac app.",
+          "downloadURL": "https://github.com/A-Hackers-Guide/TravelRadio/releases/download/v1.0.0/TravelRadio.ipa",
+          "size": 2259451,
+          "minOSVersion": "26.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocationWhenInUseUsageDescription": "TravelRadio uses your location to find the AM and FM stations broadcasting around you."
+        }
+      }
+    }
+  ],
+  "news": []
+}

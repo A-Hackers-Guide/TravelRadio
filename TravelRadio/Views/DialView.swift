@@ -9,7 +9,7 @@ struct DialView: View {
     @State private var position: Int?
     @State private var autoPlay = true
     @State private var settleTask: Task<Void, Never>?
-    @State private var showScan = false
+    @State private var userTuned = false
 
     private var steps: [Double] {
         am ? stride(from: 530.0, through: 1700.0, by: 10).map { $0 }
@@ -56,10 +56,11 @@ struct DialView: View {
                 }
             }
             .onAppear { if position == nil { position = initialIndex() } }
-            .onChange(of: am) { _, _ in position = initialIndex() }
+            .onChange(of: am) { _, _ in userTuned = false; position = initialIndex() }
+            .simultaneousGesture(DragGesture(minimumDistance: 5).onChanged { _ in userTuned = true })
             .onChange(of: position) { _, _ in
                 settleTask?.cancel()
-                guard autoPlay else { return }
+                guard autoPlay, userTuned else { return }
                 settleTask = Task {
                     try? await Task.sleep(nanoseconds: 700_000_000)
                     guard !Task.isCancelled, let st = stationsHere.first(where: { $0.stream != nil }), player.station?.id != st.id else { return }
@@ -180,6 +181,7 @@ struct DialView: View {
 
     /// Seek like a car radio: jump to the next frequency that has a receivable station.
     private func seek(_ dir: Int) {
+        userTuned = true
         guard let p = position else { return }
         var i = p + dir
         while i >= 0 && i < steps.count {

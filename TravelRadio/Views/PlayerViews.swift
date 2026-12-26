@@ -135,9 +135,9 @@ struct NowPlayingView: View {
             .shadow(color: .black.opacity(0.4), radius: player.state == .playing ? 30 : 10, y: 16)
             .animation(.spring(response: 0.5, dampingFraction: 0.65), value: player.state)
             .padding(.top, 10)
-            .overlay(alignment: .bottom) {
-                if player.state == .playing { LiveVisualizer().frame(height: 26).offset(y: 22) }
-            }
+        LiveVisualizer().frame(height: 26)
+            .opacity(player.state == .playing ? 1 : 0)
+            .animation(.easeInOut, value: player.state)
     }
 
     private func titles(_ st: Station) -> some View {
@@ -199,11 +199,11 @@ struct NowPlayingView: View {
     }
 
     private func extras(_ st: Station) -> some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 8) {
             Button { store.toggleFavorite(st) } label: {
                 Image(systemName: store.isFavorite(st) ? "star.fill" : "star")
                     .symbolEffect(.bounce, value: store.isFavorite(st))
-                    .frame(width: 44, height: 44)
+                    .frame(width: 38, height: 38)
             }
             .buttonStyle(.glass).buttonBorderShape(.circle)
 
@@ -217,27 +217,27 @@ struct NowPlayingView: View {
                     Image(systemName: player.sleepEnd == nil ? "moon.zzz" : "moon.zzz.fill")
                     if let end = player.sleepEnd { Text(end, style: .timer).monospacedDigit().font(.caption) }
                 }
-                .frame(minWidth: 44, minHeight: 44)
+                .frame(minWidth: 38, minHeight: 38)
                 .padding(.horizontal, player.sleepEnd == nil ? 0 : 8)
             }
             .buttonStyle(.glass)
 
             AirPlayButton(tint: .white)
-                .frame(width: 44, height: 44)
+                .frame(width: 38, height: 38)
                 .glassEffect(.regular.interactive(), in: .circle)
 
             ShareLink(item: player.nowPlaying.map { "🎶 \($0) on \(st.callSign) \(st.dialLabel) — via TravelRadio" } ?? shareText(st)) {
-                Image(systemName: "square.and.arrow.up").frame(width: 44, height: 44)
+                Image(systemName: "square.and.arrow.up").frame(width: 38, height: 38)
             }
             .buttonStyle(.glass).buttonBorderShape(.circle)
 
             if let song = currentSong {
                 AddToPlaylistMenu(song: song) {
-                    Image(systemName: "text.badge.plus").frame(width: 44, height: 44)
+                    Image(systemName: "text.badge.plus").frame(width: 38, height: 38)
                 }
                 .buttonStyle(.glass).buttonBorderShape(.circle)
                 OpenInMenu(song: song)
-                    .frame(width: 44, height: 44)
+                    .frame(width: 38, height: 38)
                     .glassEffect(.regular.interactive(), in: .circle)
             }
         }
