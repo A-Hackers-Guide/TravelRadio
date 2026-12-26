@@ -19,6 +19,16 @@
       "screenshotURLs": [],
       "versions": [
         {
+          "version": "1.2.1",
+          "date": "2026-12-26",
+          "localizedDescription": "Fixes the missing Studio tab icon.",
+          "downloadURL": "https://github.com/A-Hackers-Guide/TravelRadio/releases/download/v1.2.1/TravelRadio.ipa",
+          "buildVersion": "4",
+          "size": 2855197,
+          "sha256": "0211c81697c13b3347e11c3b88ff8406d55d22da912d8648e6616f4eee17b9ac",
+          "minOSVersion": "26.0"
+        },
+        {
           "version": "1.2.0",
           "date": "2026-12-26",
           "localizedDescription": "Scan button: plays a few seconds of each station like a car radio, tap Stop here to keep one. Coming up ahead: while driving, see which stations you'll reach and when. Siri & Shortcuts: \"Play WSIX on TravelRadio\", \"Scan stations\", \"What's playing\", \"Stop\". Wake to Radio alarms (iPhone). Smarter updates: one tap through the app you installed with (SideHub, SideStore, AltStore, LiveContainer), a backup before every update, and a What's New screen after.",

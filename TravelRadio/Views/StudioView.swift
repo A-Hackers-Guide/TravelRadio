@@ -36,7 +36,7 @@ struct StudioView: View {
             List {
                 Section {
                     VStack(alignment: .leading, spacing: 8) {
-                        Label("Radio Generator", systemImage: "wand.and.waves").font(.title3.weight(.bold))
+                        Label("Radio Generator", systemImage: "wand.and.sparkles").font(.title3.weight(.bold))
                         Text("Pair a playlist with a station. While you listen (or just keep the app open), TravelRadio studies the station: how many songs it plays between breaks, how long breaks run, and when it IDs itself. It keeps only short station IDs, jingles and DJ breaks, compresses them, throws the music away, and then plays your playlist the way that station would.")
                             .font(.subheadline).foregroundStyle(.secondary)
                     }

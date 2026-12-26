@@ -97,7 +97,7 @@ struct RootView: View {
             Tab("Dial", systemImage: "dial.medium", value: .dial) {
                 DialView()
             }
-            Tab("Studio", systemImage: "wand.and.waves", value: .studio) {
+            Tab("Studio", systemImage: "wand.and.sparkles", value: .studio) {
                 StudioView()
             }
             Tab("Library", systemImage: "star", value: .favorites) {

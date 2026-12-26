@@ -55,7 +55,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         recT.tabImage = UIImage(systemName: "clock")
 
         let genItems = GeneratorEngine.shared.profiles.map { p -> CPListItem in
-            let i = CPListItem(text: p.name, detailText: "Styled after \(p.station.callSign)", image: UIImage(systemName: "wand.and.waves"))
+            let i = CPListItem(text: p.name, detailText: "Styled after \(p.station.callSign)", image: UIImage(systemName: "wand.and.sparkles"))
             i.handler = { [weak self] _, done in
                 Task { @MainActor in
                     _ = GeneratedStationPlayer.shared.run(p, offlineOnly: false)
@@ -66,7 +66,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
             return i
         }
         let genT = CPListTemplate(title: "Studio", sections: [CPListSection(items: genItems)])
-        genT.tabImage = UIImage(systemName: "wand.and.waves")
+        genT.tabImage = UIImage(systemName: "wand.and.sparkles")
         genT.emptyViewTitleVariants = ["Make a generated station in the Studio tab"]
         return [nearbyT, favT, recT, genT]
     }

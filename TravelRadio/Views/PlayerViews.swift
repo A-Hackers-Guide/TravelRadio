@@ -50,7 +50,7 @@ struct MiniPlayer: View {
             .padding(.horizontal, 14)
         } else if let p = gen.profile, let item = gen.current {
             HStack(spacing: 10) {
-                Image(systemName: item.kind == .imaging ? "megaphone.fill" : "wand.and.waves")
+                Image(systemName: item.kind == .imaging ? "megaphone.fill" : "wand.and.sparkles")
                     .font(.title3).foregroundStyle(.purple).frame(width: 30)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(item.title).font(.subheadline.weight(.semibold)).lineLimit(1)
