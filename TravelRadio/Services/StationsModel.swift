@@ -38,7 +38,8 @@ final class StationsModel {
 
     init() {
         if let d = try? Data(contentsOf: Self.cacheURL), let c = try? JSONDecoder().decode(Cache.self, from: d) {
-            stations = c.stations
+            // Older caches can hold permits for stations that were never built.
+            stations = c.stations.filter { !(($0.status ?? "") == "CP" && ($0.callSign.hasPrefix("FM ") || $0.callSign.hasPrefix("AM "))) }
             onlineNearby = c.online
             origin = .init(latitude: c.lat, longitude: c.lon)
             placeName = c.place
@@ -189,7 +190,8 @@ final class StationsModel {
             guard !Task.isCancelled else { return }
             for i in stations.indices {
                 stations[i].stream = result.main[stations[i].id]
-                stations[i].hdStreams = result.hd[stations[i].id] ?? []
+                // Keep what we knew until the HD pass below runs again, so playing stations don't lose them.
+                stations[i].hdStreams = result.hd[stations[i].id] ?? stations[i].hdStreams
                 stations[i].streamChecked = true
             }
             // TuneIn's local list fills gaps (matched by band + frequency, nearest tower wins).
@@ -204,6 +206,19 @@ final class StationsModel {
                                                 tags: [item.genre, item.subtext].compactMap { $0 }, codec: item.format?.uppercased(),
                                                 bitrate: item.bitrate, language: nil, uuid: nil, hls: false, votes: nil)
             }
+            // HD2/HD3… channels that Radio Browser doesn't list.
+            let city = placeName.components(separatedBy: ",").first?.trimmingCharacters(in: .whitespaces) ?? ""
+            let extraHD = await ExtraSources.hdChannels(city: city == "Locating…" ? "" : city, tunein: tunein)
+            for (call, subs) in extraHD {
+                let idx = stations.indices.filter { stations[$0].baseCall == call && stations[$0].band.isFMFamily && stations[$0].band != .translator }
+                guard let i = idx.min(by: { stations[$0].distanceKm < stations[$1].distanceKm }) else { continue }
+                for sub in subs {
+                    let n = StreamService.hdNumber(sub.name)
+                    if !stations[i].hdStreams.contains(where: { StreamService.hdNumber($0.name) == n }) { stations[i].hdStreams.append(sub) }
+                }
+                stations[i].hdStreams.sort { (StreamService.hdNumber($0.name) ?? 9) < (StreamService.hdNumber($1.name) ?? 9) }
+            }
+            if let id = RadioPlayer.shared.station?.id, let st = stations.first(where: { $0.id == id }) { RadioPlayer.shared.refreshStationInfo(st) }
             var online = result.unmatchedOnline
             if list.isEmpty || settings.showOnlineNearby {
                 // Outside North America the FCC has nothing, so lean on geotagged streams.

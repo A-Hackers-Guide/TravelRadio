@@ -19,6 +19,16 @@
       "screenshotURLs": [],
       "versions": [
         {
+          "version": "1.4.1",
+          "date": "2026-12-26",
+          "localizedDescription": "Bug fixes: HD2/HD3 channels now found from iHeart and TuneIn (Nashville went from 0 to 5). Unbuilt stations (FCC permits with no call sign) no longer show up. The Search box is always visible. Ad markers like \"preroll\" no longer show as songs, and old ones are cleaned from your history. HD buttons have cleaner names and no longer vanish when the station list refreshes.",
+          "downloadURL": "https://github.com/A-Hackers-Guide/TravelRadio/releases/download/v1.4.1/TravelRadio.ipa",
+          "buildVersion": "9",
+          "size": 3006659,
+          "sha256": "e5e3094ac573c1292eefaf09387008c6476c581e8b15a9444f2db64655929c5c",
+          "minOSVersion": "26.0"
+        },
+        {
           "version": "1.4.0",
           "date": "2026-12-26",
           "localizedDescription": "Over-the-air TV (Library): every digital, Class A, low-power, translator and analog TV station near you from the FCC, with the channel your TV shows, the real channel, VHF/UHF band, power, owner, signal estimate, antenna tips and which way to point your antenna.",

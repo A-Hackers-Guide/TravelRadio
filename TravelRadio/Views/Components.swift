@@ -190,7 +190,7 @@ struct StationRow: View {
                 Button("Play", systemImage: "play.fill") { player.play(station) }
             }
             ForEach(station.hdStreams, id: \.url) { hd in
-                Button("Play \(hd.name)", systemImage: "dot.radiowaves.left.and.right") { player.play(station, stream: hd) }
+                Button("Play \(StreamService.hdLabel(hd))", systemImage: "dot.radiowaves.left.and.right") { player.play(station, stream: hd) }
             }
             ShareLink(item: shareText(station))
         }

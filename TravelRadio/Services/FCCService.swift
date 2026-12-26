@@ -169,6 +169,8 @@ struct FCCService {
         var result: [Station] = []
         for (_, rows) in groups {
             let best = rows.map { statusRank($0.status ?? "") }.min() ?? 9
+            // A construction permit with no call sign is a station that hasn't been built yet.
+            if best >= statusRank("CP"), let c = rows.first?.callSign, c.hasPrefix("FM ") || c.hasPrefix("AM ") { continue }
             let current = rows.filter { statusRank($0.status ?? "") == best }
             guard var main = current.first(where: { ($0.hours ?? "").uppercased() == "UNL" })
                     ?? current.first(where: { ($0.hours ?? "").uppercased() == "DAY" })

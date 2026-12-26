@@ -396,12 +396,22 @@ final class RadioPlayer: NSObject {
     }
 
     private func loadHistory() {
-        if let d = try? Data(contentsOf: Self.historyURL), let h = try? JSONDecoder().decode([HeardSong].self, from: d) { songHistory = h }
+        if let d = try? Data(contentsOf: Self.historyURL), let h = try? JSONDecoder().decode([HeardSong].self, from: d) {
+            // Drop ad markers and other non-songs saved by older versions.
+            songHistory = h.filter { SongInfoService.looksLikeSong($0.title) }
+        }
     }
 
     private func saveHistory() {
         try? FileManager.default.createDirectory(at: Self.historyURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? JSONEncoder().encode(songHistory).write(to: Self.historyURL)
+    }
+
+    /// The station list learned more about the station that's playing (HD channels, a stream).
+    func refreshStationInfo(_ st: Station) {
+        guard station?.id == st.id else { return }
+        station?.hdStreams = st.hdStreams
+        if station?.stream == nil { station?.stream = st.stream }
     }
 
     func clearHistory() { songHistory = []; saveHistory() }

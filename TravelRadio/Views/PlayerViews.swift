@@ -331,7 +331,7 @@ struct NowPlayingView: View {
                     chip(main.name.isEmpty ? "Main" : "Main", active: player.stream?.url == main.url) { player.play(st, stream: main) }
                 }
                 ForEach(st.hdStreams, id: \.url) { hd in
-                    chip("HD\(StreamService.hdNumber(hd.name) ?? 2) · \(hd.name)", active: player.stream?.url == hd.url) { player.play(st, stream: hd) }
+                    chip(StreamService.hdLabel(hd), active: player.stream?.url == hd.url) { player.play(st, stream: hd) }
                 }
                 if let s = player.stream, s.url != st.stream?.url, !st.hdStreams.contains(s) {
                     chip(s.name, active: true) {}

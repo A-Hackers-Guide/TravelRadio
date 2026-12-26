@@ -133,6 +133,15 @@ actor StreamService {
         return nil
     }
 
+    /// "HD2 · Classical 90.3" from names like "WPLN-HD2 · Classical 90.3 WPLN".
+    nonisolated static func hdLabel(_ s: StreamInfo) -> String {
+        let n = hdNumber(s.name) ?? 2
+        var rest = s.name.replacingOccurrences(of: #"\b[KWC][A-Z]{2,3}(-FM)?[ -]?HD\d\b"#, with: "", options: [.regularExpression, .caseInsensitive])
+            .replacingOccurrences(of: #"\bHD ?\d\b"#, with: "", options: [.regularExpression, .caseInsensitive])
+        rest = rest.trimmingCharacters(in: CharacterSet(charactersIn: " ·-|–"))
+        return rest.isEmpty ? "HD\(n)" : "HD\(n) · \(rest)"
+    }
+
     nonisolated static func freqKey(_ st: Station) -> String {
         st.band == .am ? String(Int(st.frequency)) : String(format: "%.1f", st.frequency)
     }

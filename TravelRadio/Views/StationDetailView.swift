@@ -127,7 +127,7 @@ struct StationDetailView: View {
     private var hdCard: some View {
         GlassCard(title: "HD Radio subchannels", systemImage: "dot.radiowaves.left.and.right") {
             ForEach(station.hdStreams, id: \.url) { hd in
-                streamButton(hd, label: "HD\(StreamService.hdNumber(hd.name) ?? 2)")
+                streamButton(hd, label: StreamService.hdLabel(hd))
             }
             Text("HD subchannels only come in on an HD radio over the air. TravelRadio plays their streams.")
                 .font(.caption2).foregroundStyle(.tertiary)

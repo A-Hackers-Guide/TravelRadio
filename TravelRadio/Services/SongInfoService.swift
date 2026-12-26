@@ -42,6 +42,11 @@ actor SongInfoService {
         let junk = ["commercial", "advert", "station id", "stationid", "news", "weather", "traffic", "live", "sweeper",
                     "promo", "spot block", "jingle", "unknown", "liner", "imaging", "legal id", "break", "www.", "http", ".com", "call us"]
         if junk.contains(where: { l.contains($0) }) && !l.contains(" - ") { return false }
+        // Ad-insertion markers some streams send as the title.
+        let squashed = l.filter { $0.isLetter }
+        let markers = ["preroll", "midroll", "postroll", "adbreak", "interstitial", "underwriting", "targetspot", "adswizz", "tritonad"]
+        if markers.contains(where: squashed.contains) { return false }
+        if ["ad", "ads", "psa", "spot", "spots", "id", "sponsor", "advertisement", "outro", "intro", "silence", "test"].contains(squashed) { return false }
         return raw.count > 3
     }
 

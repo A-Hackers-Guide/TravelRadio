@@ -140,6 +140,49 @@ enum ExtraSources {
         var results: Results
     }
 
+    /// "WCVQ-HD2" / "WPLN HD3" → ("WCVQ", 2).
+    static func hdCall(_ text: String) -> (String, Int)? {
+        let up = text.uppercased()
+        guard let r = up.range(of: #"\b([KWC][A-Z]{2,3})(?:-FM)?[ -]?HD([2-8])\b"#, options: .regularExpression) else { return nil }
+        let m = String(up[r]).replacingOccurrences(of: "-FM", with: "")
+        let digits = m.filter(\.isNumber)
+        let call = m.prefix { $0.isLetter }
+        guard let n = Int(String(digits.suffix(1))), call.count >= 3 else { return nil }
+        return (String(call), n)
+    }
+
+    /// HD subchannels near a place from iHeart and TuneIn, keyed by the main station's call letters.
+    static func hdChannels(city: String, tunein: [TuneInItem]) async -> [String: [StreamInfo]] {
+        var out: [String: [(Int, StreamInfo)]] = [:]
+        func add(_ call: String, _ n: Int, _ info: StreamInfo) {
+            var list = out[call] ?? []
+            guard !list.contains(where: { $0.0 == n }) else { return }
+            list.append((n, info)); out[call] = list
+        }
+        for item in tunein {
+            guard let (call, n) = hdCall(item.name) else { continue }
+            add(call, n, StreamInfo(url: "tunein:\(item.guideID)", name: "\(call)-HD\(n) · \(item.name)", homepage: nil, favicon: item.image,
+                                    tags: [item.genre].compactMap { $0 }, codec: item.format?.uppercased(), bitrate: item.bitrate,
+                                    language: nil, uuid: nil, hls: false, votes: nil))
+        }
+        if !city.isEmpty {
+            for n in 2...4 {
+                let q = "HD\(n) \(city)".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+                guard let u = URL(string: "https://api.iheart.com/api/v3/search/all?keywords=\(q)&maxRows=30&bundle=false&station=true&artist=false&track=false&playlist=false&podcast=false"),
+                      let (data, _) = try? await session.data(from: u),
+                      let r = try? JSONDecoder().decode(IHeartSearch.self, from: data) else { continue }
+                for h in r.results.stations {
+                    guard let (call, num) = hdCall(h.callLetters ?? "") else { continue }
+                    add(call, num, StreamInfo(url: "iheart:\(h.id)", name: "\(call)-HD\(num) · \(h.name ?? "")",
+                                              homepage: "https://www.iheart.com/live/\(h.id)/", favicon: h.imageUrl,
+                                              tags: [h.genre].compactMap { $0 }.filter { !$0.isEmpty },
+                                              codec: "AAC", bitrate: nil, language: nil, uuid: nil, hls: false, votes: nil))
+                }
+            }
+        }
+        return out.mapValues { $0.sorted { $0.0 < $1.0 }.map(\.1) }
+    }
+
     static func iHeart(for st: Station) async -> StreamInfo? {
         let call = st.baseCall
         guard let u = URL(string: "https://api.iheart.com/api/v3/search/all?keywords=\(call)&maxRows=8&bundle=false&station=true&artist=false&track=false&playlist=false&podcast=false"),

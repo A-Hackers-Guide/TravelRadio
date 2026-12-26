@@ -232,7 +232,7 @@ struct SearchView: View {
                 }
             }
             .navigationTitle("Search")
-            .searchable(text: $text, prompt: "Call sign (WBGO), name or genre")
+            .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always), prompt: "Call sign (WBGO), name or genre")
             .task(id: text) {
                 try? await Task.sleep(nanoseconds: 450_000_000)
                 await search()
