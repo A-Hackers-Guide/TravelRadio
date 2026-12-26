@@ -19,6 +19,16 @@
       "screenshotURLs": [],
       "versions": [
         {
+          "version": "1.4.3",
+          "date": "2026-12-26",
+          "localizedDescription": "Bug fixes: stations show their logo when any of their streams has one (WPLN no longer shows a plain 90.3 tile). Search no longer says No Results while it's still searching. The What's new sheet opens full height so the notes aren't cut off.",
+          "downloadURL": "https://github.com/A-Hackers-Guide/TravelRadio/releases/download/v1.4.3/TravelRadio.ipa",
+          "buildVersion": "11",
+          "size": 3013501,
+          "sha256": "528eec4ae38c4078df893abe146c3726f4db63a5921dbf07f5628a7b37e3cba6",
+          "minOSVersion": "26.0"
+        },
+        {
           "version": "1.4.2",
           "date": "2026-12-26",
           "localizedDescription": "One-tap updates in SideHub: tapping Update now downloads, installs over this copy and reopens TravelRadio, with no questions (needs the latest SideHub). Your favorites, recordings and settings stay.",

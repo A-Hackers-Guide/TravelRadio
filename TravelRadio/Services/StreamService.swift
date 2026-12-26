@@ -167,6 +167,7 @@ actor StreamService {
 
         var usedUUIDs = Set<String>()
         var best: [String: (Int, RBStation)] = [:]
+        var logos: [String: (Int, String)] = [:]   // best-voted logo among a station's matched streams
 
         for rb in pool {
             let toks = Self.tokens(rb.name + " " + (rb.homepage ?? "").replacingOccurrences(of: ".", with: " "))
@@ -217,12 +218,16 @@ actor StreamService {
                 continue
             }
             let score = top.0 * 1000 + min(999, rb.votes ?? 0)
+            if let f = rb.stream.favicon, f.hasPrefix("http"), (logos[st.id]?.0 ?? -1) < score { logos[st.id] = (score, f) }
             if let cur = best[st.id], cur.0 >= score { continue }
             best[st.id] = (score, rb)
         }
 
         for (id, pair) in best {
-            result.main[id] = pair.1.stream
+            var main = pair.1.stream
+            // The best stream may have no logo while another stream for the same station does.
+            if !(main.favicon ?? "").hasPrefix("http"), let logo = logos[id]?.1 { main.favicon = logo }
+            result.main[id] = main
             usedUUIDs.insert(pair.1.stationuuid)
         }
         result.unmatchedOnline.removeAll { usedUUIDs.contains($0.stationuuid) }
@@ -248,6 +253,11 @@ actor StreamService {
                 return !other || toks.contains(Self.freqKey(st))
             }
             .max { ($0.votes ?? 0) < ($1.votes ?? 0) }?.stream
+        if var m = main, !(m.favicon ?? "").hasPrefix("http"),
+           let logo = hits.filter({ Self.hdNumber($0.name) == nil }).sorted(by: { ($0.votes ?? 0) > ($1.votes ?? 0) })
+               .compactMap({ $0.stream.favicon }).first(where: { $0.hasPrefix("http") }) {
+            m.favicon = logo; main = m
+        }
         if main == nil { main = await ExtraSources.iHeart(for: st) }
         if main == nil { main = await probeTriton(st) }
         return (main, hd)

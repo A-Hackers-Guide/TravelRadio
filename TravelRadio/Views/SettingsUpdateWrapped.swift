@@ -270,7 +270,7 @@ struct WhatsNewView: View {
                 .buttonStyle(.glassProminent)
         }
         .padding(24)
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.large])
     }
 }
 

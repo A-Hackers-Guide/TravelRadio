@@ -233,8 +233,10 @@ struct SearchView: View {
             }
             .navigationTitle("Search")
             .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always), prompt: "Call sign (WBGO), name or genre")
+            .onChange(of: text) { _, new in searching = new.trimmingCharacters(in: .whitespaces).count >= 2 }
             .task(id: text) {
-                try? await Task.sleep(nanoseconds: 450_000_000)
+                // Typing more cancels the wait; a cancelled search must not run (or finish) at all.
+                do { try await Task.sleep(nanoseconds: 450_000_000) } catch { return }
                 await search()
             }
             .navigationDestination(for: Station.self) { StationDetailView(station: $0) }
@@ -244,9 +246,10 @@ struct SearchView: View {
 
     private func search() async {
         let q = text.trimmingCharacters(in: .whitespaces)
-        guard q.count >= 2 else { fccResults = []; onlineResults = []; return }
+        guard q.count >= 2 else { fccResults = []; onlineResults = []; searching = false; return }
         searching = true
-        defer { searching = false }
+        // Only the newest search may say it's done, or an older one ends early and shows "No Results".
+        defer { if q == text.trimmingCharacters(in: .whitespaces) { searching = false } }
         let looksLikeCall = q.range(of: "^[KWCXkwcx][A-Za-z]{2,3}(-[A-Za-z]{2})?$", options: .regularExpression) != nil
         async let online = (try? await StreamService.shared.search(name: q, limit: 60)) ?? []
         var fcc: [Station] = []
