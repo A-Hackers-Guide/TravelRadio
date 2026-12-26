@@ -19,6 +19,16 @@
       "screenshotURLs": [],
       "versions": [
         {
+          "version": "1.2.3",
+          "date": "2026-12-26",
+          "localizedDescription": "Leaving a genre in Search no longer cycles through every other genre. The update screen has a Copy update link button: if SideHub only says to restart, open SideHub, tap + and paste it.",
+          "downloadURL": "https://github.com/A-Hackers-Guide/TravelRadio/releases/download/v1.2.3/TravelRadio.ipa",
+          "buildVersion": "6",
+          "size": 2879053,
+          "sha256": "5e3d6a1b7afdc0573a9adc67894c8f2605bd3259e50ff85b2b5cca8917d39da0",
+          "minOSVersion": "26.0"
+        },
+        {
           "version": "1.2.2",
           "date": "2026-12-26",
           "localizedDescription": "Streams fixed: TuneIn stations play again, iHeart stations use iHeart's current stream links, and when a stream address fails the next one is tried automatically. Station web addresses no longer show up as song titles.",

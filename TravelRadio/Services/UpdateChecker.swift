@@ -186,7 +186,7 @@ final class UpdateChecker {
         var hint: String {
             switch self {
             case .sidehub, .livecontainer:
-                "\(rawValue) downloads the update and asks what to do with the copy you have. Choose Replace to keep your favorites, recordings and settings."
+                "\(rawValue) switches to its own screen, downloads the update and asks what to do with the copy you have. Choose Replace to keep your favorites, recordings and settings. If it only says to restart, use Copy update link below, then in \(rawValue) tap + and paste it."
             case .altstore, .sidestore:
                 "\(rawValue) downloads, signs and installs the update over this copy. Your favorites, recordings and settings stay."
             }

@@ -193,8 +193,9 @@ struct SearchView: View {
                     Section("Browse online genres") {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 10)], spacing: 10) {
                             ForEach(Self.genres, id: \.0) { g in
-                                NavigationLink {
-                                    GenreList(tag: g.0.lowercased())
+                                // A plain button: several NavigationLinks in one List row all fire on a tap.
+                                Button {
+                                    genre = g.0.lowercased()
                                 } label: {
                                     HStack {
                                         Image(systemName: g.1)
@@ -234,6 +235,7 @@ struct SearchView: View {
                 await search()
             }
             .navigationDestination(for: Station.self) { StationDetailView(station: $0) }
+            .navigationDestination(item: $genre) { GenreList(tag: $0) }
         }
     }
 

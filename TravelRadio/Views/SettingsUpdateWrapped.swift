@@ -196,6 +196,13 @@ struct UpdateView: View {
                                         .buttonStyle(.glass)
                                         .disabled(!inst.installed)
                                     }
+                                    Button {
+                                        updates.backupBeforeUpdate()
+                                        UIPasteboard.general.string = ipa
+                                    } label: {
+                                        Label("Copy update link", systemImage: "doc.on.doc").padding(.vertical, 6).frame(maxWidth: .infinity)
+                                    }
+                                    .buttonStyle(.glass)
                                     Button { if let u = URL(string: ipa) { openURL(u) } } label: {
                                         Label("Download the IPA in Safari", systemImage: "safari").padding(.vertical, 6).frame(maxWidth: .infinity)
                                     }
