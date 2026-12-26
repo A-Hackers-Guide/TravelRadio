@@ -12,12 +12,20 @@
       "bundleIdentifier": "com.ahackersguide.travelradio",
       "developerName": "A-Hackers-Guide",
       "subtitle": "Every AM & FM station around you",
-      "localizedDescription": "TravelRadio finds every licensed AM, FM, low-power FM and translator station around you using the FCC database, shows its call sign, frequency, power, tower location, coverage and more, and tunes it in over the internet. HD Radio subchannels, sister streams (like K-LOVE Christmas), song info with album art and music videos, a car-radio dial, playlists, Wrapped, and road-trip auto refresh.",
+      "localizedDescription": "TravelRadio finds every licensed AM, FM, low-power FM and translator station around you using the FCC database, shows its call sign, frequency, power, tower location, coverage and more, and tunes it in over the internet. HD Radio subchannels, sister streams (like K-LOVE Christmas), song info with album art and music videos, a car-radio dial, playlists, a Radio Generator that learns a station's style and plays your playlist like it, a smart-splitting recorder, family filter, CarPlay, Wrapped, and road-trip auto refresh.",
       "iconURL": "https://raw.githubusercontent.com/A-Hackers-Guide/TravelRadio/main/docs/icon.png",
       "tintColor": "#F28C28",
       "category": "entertainment",
       "screenshotURLs": [],
       "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "localizedDescription": "Radio Generator: learns a station's format and plays your playlist like it (online & offline). Smart-splitting recorder that names, labels and de-duplicates pieces. Family filter (Loose/Medium/Strict, with Bible options). CarPlay. Cleaner iHeart titles, ads skipped, better stream capture.",
+          "downloadURL": "https://github.com/A-Hackers-Guide/TravelRadio/releases/download/v1.1.0/TravelRadio.ipa",
+          "size": 2646440,
+          "minOSVersion": "26.0"
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-25",

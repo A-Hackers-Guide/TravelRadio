@@ -14,6 +14,7 @@ struct SongInfo: Codable, Hashable, Identifiable {
     var genre: String?
     var releaseYear: String?
     var durationMs: Int?
+    var explicit: Bool?
 
     var query: String { artist.isEmpty ? title : "\(artist) \(title)" }
 
@@ -72,6 +73,7 @@ actor SongInfoService {
             var releaseDate: String?
             var trackTimeMillis: Int?
             var kind: String?
+            var trackExplicitness: String?
         }
         var results: [Item]
     }
@@ -125,6 +127,7 @@ actor SongInfoService {
             info.genre = m.primaryGenreName
             info.releaseYear = m.releaseDate.map { String($0.prefix(4)) }
             info.durationMs = m.trackTimeMillis
+            info.explicit = m.trackExplicitness == "explicit"
         }
         if let mv = best(v, artist: info.artist, title: info.title) {
             info.videoPreviewURL = mv.previewUrl

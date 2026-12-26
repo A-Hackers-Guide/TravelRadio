@@ -32,7 +32,7 @@ src = {
         "bundleIdentifier": "com.ahackersguide.travelradio",
         "developerName": "A-Hackers-Guide",
         "subtitle": "Every AM & FM station around you",
-        "localizedDescription": "TravelRadio finds every licensed AM, FM, low-power FM and translator station around you using the FCC database, shows its call sign, frequency, power, tower location, coverage and more, and tunes it in over the internet. HD Radio subchannels, sister streams (like K-LOVE Christmas), song info with album art and music videos, a car-radio dial, playlists, Wrapped, and road-trip auto refresh.",
+        "localizedDescription": "TravelRadio finds every licensed AM, FM, low-power FM and translator station around you using the FCC database, shows its call sign, frequency, power, tower location, coverage and more, and tunes it in over the internet. HD Radio subchannels, sister streams (like K-LOVE Christmas), song info with album art and music videos, a car-radio dial, playlists, a Radio Generator that learns a station's style and plays your playlist like it, a smart-splitting recorder, family filter, CarPlay, Wrapped, and road-trip auto refresh.",
         "iconURL": f"{raw}/docs/icon.png",
         "tintColor": "#F28C28",
         "category": "entertainment",

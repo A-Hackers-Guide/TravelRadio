@@ -128,7 +128,7 @@ struct Station: Identifiable, Codable, Hashable {
     }
 
     var displayName: String {
-        if let n = stream?.name, !n.isEmpty, band == .online { return n }
+        if let n = stream?.name, !n.isEmpty, band == .online { return ContentFilter.clean(n) }
         return callSign
     }
 
@@ -136,7 +136,7 @@ struct Station: Identifiable, Codable, Hashable {
     var friendlyName: String? {
         guard let n = stream?.name.trimmingCharacters(in: .whitespacesAndNewlines), !n.isEmpty else { return nil }
         if n.uppercased() == callSign.uppercased() || n.uppercased() == baseCall { return nil }
-        return n
+        return ContentFilter.clean(n)
     }
 
     var tags: [String] { stream?.tags ?? [] }

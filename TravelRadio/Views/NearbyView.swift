@@ -10,6 +10,7 @@ struct NearbyView: View {
     @State private var query = ""
     @State private var showPlaces = false
     @State private var showSettings = false
+    @State private var showMap = false
 
     var list: [Station] { model.filtered(band: band, query: query, settings: store.settings) }
 
@@ -89,12 +90,21 @@ struct NearbyView: View {
                         Toggle("Hide out-of-range", isOn: Binding(get: { store.settings.hideOutOfRange }, set: { store.settings.hideOutOfRange = $0 }))
                     } label: { Image(systemName: "line.3.horizontal.decrease") }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button { showMap = true } label: { Image(systemName: "map") }
                     Button { showSettings = true } label: { Image(systemName: "gearshape") }
                 }
             }
             .sheet(isPresented: $showPlaces) { PlacePicker() }
             .sheet(isPresented: $showSettings) { SettingsView() }
+            .fullScreenCover(isPresented: $showMap) {
+                StationMapView()
+                    .overlay(alignment: .topTrailing) {
+                        Button { showMap = false } label: { Image(systemName: "xmark").padding(8) }
+                            .buttonStyle(.glass).buttonBorderShape(.circle)
+                            .padding(.trailing, 16).padding(.top, 70)
+                    }
+            }
             .onChange(of: list.map(\.id)) { _, _ in player.queue = list.filter { $0.stream != nil } }
             .onAppear {
                 player.queue = list.filter { $0.stream != nil }

@@ -16,10 +16,28 @@ struct AirPlayButton: UIViewRepresentable {
 struct MiniPlayer: View {
     @Environment(RadioPlayer.self) private var player
     @Environment(\.tabViewBottomAccessoryPlacement) private var placement
+    @Environment(GeneratedStationPlayer.self) private var gen
     @Binding var showPlayer: Bool
 
     var body: some View {
-        if let st = player.station {
+        if let p = gen.profile, let item = gen.current {
+            HStack(spacing: 10) {
+                Image(systemName: item.kind == .imaging ? "megaphone.fill" : "wand.and.waves")
+                    .font(.title3).foregroundStyle(.purple).frame(width: 30)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(item.title).font(.subheadline.weight(.semibold)).lineLimit(1)
+                    if placement != .inline {
+                        Text("\(p.name) · generated").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                }
+                Spacer(minLength: 0)
+                Button { gen.toggle() } label: { Image(systemName: gen.isPlaying ? "pause.fill" : "play.fill") }
+                    .buttonStyle(.plain).frame(width: 28)
+                Button { gen.skip() } label: { Image(systemName: "forward.fill") }
+                    .buttonStyle(.plain).frame(width: 28)
+            }
+            .padding(.horizontal, 14)
+        } else if let st = player.station {
             HStack(spacing: 10) {
                 Button { showPlayer = true } label: {
                 HStack(spacing: 10) {
@@ -67,6 +85,8 @@ struct NowPlayingView: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var showDetail = false
+    @State private var savingRecording = false
+    @Environment(ClipRecorder.self) private var recorder
 
     var body: some View {
         NavigationStack {
@@ -90,9 +110,25 @@ struct NowPlayingView: View {
                         Button { dismiss() } label: { Image(systemName: "chevron.down") }
                     }
                     ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            if recorder.isRecording { savingRecording = true }
+                            else if let s = player.stream { Task { await recorder.start(station: st, stream: s) } }
+                        } label: {
+                            HStack(spacing: 4) {
+                                Image(systemName: recorder.isRecording ? "stop.circle.fill" : "record.circle")
+                                    .foregroundStyle(.red)
+                                    .symbolEffect(.pulse, isActive: recorder.isRecording)
+                                if let start = recorder.startedAt { Text(start, style: .timer).font(.caption).monospacedDigit() }
+                            }
+                        }
+                        .accessibilityLabel(recorder.isRecording ? "Stop recording" : "Record")
+                    }
+                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                    ToolbarItem(placement: .topBarTrailing) {
                         Button { showDetail = true } label: { Image(systemName: "info.circle") }
                     }
                 }
+                .sheet(isPresented: $savingRecording) { SaveRecordingSheet() }
                 .sheet(isPresented: $showDetail) {
                     NavigationStack { StationDetailView(station: st) }
                 }
@@ -158,6 +194,15 @@ struct NowPlayingView: View {
             Text(player.title).font(player.nowPlaying == nil ? .title2.weight(.bold) : .headline)
                 .foregroundStyle(player.nowPlaying == nil ? .primary : .secondary)
             Text(player.subtitle).font(.subheadline).foregroundStyle(.secondary)
+            if let e = recorder.lastError {
+                Text(e).font(.caption).foregroundStyle(.orange)
+            }
+            if player.mutedForFilter {
+                Label("Muted by your filter until the next song", systemImage: "speaker.slash.fill")
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .glassEffect(.regular.tint(.red.opacity(0.4)), in: .capsule)
+            }
             HStack(spacing: 6) {
                 Circle().fill(player.state == .playing ? .red : .gray).frame(width: 8, height: 8)
                     .symbolEffect(.pulse)

@@ -31,13 +31,14 @@ struct AppSettings: Codable, Equatable {
     var showVideos = true
     var videoSound = false
     var albumArt = true
+    var filterLevel: FilterLevel = .off
 
     init() {}
     init(accent: String) { self.accent = accent }
 
     enum CodingKeys: String, CodingKey {
         case units, radiusKm, includeLowPower, includeTranslators, hideOutOfRange, onlyWithStreams, autoRefreshKm, autoRefresh,
-             checkUpdates, sort, accent, showOnlineNearby, autoPlayLast, dimInCar, showVideos, videoSound, albumArt
+             checkUpdates, sort, accent, showOnlineNearby, autoPlayLast, dimInCar, showVideos, videoSound, albumArt, filterLevel
     }
 
     /// Tolerant decoding: settings added in newer versions fall back to their defaults.
@@ -61,6 +62,7 @@ struct AppSettings: Codable, Equatable {
         showVideos = (try? c.decode(Bool.self, forKey: .showVideos)) ?? d.showVideos
         videoSound = (try? c.decode(Bool.self, forKey: .videoSound)) ?? d.videoSound
         albumArt = (try? c.decode(Bool.self, forKey: .albumArt)) ?? d.albumArt
+        filterLevel = (try? c.decode(FilterLevel.self, forKey: .filterLevel)) ?? d.filterLevel
     }
 
     var accentColor: Color {
@@ -94,7 +96,7 @@ final class Store {
     var favorites: [Station] = [] { didSet { save() } }
     var recents: [Station] = [] { didSet { save() } }
     var places: [SavedPlace] = [] { didSet { save() } }
-    var settings = AppSettings() { didSet { save() } }
+    var settings = AppSettings() { didSet { ContentFilter.level = settings.filterLevel; save() } }
     var lastPlayedID: String?
 
     private struct Snapshot: Codable {
@@ -115,6 +117,7 @@ final class Store {
         if let d = try? Data(contentsOf: Self.url), let s = try? JSONDecoder().decode(Snapshot.self, from: d) {
             favorites = s.favorites; recents = s.recents; places = s.places; settings = s.settings; lastPlayedID = s.lastPlayedID
         }
+        ContentFilter.level = settings.filterLevel
         loading = false
     }
 

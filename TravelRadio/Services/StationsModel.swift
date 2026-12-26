@@ -51,6 +51,9 @@ final class StationsModel {
 
     func filtered(band: BandFilter, query: String, settings: AppSettings) -> [Station] {
         var list = stations
+        if ContentFilter.level.hidesExplicitStreams {
+            for i in list.indices where !ContentFilter.streamAllowed(list[i].stream) { list[i].stream = nil }
+        }
         switch band {
         case .all: break
         case .fm: list = list.filter { $0.band.isFMFamily }

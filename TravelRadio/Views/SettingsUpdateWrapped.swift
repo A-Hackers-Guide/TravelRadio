@@ -45,6 +45,14 @@ struct SettingsView: View {
                 } header: { Text("Songs") } footer: {
                     Text("When a station sends the song title, TravelRadio looks up the album art, a music-video preview and links for Apple Music, Spotify and more. The lock screen shows the album art.")
                 }
+                Section {
+                    Picker("Filter mode", selection: $store.settings.filterLevel) {
+                        ForEach(FilterLevel.allCases) { Text($0.title).tag($0) }
+                    }
+                    Text(store.settings.filterLevel.detail).font(.caption).foregroundStyle(.secondary)
+                } header: { Text("Family filter") } footer: {
+                    Text("Filters song titles, station names and stream text. Strict levels mute songs Apple marks explicit until the next song. Radio audio itself can't be bleeped word-by-word.")
+                }
                 Section("Display") {
                     Picker("Units", selection: $store.settings.units) {
                         Text("Miles").tag(Units.miles)

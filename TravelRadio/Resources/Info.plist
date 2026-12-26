@@ -21,9 +21,10 @@
 	<key>NSLocationWhenInUseUsageDescription</key><string>TravelRadio uses your location to find the AM and FM stations broadcasting around you.</string>
 	<key>UIBackgroundModes</key><array><string>audio</string></array>
 	<key>UILaunchScreen</key><dict><key>UIColorName</key><string>LaunchBackground</string></dict>
-	<key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><true/></dict>
+	<key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><true/><key>UISceneConfigurations</key><dict><key>CPTemplateApplicationSceneSessionRoleApplication</key><array><dict><key>UISceneClassName</key><string>CPTemplateApplicationScene</string><key>UISceneConfigurationName</key><string>CarPlay</string><key>UISceneDelegateClassName</key><string>$(PRODUCT_MODULE_NAME).CarPlaySceneDelegate</string></dict></array></dict></dict>
 	<key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
 	<key>UISupportedInterfaceOrientations~ipad</key><array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationPortraitUpsideDown</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
 	<key>ITSAppUsesNonExemptEncryption</key><false/>
+	<key>NSSpeechRecognitionUsageDescription</key><string>TravelRadio listens to short station breaks on your device to name them, like "Verse of the Day", "Weather" or a station ID. Audio never leaves your device.</string>
 </dict>
 </plist>

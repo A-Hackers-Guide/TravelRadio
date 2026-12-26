@@ -7,7 +7,23 @@ struct Playlist: Codable, Identifiable, Hashable {
     var emoji: String = "🎵"
     var songs: [SongInfo] = []
     var stations: [Station] = []
+    var recordingIDs: [UUID] = []
     var created = Date()
+
+    init(name: String, emoji: String = "🎵") { self.name = name; self.emoji = emoji }
+
+    enum CodingKeys: String, CodingKey { case id, name, emoji, songs, stations, recordingIDs, created }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = (try? c.decode(UUID.self, forKey: .id)) ?? UUID()
+        name = (try? c.decode(String.self, forKey: .name)) ?? "Playlist"
+        emoji = (try? c.decode(String.self, forKey: .emoji)) ?? "🎵"
+        songs = (try? c.decode([SongInfo].self, forKey: .songs)) ?? []
+        stations = (try? c.decode([Station].self, forKey: .stations)) ?? []
+        recordingIDs = (try? c.decode([UUID].self, forKey: .recordingIDs)) ?? []
+        created = (try? c.decode(Date.self, forKey: .created)) ?? Date()
+    }
 
     /// Plain-text track list that playlist import tools (TuneMyMusic, SongShift, Soundiiz) understand.
     var exportText: String {
@@ -58,6 +74,11 @@ final class PlaylistStore {
     func add(_ station: Station, to id: Playlist.ID) {
         guard let i = playlists.firstIndex(where: { $0.id == id }) else { return }
         if !playlists[i].stations.contains(where: { $0.id == station.id }) { playlists[i].stations.append(station) }
+    }
+
+    func add(recording id: UUID, to playlist: Playlist.ID) {
+        guard let i = playlists.firstIndex(where: { $0.id == playlist }) else { return }
+        if !playlists[i].recordingIDs.contains(id) { playlists[i].recordingIDs.append(id) }
     }
 
     /// "Heard on the road": every song from the history, newest first.

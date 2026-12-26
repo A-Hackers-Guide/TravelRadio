@@ -9,6 +9,11 @@ struct TravelRadioApp: App {
     @State private var updates = UpdateChecker.shared
     @State private var playlists = PlaylistStore.shared
     @State private var preview = PreviewPlayer.shared
+    @State private var engine = GeneratorEngine.shared
+    @State private var genPlayer = GeneratedStationPlayer.shared
+    @State private var recordings = RecordingStore.shared
+    @State private var recPlayer = RecordingPlayer.shared
+    @State private var clipRecorder = ClipRecorder.shared
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
@@ -21,12 +26,18 @@ struct TravelRadioApp: App {
                 .environment(updates)
                 .environment(playlists)
                 .environment(preview)
+                .environment(engine)
+                .environment(genPlayer)
+                .environment(recordings)
+                .environment(recPlayer)
+                .environment(clipRecorder)
                 .tint(store.settings.accentColor)
                 .onAppear(perform: boot)
                 .onOpenURL(perform: handle)
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { updates.checkIfDue() }
+            engine.evaluate(appActive: phase == .active)
         }
     }
 
@@ -59,7 +70,7 @@ struct TravelRadioApp: App {
     }
 }
 
-enum AppTab: Hashable { case nearby, dial, map, favorites, search }
+enum AppTab: Hashable { case nearby, dial, studio, favorites, search }
 
 struct RootView: View {
     @Environment(Store.self) private var store
@@ -78,8 +89,8 @@ struct RootView: View {
             Tab("Dial", systemImage: "dial.medium", value: .dial) {
                 DialView()
             }
-            Tab("Map", systemImage: "map", value: .map) {
-                StationMapView()
+            Tab("Studio", systemImage: "wand.and.waves", value: .studio) {
+                StudioView()
             }
             Tab("Library", systemImage: "star", value: .favorites) {
                 LibraryView()

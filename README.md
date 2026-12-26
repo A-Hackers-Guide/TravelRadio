@@ -30,6 +30,10 @@ TravelRadio checks GitHub for updates by itself and hands the new IPA to SideHub
 - **Now Playing** – song title, artist, album art, full-screen music-video previews, lock-screen art, AirPlay, sleep timer.
 - **Song links** – open any song in Apple Music, Spotify, YouTube Music, Amazon Music, TIDAL, Deezer, Pandora, or see the lyrics.
 - **Playlists** – build them from songs you heard, export for TuneMyMusic/SongShift/Soundiiz, CSV.
+- **Radio Generator (Studio tab)** – pair a playlist with a station. While you listen, TravelRadio learns its format clock (songs per break, break length, top-of-hour IDs) and keeps the station's own sound — IDs, features like a Verse of the Day, DJ breaks — never its songs or ads. Then it plays *your* playlist the way that station would, online or fully offline.
+- **Recordings + smart splitter** – record any station; the recording is cut into songs, features, station IDs and DJ talk, named properly (catalog names, on-device speech for unlabeled breaks), ads, repeats and cut-off songs dropped, all compressed for offline play.
+- **Family filter** – Off, Loose, Loose · Bible, Medium, Medium · Bible, Strict, Strict · Bible. Masks words in titles and names; strict levels mute explicit songs.
+- **CarPlay** – Nearby, Favorites, Recents and your generated stations (needs the CarPlay entitlement on a developer-signed build).
 - **Radio Wrapped** – your year in radio: top stations, songs, genres, places, streaks.
 - **Explore anywhere** – see what's on the air in any city before your trip.
 - **Liquid Glass** design, Mac app, backups, deep links (`travelradio://play?call=WBGO`).

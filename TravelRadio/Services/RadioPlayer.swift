@@ -29,6 +29,8 @@ final class RadioPlayer: NSObject {
     private(set) var artwork: UIImage?
     private(set) var songInfo: SongInfo?
     private(set) var songArtwork: UIImage?
+    private(set) var mutedForFilter = false
+    private(set) var rawNowPlaying: String?
     var queue: [Station] = []
     var sleepEnd: Date?
     var songHistory: [HeardSong] = []
@@ -77,12 +79,16 @@ final class RadioPlayer: NSObject {
         station = st
         stream = s
         nowPlaying = nil
+        rawNowPlaying = nil
+        mutedForFilter = false
         artwork = nil
         songInfo = nil
         songArtwork = nil
         state = .loading
         stallRetries = 0
+        if GeneratedStationPlayer.shared.isPlaying { GeneratedStationPlayer.shared.stop() }
         onPlayStation?(st)
+        GeneratorEngine.shared.evaluate()
         Task { await start(s) }
         Task { await loadArtwork(s.favicon) }
         if let uuid = s.uuid { Task { await StreamService.shared.reportClick(uuid: uuid) } }
@@ -195,6 +201,12 @@ final class RadioPlayer: NSObject {
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
     }
 
+    /// Strict filter levels silence songs marked explicit (or with filtered words in the title) until the next title.
+    private func applyFilterMute(explicit: Bool) {
+        mutedForFilter = explicit
+        player?.isMuted = explicit
+    }
+
     private func teardown() {
         feedTask?.cancel()
         player?.pause()
@@ -305,10 +317,11 @@ final class RadioPlayer: NSObject {
 
     private func setupRemoteCommands() {
         let c = MPRemoteCommandCenter.shared()
-        c.playCommand.addTarget { [weak self] _ in self?.resume(); return .success }
-        c.pauseCommand.addTarget { [weak self] _ in self?.pause(); return .success }
-        c.togglePlayPauseCommand.addTarget { [weak self] _ in self?.togglePlayPause(); return .success }
-        c.nextTrackCommand.addTarget { [weak self] _ in self?.next(); return .success }
+        let gen = GeneratedStationPlayer.shared
+        c.playCommand.addTarget { [weak self] _ in if gen.profile != nil { if !gen.isPlaying { gen.toggle() } } else { self?.resume() }; return .success }
+        c.pauseCommand.addTarget { [weak self] _ in if gen.profile != nil { if gen.isPlaying { gen.toggle() } } else { self?.pause() }; return .success }
+        c.togglePlayPauseCommand.addTarget { [weak self] _ in if gen.profile != nil { gen.toggle() } else { self?.togglePlayPause() }; return .success }
+        c.nextTrackCommand.addTarget { [weak self] _ in if gen.profile != nil { gen.skip() } else { self?.next() }; return .success }
         c.previousTrackCommand.addTarget { [weak self] _ in self?.previous(); return .success }
         c.stopCommand.addTarget { [weak self] _ in self?.stop(); return .success }
     }
@@ -341,24 +354,36 @@ final class RadioPlayer: NSObject {
     func clearHistory() { songHistory = []; saveHistory() }
 
     fileprivate func receivedTitle(_ raw: String) {
-        let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !t.isEmpty, t != "-", t.count < 200, t != nowPlaying else { return }
-        nowPlaying = t
+        let meta = ICYMeta.parse(raw)
+        // Spots, liners and ads: show the station instead of junk codes.
+        if let st = station, !meta.looksLikeSong(callSign: st.callSign, frequency: st.frequencyNumber), meta.isMusic == false || meta.isAd || meta.artist.isEmpty && meta.title.count < 4 {
+            if rawNowPlaying != nil { rawNowPlaying = nil; nowPlaying = nil; songInfo = nil; songArtwork = nil; applyFilterMute(explicit: false); updateNowPlayingInfo() }
+            return
+        }
+        let t = meta.display
+        guard !t.isEmpty, t != "-", t.count < 200, t != rawNowPlaying else { return }
+        rawNowPlaying = t
+        nowPlaying = ContentFilter.clean(t)
+        applyFilterMute(explicit: ContentFilter.level.mutesExplicit && ContentFilter.contains(t))
         songInfo = nil
         songArtwork = nil
         updateNowPlayingInfo()
         let name = station?.callSign ?? title
         if songHistory.first?.title != t {
-            songHistory.insert(HeardSong(title: t, station: name, date: Date()), at: 0)
+            songHistory.insert(HeardSong(title: ContentFilter.clean(t), station: name, date: Date()), at: 0)
             if songHistory.count > 300 { songHistory.removeLast(songHistory.count - 300) }
             saveHistory()
         }
         Task {
-            guard let info = await SongInfoService.shared.lookup(t), self.nowPlaying == t else { return }
+            guard var info = await SongInfoService.shared.lookup(t), self.rawNowPlaying == t else { return }
+            info.title = ContentFilter.clean(info.title)
+            info.artist = ContentFilter.clean(info.artist)
+            info.album = info.album.map(ContentFilter.clean)
             self.songInfo = info
-            if let i = self.songHistory.firstIndex(where: { $0.title == t }) { self.songHistory[i].info = info; self.saveHistory() }
+            if info.explicit == true && ContentFilter.level.mutesExplicit { self.applyFilterMute(explicit: true) }
+            if let i = self.songHistory.firstIndex(where: { $0.title == ContentFilter.clean(t) }) { self.songHistory[i].info = info; self.saveHistory() }
             if let a = info.artworkURL, let u = URL(string: a), let (d, _) = try? await URLSession.shared.data(from: u),
-               let img = UIImage(data: d), self.nowPlaying == t {
+               let img = UIImage(data: d), self.rawNowPlaying == t, !(info.explicit == true && ContentFilter.level.mutesExplicit) {
                 self.songArtwork = img
             }
             self.updateNowPlayingInfo()
@@ -385,11 +410,6 @@ extension RadioPlayer: AVPlayerItemMetadataOutputPushDelegate {
             else if let title, let artist, !artist.isEmpty { result = "\(artist) - \(title)" }
             else if let title { result = title }
             else { result = other }
-            // iHeart-style "title=\"Song\",artist=\"Artist\"" payloads
-            if let r = result, r.contains("title=\""), let t = Self.field("title", in: r) {
-                let a = Self.field("artist", in: r) ?? ""
-                result = a.isEmpty ? t : "\(a) - \(t)"
-            }
             if let result { await MainActor.run { self.receivedTitle(result) } }
         }
     }
