@@ -97,7 +97,7 @@ struct SettingsView: View {
                         UIPasteboard.general.string = UpdateChecker.sourceURL
                     } label: { Label("Copy source URL", systemImage: "doc.on.doc") }
                 } header: { Text("Sideloading") } footer: {
-                    Text("Adding the TravelRadio source lets AltStore, SideStore or SideHub keep the app updated automatically.")
+                    Text("With the TravelRadio source added, AltStore and SideStore list new versions in their Updates tab, and SideHub shows them under Sources. TravelRadio also checks by itself and offers a one-tap update.")
                 }
                 Section("Your data") {
                     Button { exporting = true } label: { Label("Export favorites & settings", systemImage: "square.and.arrow.up") }
@@ -139,6 +139,12 @@ struct UpdateView: View {
     @Environment(UpdateChecker.self) private var updates
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @State private var showOthers = false
+
+    private var installers: [UpdateChecker.Installer] { UpdateChecker.orderedInstallers }
+    private var primary: UpdateChecker.Installer? {
+        UpdateChecker.installedVia ?? installers.first { $0.installed }
+    }
 
     var body: some View {
         NavigationStack {
@@ -149,44 +155,63 @@ struct UpdateView: View {
                             .symbolEffect(.bounce, options: .repeat(2))
                         VStack(alignment: .leading) {
                             Text("TravelRadio \(updates.latestVersion ?? "")").font(.title2.weight(.bold))
-                            Text("You have \(UpdateChecker.currentVersion)").foregroundStyle(.secondary)
+                            Text(subtitle).foregroundStyle(.secondary).font(.subheadline)
                         }
                     }
-                    if let body = updates.latest?.body, !body.isEmpty {
-                        Text(LocalizedStringKey(body)).font(.subheadline)
+                    if let notes = updates.latest?.notes, !notes.isEmpty {
+                        Text(LocalizedStringKey(notes)).font(.subheadline)
                             .padding()
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .glassEffect(.regular, in: .rect(cornerRadius: 18))
                     }
                     if let ipa = updates.ipaURL {
-                        Text("Install with").font(.headline)
-                        GlassEffectContainer {
-                            VStack(spacing: 10) {
-                                ForEach(UpdateChecker.Installer.allCases) { inst in
-                                    Button {
-                                        if let u = inst.installURL(ipa: ipa) { openURL(u) }
-                                    } label: {
-                                        HStack {
-                                            Label(inst.rawValue, systemImage: inst.icon)
-                                            Spacer()
-                                            if inst.installed { Text("Installed").font(.caption).foregroundStyle(.secondary) }
+                        if let p = primary {
+                            Button { install(p, ipa) } label: {
+                                Label("Update with \(p.rawValue)", systemImage: p.icon)
+                                    .font(.headline).padding(.vertical, 8).frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.glassProminent)
+                            Text(p.hint).font(.caption).foregroundStyle(.secondary)
+                            if UpdateChecker.installedVia == p {
+                                Label("You installed TravelRadio with \(p.rawValue).", systemImage: "checkmark.seal")
+                                    .font(.caption).foregroundStyle(.green)
+                            }
+                            if let page = p.storePageURL {
+                                Button("Open TravelRadio in \(p.rawValue) instead") { updates.backupBeforeUpdate(); openURL(page) }
+                                    .font(.footnote)
+                            }
+                        }
+                        DisclosureGroup("Other ways to install", isExpanded: $showOthers) {
+                            GlassEffectContainer {
+                                VStack(spacing: 10) {
+                                    ForEach(installers.filter { $0 != primary }) { inst in
+                                        Button { install(inst, ipa) } label: {
+                                            HStack {
+                                                Label(inst.rawValue, systemImage: inst.icon)
+                                                Spacer()
+                                                Text(inst.installed ? "Installed" : "Not on this device").font(.caption).foregroundStyle(.secondary)
+                                            }
+                                            .padding(.vertical, 6).frame(maxWidth: .infinity)
                                         }
-                                        .padding(.vertical, 6)
-                                        .frame(maxWidth: .infinity)
+                                        .buttonStyle(.glass)
+                                        .disabled(!inst.installed)
+                                    }
+                                    Button { if let u = URL(string: ipa) { openURL(u) } } label: {
+                                        Label("Download the IPA in Safari", systemImage: "safari").padding(.vertical, 6).frame(maxWidth: .infinity)
                                     }
                                     .buttonStyle(.glass)
                                 }
-                                Button {
-                                    if let u = URL(string: ipa) { openURL(u) }
-                                } label: {
-                                    Label("Download IPA in Safari", systemImage: "safari").padding(.vertical, 6).frame(maxWidth: .infinity)
-                                }
-                                .buttonStyle(.glass)
+                                .padding(.top, 8)
                             }
                         }
+                        .onAppear { if primary == nil { showOthers = true } }
                     }
-                    if let html = updates.latest?.html_url, let u = URL(string: html) {
-                        Link("View release on GitHub", destination: u)
+                    if let file = updates.backupFile {
+                        Label("Backup saved: Files › TravelRadio › Backups › \(file.lastPathComponent)", systemImage: "externaldrive.badge.checkmark")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    if let u = updates.latest, let url = URL(string: u.pageURL) {
+                        Link("View release on GitHub", destination: url).font(.footnote)
                     }
                 }
                 .padding()
@@ -199,6 +224,46 @@ struct UpdateView: View {
                 }
             }
         }
+    }
+
+    private var subtitle: String {
+        var parts = ["You have \(UpdateChecker.currentVersion)"]
+        if let s = updates.latest?.size, s > 0 { parts.append(ByteCountFormatter.string(fromByteCount: Int64(s), countStyle: .file)) }
+        return parts.joined(separator: " · ")
+    }
+
+    private func install(_ inst: UpdateChecker.Installer, _ ipa: String) {
+        updates.backupBeforeUpdate()
+        if let u = inst.installURL(ipa: ipa) { openURL(u) }
+    }
+}
+
+/// Shown once, the first time a new version opens.
+struct WhatsNewView: View {
+    let update: UpdateChecker.Update
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Image(systemName: "sparkles").font(.system(size: 56)).foregroundStyle(.tint)
+                .symbolEffect(.bounce, options: .repeat(2))
+            Text("Updated to \(update.version)").font(.largeTitle.weight(.bold))
+            if !update.notes.isEmpty {
+                ScrollView {
+                    Text(LocalizedStringKey(update.notes)).font(.body)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .padding()
+                .glassEffect(.regular, in: .rect(cornerRadius: 20))
+            } else if let url = URL(string: update.pageURL) {
+                Link("Read what's new on GitHub", destination: url)
+            }
+            Text("Your favorites, recordings and settings came with you.").font(.footnote).foregroundStyle(.secondary)
+            Button { dismiss() } label: { Text("Continue").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6) }
+                .buttonStyle(.glassProminent)
+        }
+        .padding(24)
+        .presentationDetents([.medium, .large])
     }
 }
 

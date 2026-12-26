@@ -12,6 +12,8 @@ final class LocationManager: NSObject, CLLocationManagerDelegate {
     private(set) var authorization: CLAuthorizationStatus = .notDetermined
     private(set) var heading: Double?
     private(set) var speedMps: Double = 0
+    /// Direction of travel (degrees) while moving; nil when parked or unknown.
+    private(set) var course: Double?
     var onSignificantMove: ((CLLocation) -> Void)?
 
     override init() {
@@ -45,6 +47,8 @@ final class LocationManager: NSObject, CLLocationManagerDelegate {
         Task { @MainActor in
             self.location = loc
             self.speedMps = max(0, loc.speed)
+            if loc.course >= 0, loc.speed > 2 { self.course = loc.course }
+            else if loc.speed >= 0, loc.speed < 1 { self.course = nil }
             self.onSignificantMove?(loc)
         }
     }

@@ -17,6 +17,10 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array><string>altstore</string><string>sidestore</string><string>sidehub</string><string>livecontainer</string></array>
 	<key>LSRequiresIPhoneOS</key><true/>
+	<key>UIFileSharingEnabled</key><true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key><true/>
+	<key>NSSupportsLiveActivities</key><true/>
+	<key>NSAlarmKitUsageDescription</key><string>TravelRadio sets wake-up alarms that turn on your favorite station.</string>
 	<key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
 	<key>NSLocationWhenInUseUsageDescription</key><string>TravelRadio uses your location to find the AM and FM stations broadcasting around you.</string>
 	<key>UIBackgroundModes</key><array><string>audio</string></array>

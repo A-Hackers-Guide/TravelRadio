@@ -14,6 +14,8 @@ struct TravelRadioApp: App {
     @State private var recordings = RecordingStore.shared
     @State private var recPlayer = RecordingPlayer.shared
     @State private var clipRecorder = ClipRecorder.shared
+    @State private var scanner = Scanner.shared
+    @State private var alarms = WakeAlarms.shared
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
@@ -31,6 +33,8 @@ struct TravelRadioApp: App {
                 .environment(recordings)
                 .environment(recPlayer)
                 .environment(clipRecorder)
+                .environment(scanner)
+                .environment(alarms)
                 .tint(store.settings.accentColor)
                 .onAppear(perform: boot)
                 .onOpenURL(perform: handle)
@@ -42,7 +46,7 @@ struct TravelRadioApp: App {
     }
 
     private func boot() {
-        player.onPlayStation = { st in Store.shared.noteRecent(st) }
+        player.onPlayStation = { st in if !Scanner.shared.active { Store.shared.noteRecent(st) } }
         location.onSignificantMove = { loc in
             StationsModel.shared.handleMove(loc, settings: Store.shared.settings)
         }
@@ -63,12 +67,16 @@ struct TravelRadioApp: App {
                let st = (model.stations + store.favorites).first(where: { $0.callSign.uppercased() == call || $0.baseCall == call }) {
                 player.play(st)
             }
+        case "scan":
+            Scanner.shared.start(model.stations.sorted { $0.frequency < $1.frequency })
         case "refresh":
             model.refresh(settings: store.settings)
         default: break
         }
     }
 }
+
+struct WhatsNewItem: Identifiable { let update: UpdateChecker.Update; var id: String { update.version } }
 
 enum AppTab: Hashable { case nearby, dial, studio, favorites, search }
 
@@ -108,6 +116,9 @@ struct RootView: View {
                 .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showUpdate) { UpdateView() }
+        .sheet(item: Binding(get: { updates.justUpdated.map { WhatsNewItem(update: $0) } }, set: { if $0 == nil { updates.justUpdated = nil } })) {
+            WhatsNewView(update: $0.update)
+        }
         .onChange(of: updates.showBanner) { _, show in if show { showUpdate = true } }
         .overlay(alignment: .top) {
             if let notice = model.leftRangeNotice {

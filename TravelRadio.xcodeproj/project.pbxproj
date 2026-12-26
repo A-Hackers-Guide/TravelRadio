@@ -9,11 +9,13 @@
 /* Begin PBXBuildFile section */
 		080E54F8F818E3C7BCCDF5BF /* Playlists.swift in Sources */ = {isa = PBXBuildFile; fileRef = C71AA1B284B682BAA26A914F /* Playlists.swift */; };
 		0E7E55EAC0D4F09BF3902ABC /* PlayerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 343ADA8CB7379D74B38EE8EB /* PlayerViews.swift */; };
+		165D324320E5E0BE8D016DAB /* WakeAlarms.swift in Sources */ = {isa = PBXBuildFile; fileRef = D814982A01CB52B57ED34635 /* WakeAlarms.swift */; };
 		18C9D8F530C038E26E02FB33 /* ContentFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABBF19E4F3185B743F079AE6 /* ContentFilter.swift */; };
 		1BF33BD90267F2E081B16006 /* RadioGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40511033C4ACB4A109440B0A /* RadioGenerator.swift */; };
 		1E543B96F333696F4960CCC9 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028AA674CE8F77CB5D1FF9CF /* LocationManager.swift */; };
 		2D0D63EE5C97C8FE05E618FE /* NowPlayingFeeds.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D01326B221E2B53F30AC43 /* NowPlayingFeeds.swift */; };
 		2DE4021913EDE4862AC5D6A3 /* ListeningStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84419D56BF5EC13C8CABE57 /* ListeningStats.swift */; };
+		2E8152A15BDA928688AC06D0 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC6CC34ECC0CCAF26111799 /* Intents.swift */; };
 		33EA84D93919307C569AB9A5 /* SettingsUpdateWrapped.swift in Sources */ = {isa = PBXBuildFile; fileRef = E74CCFFB99B5B17C93C8068D /* SettingsUpdateWrapped.swift */; };
 		3D742FC639BFCDFA5432DD12 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6670484E2B2025527D3870B1 /* Components.swift */; };
 		3E54EFB33FEF393CA63D0A1D /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043160450F33FFDE128B4321 /* Store.swift */; };
@@ -28,6 +30,8 @@
 		8438332F0DC10996FF3EC9F4 /* TravelRadioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6A916A051782323DF3D47F /* TravelRadioApp.swift */; };
 		8C853CDFF757D122DE6985EA /* NearbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC21E1D6B4D3F24F0307180F /* NearbyView.swift */; };
 		97F51FE309C71A76966B5561 /* StationDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CE388CAA02E9F9C7275C3B8 /* StationDetailView.swift */; };
+		B2AACC6039086F7C9C09DC1E /* WakeAlarmsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48B2100E5D2DF6866BDED7BE /* WakeAlarmsView.swift */; };
+		B5BF4F80CD62F062C87D8286 /* Scanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2375855ED5DA9FC63F19813 /* Scanner.swift */; };
 		BC384A54346FA4DDE5495041 /* FCCService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA7056EA75BE7BB01A16654 /* FCCService.swift */; };
 		BDFE1C8E012BDFA57B333C9C /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A888334F8E8E217E7CA6A7 /* UpdateChecker.swift */; };
 		CF4FA3C64E776224A7665290 /* Station.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4D8041B4149859E20203D2 /* Station.swift */; };
@@ -50,6 +54,7 @@
 		343ADA8CB7379D74B38EE8EB /* PlayerViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViews.swift; sourceTree = "<group>"; };
 		3891DB49DFDC559FCF7A2083 /* ICYMeta.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICYMeta.swift; sourceTree = "<group>"; };
 		40511033C4ACB4A109440B0A /* RadioGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioGenerator.swift; sourceTree = "<group>"; };
+		48B2100E5D2DF6866BDED7BE /* WakeAlarmsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeAlarmsView.swift; sourceTree = "<group>"; };
 		534E4ED9FC23F82B4B6F277A /* Recorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recorder.swift; sourceTree = "<group>"; };
 		59A888334F8E8E217E7CA6A7 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		5CEDE1171785468FBA477801 /* MapLibrarySearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapLibrarySearch.swift; sourceTree = "<group>"; };
@@ -59,6 +64,7 @@
 		6670484E2B2025527D3870B1 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		66D01326B221E2B53F30AC43 /* NowPlayingFeeds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingFeeds.swift; sourceTree = "<group>"; };
 		6CE388CAA02E9F9C7275C3B8 /* StationDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationDetailView.swift; sourceTree = "<group>"; };
+		6EC6CC34ECC0CCAF26111799 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
 		6F1D7E59286E1BADC7046589 /* ExtraSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtraSources.swift; sourceTree = "<group>"; };
 		79686321CE6CFAD6F69D1130 /* TravelRadio.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TravelRadio.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		85B0C639C76875EFB034DC6C /* CarPlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlay.swift; sourceTree = "<group>"; };
@@ -71,9 +77,11 @@
 		AC21E1D6B4D3F24F0307180F /* NearbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyView.swift; sourceTree = "<group>"; };
 		BBA7056EA75BE7BB01A16654 /* FCCService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FCCService.swift; sourceTree = "<group>"; };
 		C71AA1B284B682BAA26A914F /* Playlists.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playlists.swift; sourceTree = "<group>"; };
+		D814982A01CB52B57ED34635 /* WakeAlarms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeAlarms.swift; sourceTree = "<group>"; };
 		DCF52E3B08C94C7804E0B0F4 /* SongInfoService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongInfoService.swift; sourceTree = "<group>"; };
 		E71231742ED44446EBC13C24 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E74CCFFB99B5B17C93C8068D /* SettingsUpdateWrapped.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsUpdateWrapped.swift; sourceTree = "<group>"; };
+		F2375855ED5DA9FC63F19813 /* Scanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scanner.swift; sourceTree = "<group>"; };
 		FB6A916A051782323DF3D47F /* TravelRadioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelRadioApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -82,6 +90,7 @@
 			isa = PBXGroup;
 			children = (
 				85B0C639C76875EFB034DC6C /* CarPlay.swift */,
+				6EC6CC34ECC0CCAF26111799 /* Intents.swift */,
 				FB6A916A051782323DF3D47F /* TravelRadioApp.swift */,
 			);
 			path = App;
@@ -129,6 +138,7 @@
 				9A8D8E5DB86F81347CC358F0 /* SongViews.swift */,
 				6CE388CAA02E9F9C7275C3B8 /* StationDetailView.swift */,
 				070B82594BA11B88DB4D6B77 /* StudioView.swift */,
+				48B2100E5D2DF6866BDED7BE /* WakeAlarmsView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -163,6 +173,7 @@
 				40511033C4ACB4A109440B0A /* RadioGenerator.swift */,
 				600AE8E8AE96D50DF1E07738 /* RadioPlayer.swift */,
 				534E4ED9FC23F82B4B6F277A /* Recorder.swift */,
+				F2375855ED5DA9FC63F19813 /* Scanner.swift */,
 				8F8361A9B6CA219230365540 /* SmartSplitter.swift */,
 				DCF52E3B08C94C7804E0B0F4 /* SongInfoService.swift */,
 				23393070CF40CE0D62F94188 /* SpeechLabeler.swift */,
@@ -170,6 +181,7 @@
 				043160450F33FFDE128B4321 /* Store.swift */,
 				62572C65E779DA093F3EECC8 /* StreamService.swift */,
 				59A888334F8E8E217E7CA6A7 /* UpdateChecker.swift */,
+				D814982A01CB52B57ED34635 /* WakeAlarms.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -251,6 +263,7 @@
 				7C05356CC4F873FDA83F0D08 /* ExtraSources.swift in Sources */,
 				BC384A54346FA4DDE5495041 /* FCCService.swift in Sources */,
 				E5A5148DC511178DB60F56F0 /* ICYMeta.swift in Sources */,
+				2E8152A15BDA928688AC06D0 /* Intents.swift in Sources */,
 				2DE4021913EDE4862AC5D6A3 /* ListeningStats.swift in Sources */,
 				1E543B96F333696F4960CCC9 /* LocationManager.swift in Sources */,
 				50221DD8F280B151406DABEE /* MapLibrarySearch.swift in Sources */,
@@ -261,6 +274,7 @@
 				1BF33BD90267F2E081B16006 /* RadioGenerator.swift in Sources */,
 				6F9D25616B83099825F9C376 /* RadioPlayer.swift in Sources */,
 				F34750E7335C7A6C9F22328C /* Recorder.swift in Sources */,
+				B5BF4F80CD62F062C87D8286 /* Scanner.swift in Sources */,
 				33EA84D93919307C569AB9A5 /* SettingsUpdateWrapped.swift in Sources */,
 				772C410632FF7C4C10E0E88F /* SmartSplitter.swift in Sources */,
 				E66CBD2B674AFCF1BB7F0372 /* SongInfoService.swift in Sources */,
@@ -274,6 +288,8 @@
 				FC572FF8305D7152572DDB13 /* StudioView.swift in Sources */,
 				8438332F0DC10996FF3EC9F4 /* TravelRadioApp.swift in Sources */,
 				BDFE1C8E012BDFA57B333C9C /* UpdateChecker.swift in Sources */,
+				165D324320E5E0BE8D016DAB /* WakeAlarms.swift in Sources */,
+				B2AACC6039086F7C9C09DC1E /* WakeAlarmsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -314,7 +330,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -333,7 +349,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -379,7 +395,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -392,7 +408,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

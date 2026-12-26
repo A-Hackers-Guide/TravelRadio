@@ -32,13 +32,15 @@ struct AppSettings: Codable, Equatable {
     var videoSound = false
     var albumArt = true
     var filterLevel: FilterLevel = .off
+    var scanSeconds: Double = 8
+    var showAhead = true
 
     init() {}
     init(accent: String) { self.accent = accent }
 
     enum CodingKeys: String, CodingKey {
         case units, radiusKm, includeLowPower, includeTranslators, hideOutOfRange, onlyWithStreams, autoRefreshKm, autoRefresh,
-             checkUpdates, sort, accent, showOnlineNearby, autoPlayLast, dimInCar, showVideos, videoSound, albumArt, filterLevel
+             checkUpdates, sort, accent, showOnlineNearby, autoPlayLast, dimInCar, showVideos, videoSound, albumArt, filterLevel, scanSeconds, showAhead
     }
 
     /// Tolerant decoding: settings added in newer versions fall back to their defaults.
@@ -63,6 +65,8 @@ struct AppSettings: Codable, Equatable {
         videoSound = (try? c.decode(Bool.self, forKey: .videoSound)) ?? d.videoSound
         albumArt = (try? c.decode(Bool.self, forKey: .albumArt)) ?? d.albumArt
         filterLevel = (try? c.decode(FilterLevel.self, forKey: .filterLevel)) ?? d.filterLevel
+        scanSeconds = (try? c.decode(Double.self, forKey: .scanSeconds)) ?? d.scanSeconds
+        showAhead = (try? c.decode(Bool.self, forKey: .showAhead)) ?? d.showAhead
     }
 
     var accentColor: Color {

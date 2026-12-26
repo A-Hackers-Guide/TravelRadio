@@ -17,10 +17,38 @@ struct MiniPlayer: View {
     @Environment(RadioPlayer.self) private var player
     @Environment(\.tabViewBottomAccessoryPlacement) private var placement
     @Environment(GeneratedStationPlayer.self) private var gen
+    @Environment(Scanner.self) private var scanner
     @Binding var showPlayer: Bool
 
     var body: some View {
-        if let p = gen.profile, let item = gen.current {
+        if scanner.active, let st = scanner.current {
+            HStack(spacing: 10) {
+                Text("SCAN")
+                    .font(.caption2.weight(.heavy)).foregroundStyle(.white)
+                    .padding(.horizontal, 6).padding(.vertical, 3)
+                    .background(.red, in: .capsule)
+                    .symbolEffect(.pulse)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("\(st.dialLabel) · \(st.displayName)").font(.subheadline.weight(.semibold)).lineLimit(1)
+                        .contentTransition(.numericText())
+                    if let a = scanner.dwellStart, let b = scanner.dwellEnd {
+                        ProgressView(timerInterval: a...b, countsDown: false) { EmptyView() } currentValueLabel: { EmptyView() }
+                            .progressViewStyle(.linear).tint(.red)
+                    } else if placement != .inline {
+                        Text("Tuning \(scanner.position + 1) of \(scanner.total)…").font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .animation(.snappy, value: st.id)
+                Spacer(minLength: 0)
+                Button { scanner.hold(); Store.shared.noteRecent(st) } label: { Text("Stop here").font(.subheadline.weight(.semibold)) }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Stop scanning here")
+                Button { scanner.skip() } label: { Image(systemName: "forward.end.fill") }
+                    .buttonStyle(.plain).frame(width: 28)
+                    .accessibilityLabel("Next station")
+            }
+            .padding(.horizontal, 14)
+        } else if let p = gen.profile, let item = gen.current {
             HStack(spacing: 10) {
                 Image(systemName: item.kind == .imaging ? "megaphone.fill" : "wand.and.waves")
                     .font(.title3).foregroundStyle(.purple).frame(width: 30)

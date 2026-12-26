@@ -19,6 +19,16 @@
       "screenshotURLs": [],
       "versions": [
         {
+          "version": "1.2.0",
+          "date": "2026-12-26",
+          "localizedDescription": "Scan button: plays a few seconds of each station like a car radio, tap Stop here to keep one. Coming up ahead: while driving, see which stations you'll reach and when. Siri & Shortcuts: \"Play WSIX on TravelRadio\", \"Scan stations\", \"What's playing\", \"Stop\". Wake to Radio alarms (iPhone). Smarter updates: one tap through the app you installed with (SideHub, SideStore, AltStore, LiveContainer), a backup before every update, and a What's New screen after.",
+          "downloadURL": "https://github.com/A-Hackers-Guide/TravelRadio/releases/download/v1.2.0/TravelRadio.ipa",
+          "buildVersion": "3",
+          "size": 2855534,
+          "sha256": "11c6b4d2b8dba6a91e2095725addfbfcb1c19ceafb021853133fe7c90a1a622a",
+          "minOSVersion": "26.0"
+        },
+        {
           "version": "1.1.0",
           "date": "2026-12-25",
           "localizedDescription": "Radio Generator: learns a station's format and plays your playlist like it (online & offline). Smart-splitting recorder that names, labels and de-duplicates pieces. Family filter (Loose/Medium/Strict, with Bible options). CarPlay. Cleaner iHeart titles, ads skipped, better stream capture.",
@@ -40,6 +50,7 @@
       "appPermissions": {
         "entitlements": [],
         "privacy": {
+          "NSAlarmKitUsageDescription": "TravelRadio sets wake-up alarms that turn on your favorite station.",
           "NSLocationWhenInUseUsageDescription": "TravelRadio uses your location to find the AM and FM stations broadcasting around you.",
           "NSSpeechRecognitionUsageDescription": "TravelRadio listens to short station breaks on your device to name them, like \"Verse of the Day\", \"Weather\" or a station ID. Audio never leaves your device."
         }

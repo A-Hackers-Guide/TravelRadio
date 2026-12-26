@@ -182,6 +182,7 @@ final class RadioPlayer: NSObject {
     }
 
     func pause() {
+        if Scanner.shared.active { Scanner.shared.hold() }
         player?.pause()
         state = .paused
         updateNowPlayingInfo()

@@ -26,6 +26,10 @@ TravelRadio checks GitHub for updates by itself and hands the new IPA to SideHub
 - **HD Radio subchannels** (HD2, HD3…) and **sister streams** (e.g. K-LOVE Christmas, K-LOVE 80s, Air1 Worship).
 - **Reception estimate** – signal bars, typical range, direction arrow to the tower, coverage circle on the map.
 - **Road-trip mode** – distances update as you drive; the list reloads every N miles; warns when you leave a station's area.
+- **Scan** – like a car radio's SCAN button: hear a few seconds of each station (FM, AM, favorites or the current list), tap *Stop here* to keep one.
+- **Coming up ahead** – while driving, see which stations you'll drive into range of and in how many minutes.
+- **Siri & Shortcuts** – "Play WSIX on TravelRadio", "Scan stations in TravelRadio", "What's playing on TravelRadio", "Stop TravelRadio".
+- **Wake to Radio** – real system alarms (iPhone) with a *Play radio* button that turns on your station.
 - **Car-radio Dial** – drag the tuner or seek between stations; auto-plays when you land on one.
 - **Now Playing** – song title, artist, album art, full-screen music-video previews, lock-screen art, AirPlay, sleep timer.
 - **Song links** – open any song in Apple Music, Spotify, YouTube Music, Amazon Music, TIDAL, Deezer, Pandora, or see the lyrics.
@@ -36,7 +40,13 @@ TravelRadio checks GitHub for updates by itself and hands the new IPA to SideHub
 - **CarPlay** – Nearby, Favorites, Recents and your generated stations (needs the CarPlay entitlement on a developer-signed build).
 - **Radio Wrapped** – your year in radio: top stations, songs, genres, places, streaks.
 - **Explore anywhere** – see what's on the air in any city before your trip.
-- **Liquid Glass** design, Mac app, backups, deep links (`travelradio://play?call=WBGO`).
+- **Liquid Glass** design, Mac app, backups, deep links (`travelradio://play?call=WBGO`, `travelradio://scan`).
+
+## Updates
+
+TravelRadio checks the same `apps.json` source AltStore, SideStore and SideHub read, so the app and your installer always agree. When a new version is out it offers a one-tap update through the app you installed it with, saves a backup of your favorites and settings first (Files › TravelRadio › Backups), and shows what's new after.
+
+The source lists each version's build number, SHA-256 and every permission the app uses. AltStore and SideStore refuse an update if any of those don't match the IPA, so `scripts/make_source.py` reads them straight from the built IPA.
 
 ## Build
 

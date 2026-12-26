@@ -11,6 +11,7 @@ struct NearbyView: View {
     @State private var showPlaces = false
     @State private var showSettings = false
     @State private var showMap = false
+    @Environment(Scanner.self) private var scanner
 
     var list: [Station] { model.filtered(band: band, query: query, settings: store.settings) }
 
@@ -48,6 +49,28 @@ struct NearbyView: View {
                             Label("Couldn't load stations", systemImage: "wifi.exclamationmark")
                         } description: { Text(err) } actions: {
                             Button("Try Again") { model.refresh(settings: store.settings) }
+                        }
+                    }
+                }
+                if store.settings.showAhead, query.isEmpty, let course = location.course {
+                    let ahead = model.ahead(course: course, speedMps: location.speedMps)
+                    if !ahead.isEmpty {
+                        Section {
+                            ForEach(ahead) { a in
+                                NavigationLink(value: a.station) {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        StationRow(station: a.station)
+                                        Label(a.minutes < 1.5 ? "Coming in now" : "In range in \(Int(a.minutes.rounded())) min · \(store.settings.units.format(km: a.kmUntil)) ahead",
+                                              systemImage: "clock.arrow.circlepath")
+                                            .font(.caption.weight(.semibold)).monospacedDigit()
+                                            .foregroundStyle(.green)
+                                    }
+                                }
+                            }
+                        } header: {
+                            Label("Coming up ahead · \(compass(course))", systemImage: "road.lanes")
+                        } footer: {
+                            Text("Stations you'll drive into range of at your current speed and heading.")
                         }
                     }
                 }
@@ -91,6 +114,22 @@ struct NearbyView: View {
                     } label: { Image(systemName: "line.3.horizontal.decrease") }
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
+                    Menu {
+                        Button { startScan(list) } label: { Label("Scan this list", systemImage: "list.bullet") }
+                        Button { startScan(model.stations.filter { $0.band.isFMFamily }) } label: { Label("Scan FM", systemImage: "dot.radiowaves.right") }
+                        Button { startScan(model.stations.filter { $0.band == .am }) } label: { Label("Scan AM", systemImage: "dot.radiowaves.left.and.right") }
+                        Button { startScan(store.favorites) } label: { Label("Scan favorites", systemImage: "star") }
+                        Picker("Listen to each for", selection: Binding(get: { store.settings.scanSeconds }, set: { store.settings.scanSeconds = $0 })) {
+                            ForEach([5.0, 8, 12, 20], id: \.self) { Text("\(Int($0)) seconds").tag($0) }
+                        }
+                        if scanner.active {
+                            Button(role: .destructive) { scanner.hold() } label: { Label("Stop scanning", systemImage: "stop.fill") }
+                        }
+                    } label: {
+                        Image(systemName: scanner.active ? "dot.radiowaves.forward" : "radio")
+                            .symbolEffect(.variableColor.iterative, isActive: scanner.active)
+                    }
+                    .accessibilityLabel("Scan")
                     Button { showMap = true } label: { Image(systemName: "map") }
                     Button { showSettings = true } label: { Image(systemName: "gearshape") }
                 }
@@ -111,6 +150,16 @@ struct NearbyView: View {
                 if model.stations.isEmpty, !model.loading { model.refresh(settings: store.settings) }
             }
         }
+    }
+
+    private func startScan(_ stations: [Station]) {
+        let sorted = stations.sorted { ($0.band.isAM ? 1 : 0, $0.frequency) < ($1.band.isAM ? 1 : 0, $1.frequency) }
+        scanner.start(sorted, dwell: store.settings.scanSeconds)
+    }
+
+    private func compass(_ deg: Double) -> String {
+        let dirs = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"]
+        return "heading " + dirs[Int((deg + 22.5).truncatingRemainder(dividingBy: 360) / 45)]
     }
 
     private var header: some View {

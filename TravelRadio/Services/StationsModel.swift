@@ -100,6 +100,36 @@ final class StationsModel {
         }
     }
 
+    struct AheadStation: Identifiable {
+        var station: Station
+        var minutes: Double
+        var kmUntil: Double
+        var id: String { station.id }
+    }
+
+    /// Over-the-air stations you'll drive into range of soon, given direction of travel and speed.
+    func ahead(course: Double, speedMps: Double, limit: Int = 8) -> [AheadStation] {
+        guard speedMps > 3, customPlace == nil else { return [] }
+        let kmh = speedMps * 3.6
+        var out: [AheadStation] = []
+        for st in stations where st.band != .online && st.signalBars <= 1 {
+            var diff = abs(st.bearing - course).truncatingRemainder(dividingBy: 360)
+            if diff > 180 { diff = 360 - diff }
+            guard diff < 40 else { continue }
+            let rad = diff * .pi / 180
+            let along = st.distanceKm * cos(rad)
+            let cross = st.distanceKm * sin(rad)
+            let reach = st.estimatedRangeKm * 0.8
+            guard cross < reach else { continue }
+            let kmUntil = along - sqrt(max(0, reach * reach - cross * cross))
+            guard kmUntil > 0.5 else { continue }
+            let minutes = kmUntil / kmh * 60
+            guard minutes <= 120 else { continue }
+            out.append(AheadStation(station: st, minutes: minutes, kmUntil: kmUntil))
+        }
+        return Array(out.sorted { $0.minutes < $1.minutes }.prefix(limit))
+    }
+
     /// Re-measure distance/bearing as we drive, without hitting the network.
     func updateDistances(from coord: CLLocationCoordinate2D) {
         guard customPlace == nil, !stations.isEmpty else { return }
