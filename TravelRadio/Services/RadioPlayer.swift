@@ -45,6 +45,14 @@ final class RadioPlayer: NSObject {
     private var listenTimer: Timer?
     private var feedTask: Task<Void, Never>?
     private var resolvedURL: String?
+    /// Looping lock screen artwork for what's playing now, and what it was made for.
+    private var lockAnimated: LockScreenArt.Animated?
+    private var lockAnimatedFor: String?
+    private var lockTask: Task<Void, Never>?
+    /// When the stream itself last sent a title; while it does, the slower web feed is ignored.
+    private var lastStreamTitleAt: Date?
+    /// Songs shown before the current one, so a late feed can't jump back to them.
+    private var earlierSongs: [(key: String, at: Date)] = []
     /// Addresses to try for the current stream; when one fails, the next one plays.
     private var candidates: [String] = []
     private var candidateIndex = 0
@@ -86,6 +94,8 @@ final class RadioPlayer: NSObject {
         rawNowPlaying = nil
         mutedForFilter = false
         artwork = nil
+        lastStreamTitleAt = nil
+        earlierSongs = []
         songInfo = nil
         songArtwork = nil
         state = .loading
@@ -194,7 +204,7 @@ final class RadioPlayer: NSObject {
         feedTask = Task { [weak self] in
             while !Task.isCancelled {
                 if let t = await NowPlayingFeeds.tritonNowPlaying(mount: mount) {
-                    await MainActor.run { if self?.stream == s { self?.receivedTitle(t) } }
+                    await MainActor.run { if self?.stream == s { self?.receivedTitle(t, fromFeed: true) } }
                 }
                 try? await Task.sleep(nanoseconds: 20_000_000_000)
             }
@@ -318,6 +328,7 @@ final class RadioPlayer: NSObject {
     }
 
     private func loadArtwork(_ favicon: String?) async {
+        defer { if songInfo == nil { refreshLockAnimation() } }
         guard let f = favicon, let u = URL(string: f), let (data, _) = try? await URLSession.shared.data(from: u),
               let img = UIImage(data: data) else { return }
         artwork = img
@@ -334,8 +345,11 @@ final class RadioPlayer: NSObject {
             MPNowPlayingInfoPropertyPlaybackRate: state == .playing ? 1.0 : 0.0,
         ]
         if let album = songInfo?.album { info[MPMediaItemPropertyAlbumTitle] = album }
-        let img = songArtwork ?? artwork ?? Self.placeholderArt(for: st)
+        let img = LockScreenArt.fullSize(songArtwork ?? artwork ?? Self.placeholderArt(for: st))
         info[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(boundsSize: img.size) { _ in img }
+        if let a = lockAnimated {
+            for (k, v) in LockScreenArt.keys(for: a) { info[k] = v }
+        }
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
         MPNowPlayingInfoCenter.default().playbackState = state == .playing ? .playing : .paused
     }
@@ -392,26 +406,54 @@ final class RadioPlayer: NSObject {
 
     func clearHistory() { songHistory = []; saveHistory() }
 
-    fileprivate func receivedTitle(_ raw: String) {
+    /// Between songs (ads, station IDs, talk): drop the old song and show the station.
+    private func showStationInstead() {
+        guard rawNowPlaying != nil else { return }
+        if let k = rawNowPlaying.map(SongInfoService.simplify) { earlierSongs.append((k, Date())) }
+        rawNowPlaying = nil; nowPlaying = nil; songInfo = nil; songArtwork = nil
+        applyFilterMute(explicit: false)
+        updateNowPlayingInfo()
+        refreshLockAnimation()
+    }
+
+    fileprivate func receivedTitle(_ raw: String, fromFeed: Bool = false) {
+        // The stream's own titles are live; the web feed can run minutes behind.
+        if fromFeed, let at = lastStreamTitleAt, Date().timeIntervalSince(at) < 300 { return }
+        if !fromFeed { lastStreamTitleAt = Date() }
         let meta = ICYMeta.parse(raw)
         // Spots, liners and ads: show the station instead of junk codes.
         if let st = station, !meta.looksLikeSong(callSign: st.callSign, frequency: st.frequencyNumber), meta.isMusic == false || meta.isAd || meta.artist.isEmpty && meta.title.count < 4 {
-            if rawNowPlaying != nil { rawNowPlaying = nil; nowPlaying = nil; songInfo = nil; songArtwork = nil; applyFilterMute(explicit: false); updateNowPlayingInfo() }
+            showStationInstead()
             return
         }
         let t = meta.display
         // Some servers send their own address as the title.
         let lower = t.lowercased()
         if lower.hasPrefix("http://") || lower.hasPrefix("https://") || lower.hasPrefix("www.") { return }
-        guard !t.isEmpty, t != "-", t.count < 200, t != rawNowPlaying else { return }
+        guard !t.isEmpty, t != "-", t.count < 200 else { return }
+        // Station IDs, "Spot Block End", "Stream Quick 8" and the like aren't songs.
+        let l = lower
+        if !SongInfoService.looksLikeSong(t) || ["spot block", "stream quick", "you are listening", "promo"].contains(where: l.contains)
+            || (station.map { l.range(of: "\\b\($0.baseCall.lowercased())\\b", options: .regularExpression) != nil } ?? false) {
+            showStationInstead()
+            return
+        }
+        // The same song again in different capitals, or a late feed repeating an earlier song.
+        let key = SongInfoService.simplify(t)
+        if let cur = rawNowPlaying, SongInfoService.simplify(cur) == key { return }
+        earlierSongs.removeAll { Date().timeIntervalSince($0.at) > 600 }
+        if earlierSongs.contains(where: { $0.key == key }) { return }
+        if let cur = rawNowPlaying { earlierSongs.append((SongInfoService.simplify(cur), Date())) }
         rawNowPlaying = t
         nowPlaying = ContentFilter.clean(t)
         applyFilterMute(explicit: ContentFilter.level.mutesExplicit && ContentFilter.contains(t))
+        // Drop the old song's picture and video right away; the station shows until the new one is found.
         songInfo = nil
         songArtwork = nil
         updateNowPlayingInfo()
+        refreshLockAnimation()
         let name = station?.callSign ?? title
-        if songHistory.first?.title != t {
+        if SongInfoService.simplify(songHistory.first?.title ?? "") != key {
             songHistory.insert(HeardSong(title: ContentFilter.clean(t), station: name, date: Date()), at: 0)
             if songHistory.count > 300 { songHistory.removeLast(songHistory.count - 300) }
             saveHistory()
@@ -428,6 +470,37 @@ final class RadioPlayer: NSObject {
                let img = UIImage(data: d), self.rawNowPlaying == t, !(info.explicit == true && ContentFilter.level.mutesExplicit) {
                 self.songArtwork = img
             }
+            self.updateNowPlayingInfo()
+            self.refreshLockAnimation()
+        }
+    }
+
+    /// Make looping lock screen art for the current song (its music video, else its cover)
+    /// or, between songs, for the station's picture.
+    func refreshLockAnimation() {
+        guard Store.shared.settings.showVideos, LockScreenArt.supported, let st = station else {
+            lockTask?.cancel(); lockAnimated = nil; lockAnimatedFor = nil; return
+        }
+        let key: String
+        let video: URL?
+        let cover: UIImage
+        if let info = songInfo, let art = songArtwork {
+            key = "\(info.artist)-\(info.title)"
+            video = info.videoPreviewURL.flatMap(URL.init(string:))
+            cover = art
+        } else {
+            key = "station-\(st.id)"
+            video = nil
+            cover = LockScreenArt.fullSize(artwork ?? Self.placeholderArt(for: st))
+        }
+        guard key != lockAnimatedFor else { return }
+        lockAnimatedFor = key
+        lockAnimated = nil
+        lockTask?.cancel()
+        lockTask = Task { [weak self] in
+            let a = await LockScreenArt.make(id: key, videoURL: video, cover: cover)
+            guard let self, !Task.isCancelled, self.lockAnimatedFor == key else { return }
+            self.lockAnimated = a
             self.updateNowPlayingInfo()
         }
     }

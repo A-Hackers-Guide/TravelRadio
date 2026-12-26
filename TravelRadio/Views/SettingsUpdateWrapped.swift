@@ -39,7 +39,7 @@ struct SettingsView: View {
                     Text("While you drive, distances, directions and signal estimates update live, and the station list reloads when you've moved far enough.")
                 }
                 Section {
-                    Toggle("Music videos behind Now Playing", isOn: $store.settings.showVideos)
+                    Toggle("Music videos on Now Playing & lock screen", isOn: $store.settings.showVideos)
                     if store.settings.showVideos { Toggle("Play video sound", isOn: $store.settings.videoSound) }
                     Toggle("Album art & animations", isOn: $store.settings.albumArt)
                 } header: { Text("Songs") } footer: {

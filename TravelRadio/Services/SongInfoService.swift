@@ -83,7 +83,11 @@ actor SongInfoService {
         for cut in ["(", "[", " feat", " ft.", " ft ", " featuring", " with "] {
             if let r = t.range(of: cut) { t = String(t[..<r.lowerBound]) }
         }
-        return t.filter { $0.isLetter || $0.isNumber || $0 == " " }.trimmingCharacters(in: .whitespaces)
+        t = t.replacingOccurrences(of: "&", with: " and ")
+        let words = t.filter { $0.isLetter || $0.isNumber || $0 == " " }.split(separator: " ")
+            // "Rock 'N Roll", "Rock & Roll" and "Rock And Roll" are the same title.
+            .map { $0 == "n" ? "and" : String($0) }
+        return words.joined(separator: " ")
     }
 
     private func itunes(_ term: String, entity: String) async -> [ITunesResponse.Item] {
@@ -95,14 +99,27 @@ actor SongInfoService {
         return r.results
     }
 
+    /// How closely two simplified names agree: 2 = same, 1 = one contains the other, 0 = no.
+    private static func agree(_ x: String, _ y: String) -> Int {
+        guard !x.isEmpty, !y.isEmpty else { return 0 }
+        if x == y { return 2 }
+        // "Contains" only counts for names long enough not to match by accident.
+        if min(x.count, y.count) >= 4, x.contains(y) || y.contains(x) { return 1 }
+        return 0
+    }
+
+    /// The result that is really this song: the title AND the artist must agree (in either order,
+    /// since some stations send "Title - Artist"). Without an artist nothing is trusted, so the
+    /// app never shows a different singer's song with the same name.
     private func best(_ items: [ITunesResponse.Item], artist: String, title: String) -> ITunesResponse.Item? {
         let a = Self.simplify(artist), t = Self.simplify(title)
+        guard !a.isEmpty, !t.isEmpty else { return nil }
         let scored = items.compactMap { it -> (Int, ITunesResponse.Item)? in
             let ia = Self.simplify(it.artistName ?? ""), itn = Self.simplify(it.trackName ?? "")
-            var score = 0
-            if !t.isEmpty, itn == t { score += 6 } else if !t.isEmpty, itn.contains(t) || t.contains(itn), !itn.isEmpty { score += 3 }
-            if !a.isEmpty, ia == a { score += 6 } else if !a.isEmpty, ia.contains(a) || a.contains(ia), !ia.isEmpty { score += 3 }
-            return score >= (a.isEmpty ? 6 : 6) ? (score, it) : nil
+            let straight = (Self.agree(itn, t), Self.agree(ia, a))
+            let swapped = (Self.agree(itn, a), Self.agree(ia, t))
+            let score = [straight, swapped].filter { $0.0 > 0 && $0.1 > 0 }.map { $0.0 + $0.1 }.max() ?? 0
+            return score > 0 ? (score, it) : nil
         }
         return scored.max { $0.0 < $1.0 }?.1
     }

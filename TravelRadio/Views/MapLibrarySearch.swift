@@ -99,8 +99,11 @@ struct LibraryView: View {
                         LinearGradient(colors: [.pink.opacity(0.35), .purple.opacity(0.35), .orange.opacity(0.3)], startPoint: .leading, endPoint: .trailing)
                     )
                 }
-                if WakeAlarms.supported {
-                    Section {
+                Section {
+                    NavigationLink { TVListView() } label: {
+                        Label("Over-the-air TV", systemImage: "tv.and.mediabox")
+                    }
+                    if WakeAlarms.supported {
                         NavigationLink { WakeAlarmsView() } label: {
                             Label("Wake to Radio", systemImage: "alarm.waves.left.and.right")
                         }

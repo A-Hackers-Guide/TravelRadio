@@ -19,6 +19,16 @@
       "screenshotURLs": [],
       "versions": [
         {
+          "version": "1.3.0",
+          "date": "2026-12-26",
+          "localizedDescription": "Full-screen lock screen: big artwork for every song and station, plus moving lock screen art (iOS 26), made from the song's music video or a slow zoom over the cover. Songs: the right song is shown (title and artist must both match), the next song replaces the last one right away, a late web feed can't jump back to an earlier song, and ads, station IDs and promos show the station's logo and name instead.",
+          "downloadURL": "https://github.com/A-Hackers-Guide/TravelRadio/releases/download/v1.3.0/TravelRadio.ipa",
+          "buildVersion": "7",
+          "size": 2917075,
+          "sha256": "595627910cce2e4ded1b30de1ea4c86dc20102d1fc144f574552446666b06c63",
+          "minOSVersion": "26.0"
+        },
+        {
           "version": "1.2.3",
           "date": "2026-12-26",
           "localizedDescription": "Leaving a genre in Search no longer cycles through every other genre. The update screen has a Copy update link button: if SideHub only says to restart, open SideHub, tap + and paste it.",
