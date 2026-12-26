@@ -1,0 +1,24 @@
+name: TravelRadio
+options:
+  bundleIdPrefix: com.ahackersguide
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  TravelRadio:
+    type: application
+    platform: iOS
+    sources:
+      - TravelRadio
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ahackersguide.travelradio
+        INFOPLIST_FILE: TravelRadio/Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: NO

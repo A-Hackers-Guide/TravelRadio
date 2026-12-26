@@ -1,0 +1,118 @@
+import SwiftUI
+
+@main
+struct TravelRadioApp: App {
+    @State private var store = Store.shared
+    @State private var model = StationsModel.shared
+    @State private var player = RadioPlayer.shared
+    @State private var location = LocationManager.shared
+    @State private var updates = UpdateChecker.shared
+    @State private var playlists = PlaylistStore.shared
+    @State private var preview = PreviewPlayer.shared
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environment(store)
+                .environment(model)
+                .environment(player)
+                .environment(location)
+                .environment(updates)
+                .environment(playlists)
+                .environment(preview)
+                .tint(store.settings.accentColor)
+                .onAppear(perform: boot)
+                .onOpenURL(perform: handle)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { updates.checkIfDue() }
+        }
+    }
+
+    private func boot() {
+        player.onPlayStation = { st in Store.shared.noteRecent(st) }
+        location.onSignificantMove = { loc in
+            StationsModel.shared.handleMove(loc, settings: Store.shared.settings)
+        }
+        location.start()
+        updates.checkIfDue()
+        if store.settings.autoPlayLast, let id = store.lastPlayedID,
+           let st = store.favorites.first(where: { $0.id == id }) ?? store.recents.first(where: { $0.id == id }) {
+            player.play(st)
+        }
+    }
+
+    /// travelradio://play?call=WBGO  ·  travelradio://refresh
+    private func handle(_ url: URL) {
+        let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        switch url.host {
+        case "play":
+            if let call = items.first(where: { $0.name == "call" })?.value?.uppercased(),
+               let st = (model.stations + store.favorites).first(where: { $0.callSign.uppercased() == call || $0.baseCall == call }) {
+                player.play(st)
+            }
+        case "refresh":
+            model.refresh(settings: store.settings)
+        default: break
+        }
+    }
+}
+
+enum AppTab: Hashable { case nearby, dial, map, favorites, search }
+
+struct RootView: View {
+    @Environment(Store.self) private var store
+    @Environment(RadioPlayer.self) private var player
+    @Environment(UpdateChecker.self) private var updates
+    @Environment(StationsModel.self) private var model
+    @State private var tab: AppTab = .nearby
+    @State private var showPlayer = false
+    @State private var showUpdate = false
+
+    var body: some View {
+        TabView(selection: $tab) {
+            Tab("Nearby", systemImage: "antenna.radiowaves.left.and.right", value: .nearby) {
+                NearbyView()
+            }
+            Tab("Dial", systemImage: "dial.medium", value: .dial) {
+                DialView()
+            }
+            Tab("Map", systemImage: "map", value: .map) {
+                StationMapView()
+            }
+            Tab("Library", systemImage: "star", value: .favorites) {
+                LibraryView()
+            }
+            Tab(value: .search, role: .search) {
+                SearchView()
+            }
+        }
+        .tabBarMinimizeBehavior(.onScrollDown)
+        .tabViewBottomAccessory {
+            MiniPlayer(showPlayer: $showPlayer)
+        }
+        .sheet(isPresented: $showPlayer) {
+            NowPlayingView()
+                .presentationDragIndicator(.visible)
+        }
+        .sheet(isPresented: $showUpdate) { UpdateView() }
+        .onChange(of: updates.showBanner) { _, show in if show { showUpdate = true } }
+        .overlay(alignment: .top) {
+            if let notice = model.leftRangeNotice {
+                Text(notice)
+                    .font(.footnote.weight(.medium))
+                    .padding(.horizontal, 16).padding(.vertical, 10)
+                    .glassEffect(.regular, in: .capsule)
+                    .padding(.top, 4)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .task {
+                        try? await Task.sleep(nanoseconds: 6_000_000_000)
+                        withAnimation { model.leftRangeNotice = nil }
+                    }
+                    .onTapGesture { withAnimation { model.leftRangeNotice = nil } }
+            }
+        }
+        .animation(.spring, value: model.leftRangeNotice)
+    }
+}
