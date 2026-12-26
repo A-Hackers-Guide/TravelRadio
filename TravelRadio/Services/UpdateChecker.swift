@@ -9,7 +9,9 @@ import UIKit
 ///   newest version or build differs from what's installed. Before installing they check that the IPA's version,
 ///   build and SHA-256 match the source, and that every permission the app uses is listed in the source,
 ///   or the update fails. `install?url=` re-installs over the existing app and keeps its data.
-/// - SideHub / LiveContainer: `install?url=` downloads the IPA, sees the same bundle ID and asks whether to
+/// - SideHub: `sidehub://install?url=` sent from inside SideHub is a self-update. SideHub downloads the IPA and,
+///   when its bundle ID matches the app that asked, replaces it without asking and reopens it. Data stays.
+/// - LiveContainer: `install?url=` downloads the IPA, sees the same bundle ID and asks whether to
 ///   replace the installed copy. Choosing Replace keeps favorites, recordings and settings.
 @MainActor
 @Observable
@@ -185,8 +187,10 @@ final class UpdateChecker {
         /// What happens after tapping, so nobody is surprised by the installer's own prompt.
         var hint: String {
             switch self {
-            case .sidehub, .livecontainer:
-                "\(rawValue) switches to its own screen, downloads the update and asks what to do with the copy you have. Choose Replace to keep your favorites, recordings and settings. If it only says to restart, use Copy update link below, then in \(rawValue) tap + and paste it."
+            case .sidehub:
+                "SideHub downloads the update, installs it over this copy and reopens TravelRadio, with no questions. Your favorites, recordings and settings stay. (An older SideHub asks first: choose Replace.)"
+            case .livecontainer:
+                "LiveContainer switches to its own screen, downloads the update and asks what to do with the copy you have. Choose Replace to keep your favorites, recordings and settings. If it only says to restart, use Copy update link below, then in LiveContainer tap + and paste it."
             case .altstore, .sidestore:
                 "\(rawValue) downloads, signs and installs the update over this copy. Your favorites, recordings and settings stay."
             }
