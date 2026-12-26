@@ -23,7 +23,9 @@
           "date": "2026-12-25",
           "localizedDescription": "Radio Generator: learns a station's format and plays your playlist like it (online & offline). Smart-splitting recorder that names, labels and de-duplicates pieces. Family filter (Loose/Medium/Strict, with Bible options). CarPlay. Cleaner iHeart titles, ads skipped, better stream capture.",
           "downloadURL": "https://github.com/A-Hackers-Guide/TravelRadio/releases/download/v1.1.0/TravelRadio.ipa",
+          "buildVersion": "2",
           "size": 2646440,
+          "sha256": "c9b84485c0f5499c353e68aa971a45182fa5345790984df22052ab53826fa1f2",
           "minOSVersion": "26.0"
         },
         {
@@ -38,7 +40,8 @@
       "appPermissions": {
         "entitlements": [],
         "privacy": {
-          "NSLocationWhenInUseUsageDescription": "TravelRadio uses your location to find the AM and FM stations broadcasting around you."
+          "NSLocationWhenInUseUsageDescription": "TravelRadio uses your location to find the AM and FM stations broadcasting around you.",
+          "NSSpeechRecognitionUsageDescription": "TravelRadio listens to short station breaks on your device to name them, like \"Verse of the Day\", \"Weather\" or a station ID. Audio never leaves your device."
         }
       }
     }
