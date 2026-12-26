@@ -30,6 +30,8 @@ TravelRadio checks GitHub for updates by itself and hands the new IPA to SideHub
 - **Coming up ahead** – while driving, see which stations you'll drive into range of and in how many minutes.
 - **Siri & Shortcuts** – "Play WSIX on TravelRadio", "Scan stations in TravelRadio", "What's playing on TravelRadio", "Stop TravelRadio".
 - **Wake to Radio** – real system alarms (iPhone) with a *Play radio* button that turns on your station.
+- **Over-the-air TV** (Library) – every digital (DTV), Class A, low-power, translator and analog (ATV) TV station near you from the FCC: the channel your TV shows, the real RF channel, VHF/UHF band, power, owner, estimated signal, and which way to point your antenna.
+- **Lock screen** – full-screen artwork for every song and station, and moving lock screen art on iOS 26 from the song's music video (or a slow zoom over the cover).
 - **Car-radio Dial** – drag the tuner or seek between stations; auto-plays when you land on one.
 - **Now Playing** – song title, artist, album art, full-screen music-video previews, lock-screen art, AirPlay, sleep timer.
 - **Song links** – open any song in Apple Music, Spotify, YouTube Music, Amazon Music, TIDAL, Deezer, Pandora, or see the lyrics.
