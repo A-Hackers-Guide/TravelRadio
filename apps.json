@@ -19,6 +19,16 @@
       "screenshotURLs": [],
       "versions": [
         {
+          "version": "1.2.2",
+          "date": "2026-12-26",
+          "localizedDescription": "Streams fixed: TuneIn stations play again, iHeart stations use iHeart's current stream links, and when a stream address fails the next one is tried automatically. Station web addresses no longer show up as song titles.",
+          "downloadURL": "https://github.com/A-Hackers-Guide/TravelRadio/releases/download/v1.2.2/TravelRadio.ipa",
+          "buildVersion": "5",
+          "size": 2876709,
+          "sha256": "d4c89acc80257720036b8838d56a9a4555f730338381ff865a3dca44ec8608a0",
+          "minOSVersion": "26.0"
+        },
+        {
           "version": "1.2.1",
           "date": "2026-12-26",
           "localizedDescription": "Fixes the missing Studio tab icon.",

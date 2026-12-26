@@ -76,7 +76,8 @@ final class StationListener {
     /// Resolves TuneIn / playlist URLs. Returns nil for streams that can't be captured (HLS).
     static func resolve(_ stream: StreamInfo) async -> URL? {
         var raw = stream.url
-        if raw.hasPrefix("tunein:"), let r = await ExtraSources.resolveTuneIn(String(raw.dropFirst(7))) { raw = r }
+        let options = await ExtraSources.candidates(for: raw)
+        raw = options.first { !$0.lowercased().contains(".m3u8") } ?? options.first ?? raw
         guard let u = await RadioPlayer.resolvePlaylist(raw), u.pathExtension.lowercased() != "m3u8" else { return nil }
         return u
     }

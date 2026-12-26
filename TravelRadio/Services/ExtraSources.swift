@@ -65,10 +65,63 @@ enum ExtraSources {
 
     /// Turn a "tunein:s12345" placeholder into a real (short-lived) stream URL.
     static func resolveTuneIn(_ id: String) async -> String? {
+        await tuneInURLs(id).first
+    }
+
+    /// Tune.ashx answers with numbers (bitrate, reliability), unlike the Browse lists.
+    private struct TuneResponse: Decodable {
+        struct Item: Decodable { var url: String?; var reliability: Int? }
+        var body: [Item]
+    }
+
+    /// Every stream TuneIn lists for a station, best first.
+    static func tuneInURLs(_ id: String) async -> [String] {
         guard let u = URL(string: "https://opml.radiotime.com/Tune.ashx?id=\(id)&render=json&formats=mp3,aac,ogg,hls"),
               let (data, _) = try? await session.data(from: u),
-              let opml = try? JSONDecoder().decode(OPML.self, from: data) else { return nil }
-        return opml.body.compactMap(\.url).first
+              let tune = try? JSONDecoder().decode(TuneResponse.self, from: data) else { return [] }
+        // Most reliable first.
+        return tune.body.sorted { ($0.reliability ?? 0) > ($1.reliability ?? 0) }.compactMap(\.url)
+    }
+
+    /// Every address worth trying for a stream, best first. Handles the "tunein:" and "iheart:"
+    /// placeholders and old iHeart links (stream.revma.ihrhls.com/zc123), which now return 404.
+    static func candidates(for raw: String) async -> [String] {
+        let raw = raw.trimmingCharacters(in: .whitespaces)
+        if raw.hasPrefix("tunein:") { return await tuneInURLs(String(raw.dropFirst(7))) }
+        if let id = iHeartID(raw) {
+            let urls = await iHeartURLs(id)
+            return urls.isEmpty ? ["https://stream.revma.ihrhls.com/zc\(id)/hls.m3u8"] : urls
+        }
+        return [raw]
+    }
+
+    /// "iheart:123" or a bare https://stream.revma.ihrhls.com/zc123 link → 123.
+    static func iHeartID(_ raw: String) -> Int? {
+        if raw.hasPrefix("iheart:") { return Int(raw.dropFirst(7)) }
+        guard let u = URL(string: raw), u.host?.lowercased() == "stream.revma.ihrhls.com" else { return nil }
+        let parts = u.path.split(separator: "/")
+        guard parts.count == 1, parts[0].hasPrefix("zc") else { return nil }
+        return Int(parts[0].dropFirst(2))
+    }
+
+    private struct IHeartLive: Decodable {
+        struct Hit: Decodable { var streams: [String: String]? }
+        var hits: [Hit]
+    }
+
+    /// The station's current stream addresses from iHeart, best first.
+    static func iHeartURLs(_ id: Int) async -> [String] {
+        guard let u = URL(string: "https://api.iheart.com/api/v2/content/liveStations/\(id)"),
+              let (data, _) = try? await session.data(from: u),
+              let r = try? JSONDecoder().decode(IHeartLive.self, from: data),
+              let streams = r.hits.first?.streams else { return [] }
+        let order = ["secure_hls_stream", "secure_shoutcast_stream", "hls_stream", "shoutcast_stream",
+                     "secure_mp3_pls_stream", "pls_stream", "secure_pls_stream"]
+        var out = order.compactMap { streams[$0] }.filter { !$0.isEmpty }
+        for (_, v) in streams.sorted(by: { $0.key < $1.key }) where v.hasPrefix("http") && !out.contains(v) && !v.contains("rtmp") {
+            out.append(v)
+        }
+        return out
     }
 
     // MARK: iHeartRadio
@@ -98,7 +151,7 @@ enum ExtraSources {
             return cl == "\(call)-\(wantSuffix)" || (cl == call && (s.frequency.flatMap(Double.init).map { abs($0 - st.frequency) < 0.05 } ?? false))
         }
         guard let h = hit else { return nil }
-        return StreamInfo(url: "https://stream.revma.ihrhls.com/zc\(h.id)", name: h.name ?? st.callSign,
+        return StreamInfo(url: "iheart:\(h.id)", name: h.name ?? st.callSign,
                           homepage: "https://www.iheart.com/live/\(h.id)/", favicon: h.imageUrl,
                           tags: [h.genre, h.description].compactMap { $0 }.filter { !$0.isEmpty },
                           codec: "AAC", bitrate: nil, language: nil, uuid: nil, hls: false, votes: nil)

@@ -45,6 +45,10 @@ final class RadioPlayer: NSObject {
     private var listenTimer: Timer?
     private var feedTask: Task<Void, Never>?
     private var resolvedURL: String?
+    /// Addresses to try for the current stream; when one fails, the next one plays.
+    private var candidates: [String] = []
+    private var candidateIndex = 0
+    private var attemptID = UUID()
 
     var isPlaying: Bool { state == .playing || state == .loading }
     var title: String { stream?.name.isEmpty == false && stream?.name != station?.callSign ? stream!.name : (station?.callSign ?? "") }
@@ -97,19 +101,45 @@ final class RadioPlayer: NSObject {
     private func start(_ s: StreamInfo) async {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, policy: .longFormAudio)
         try? AVAudioSession.sharedInstance().setActive(true)
-        var raw = s.url
-        if raw.hasPrefix("tunein:") {
-            guard let r = await ExtraSources.resolveTuneIn(String(raw.dropFirst(7))) else {
-                state = .failed("TuneIn didn't return a stream for this station.")
-                return
-            }
-            raw = r
-        }
-        guard let url = await Self.resolvePlaylist(raw) else {
-            state = .failed("That stream address doesn't work.")
+        let list = await ExtraSources.candidates(for: s.url)
+        guard stream == s else { return } // user switched meanwhile
+        guard !list.isEmpty else {
+            state = .failed(s.url.hasPrefix("tunein:") ? "TuneIn didn't return a stream for this station." : "That stream address doesn't work.")
             return
         }
-        guard stream == s else { return } // user switched meanwhile
+        candidates = list
+        candidateIndex = 0
+        await playCandidate(s)
+    }
+
+    /// Play candidates[candidateIndex], skipping addresses that can't be read.
+    private func playCandidate(_ s: StreamInfo) async {
+        while candidateIndex < candidates.count {
+            if let url = await Self.resolvePlaylist(candidates[candidateIndex]) {
+                guard stream == s else { return }
+                startPlayer(url, s)
+                return
+            }
+            candidateIndex += 1
+        }
+        guard stream == s else { return }
+        state = .failed("None of this station's stream addresses are working right now.")
+    }
+
+    /// The current address failed or never started: move on to the next one.
+    private func tryNextCandidate(_ s: StreamInfo, reason: String) {
+        guard stream == s else { return }
+        candidateIndex += 1
+        if candidateIndex < candidates.count {
+            state = .loading
+            Task { await playCandidate(s) }
+        } else {
+            teardown()
+            state = .failed(reason)
+        }
+    }
+
+    private func startPlayer(_ url: URL, _ s: StreamInfo) {
         resolvedURL = url.absoluteString
         teardown()
         let asset = AVURLAsset(url: url, options: ["AVURLAssetHTTPHeaderFieldsKey": ["Icy-MetaData": "1", "User-Agent": "TravelRadio/1.0"]])
@@ -126,7 +156,7 @@ final class RadioPlayer: NSObject {
             Task { @MainActor in
                 guard let self else { return }
                 if item.status == .failed {
-                    self.state = .failed(item.error?.localizedDescription ?? "The stream couldn't be played.")
+                    self.tryNextCandidate(s, reason: item.error?.localizedDescription ?? "The stream couldn't be played.")
                 }
             }
         }
@@ -147,6 +177,14 @@ final class RadioPlayer: NSObject {
         p.play()
         updateNowPlayingInfo()
         startFeedPolling(for: s)
+        // Some servers accept the connection but never send audio: give up on this address after 15 s.
+        let attempt = UUID()
+        attemptID = attempt
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: 15_000_000_000)
+            guard let self, self.attemptID == attempt, self.stream == s, self.state == .loading else { return }
+            self.tryNextCandidate(s, reason: "This station isn't sending any audio right now.")
+        }
     }
 
     /// Poll an out-of-band now-playing feed when the stream itself is silent about songs.
@@ -362,6 +400,9 @@ final class RadioPlayer: NSObject {
             return
         }
         let t = meta.display
+        // Some servers send their own address as the title.
+        let lower = t.lowercased()
+        if lower.hasPrefix("http://") || lower.hasPrefix("https://") || lower.hasPrefix("www.") { return }
         guard !t.isEmpty, t != "-", t.count < 200, t != rawNowPlaying else { return }
         rawNowPlaying = t
         nowPlaying = ContentFilter.clean(t)
