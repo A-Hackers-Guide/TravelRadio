@@ -31,7 +31,9 @@ struct VideoBackground: UIViewRepresentable {
         let item = AVPlayerItem(url: url)
         let q = AVQueuePlayer()
         q.isMuted = muted
+        #if !os(visionOS)
         q.preventsDisplaySleepDuringVideoPlayback = false
+        #endif
         q.audiovisualBackgroundPlaybackPolicy = .pauses
         v.looper = AVPlayerLooper(player: q, templateItem: item)
         v.playerLayer.player = q
@@ -224,13 +226,13 @@ struct PlaylistDetailView: View {
                         Text("\(p.songs.count) songs").foregroundStyle(.secondary)
                         HStack {
                             ShareLink(item: p.exportText) { Label("Share list", systemImage: "square.and.arrow.up") }
-                                .buttonStyle(.glass)
+                                .buttonStyle(.liquidGlass)
                             Menu {
                                 ShareLink("Plain text (for TuneMyMusic, SongShift, Soundiiz)", item: p.exportText)
                                 ShareLink("CSV spreadsheet", item: p.csv)
                                 Link("Open TuneMyMusic to import into Spotify / Apple Music", destination: URL(string: "https://www.tunemymusic.com/transfer")!)
                             } label: { Label("Export", systemImage: "arrow.up.doc") }
-                                .buttonStyle(.glass)
+                                .buttonStyle(.liquidGlass)
                         }
                     }
                     .frame(maxWidth: .infinity)

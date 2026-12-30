@@ -97,9 +97,9 @@ struct NowRunningCard: View {
             }
             HStack {
                 Button { gen.toggle() } label: { Image(systemName: gen.isPlaying ? "pause.fill" : "play.fill").frame(width: 30) }
-                    .buttonStyle(.glassProminent)
-                Button { gen.skip() } label: { Image(systemName: "forward.fill").frame(width: 30) }.buttonStyle(.glass)
-                Button(role: .destructive) { gen.stop() } label: { Image(systemName: "stop.fill").frame(width: 30) }.buttonStyle(.glass)
+                    .buttonStyle(.liquidGlassProminent)
+                Button { gen.skip() } label: { Image(systemName: "forward.fill").frame(width: 30) }.buttonStyle(.liquidGlass)
+                Button(role: .destructive) { gen.stop() } label: { Image(systemName: "stop.fill").frame(width: 30) }.buttonStyle(.liquidGlass)
             }
             let upcoming = gen.rundown.dropFirst(gen.index + 1).prefix(4)
             if !upcoming.isEmpty {
@@ -137,16 +137,16 @@ struct GeneratorDetailView: View {
                         }
                     }
                     .frame(maxWidth: .infinity)
-                    GlassEffectContainer {
+                    GlassGroup {
                         HStack {
                             Button {
                                 if !gen.run(p, offlineOnly: false) { message = "Add songs with previews or recordings to the playlist first." }
                             } label: { Label("Run station", systemImage: "play.fill").frame(maxWidth: .infinity) }
-                                .buttonStyle(.glassProminent)
+                                .buttonStyle(.liquidGlassProminent)
                             Button {
                                 if !gen.run(p, offlineOnly: true) { message = "Offline mode needs recordings in the playlist." }
                             } label: { Label("Offline", systemImage: "airplane").frame(maxWidth: .infinity) }
-                                .buttonStyle(.glass)
+                                .buttonStyle(.liquidGlass)
                         }
                     }
                     if let message { Text(message).font(.caption).foregroundStyle(.orange) }

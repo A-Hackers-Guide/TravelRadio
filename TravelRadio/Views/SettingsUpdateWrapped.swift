@@ -188,7 +188,7 @@ struct UpdateView: View {
                         Text(LocalizedStringKey(notes)).font(.subheadline)
                             .padding()
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .glassEffect(.regular, in: .rect(cornerRadius: 18))
+                            .liquidGlass(.regular, in: .rect(cornerRadius: 18))
                     }
                     if let ipa = updates.ipaURL {
                         if let p = primary {
@@ -196,7 +196,7 @@ struct UpdateView: View {
                                 Label("Update with \(p.rawValue)", systemImage: p.icon)
                                     .font(.headline).padding(.vertical, 8).frame(maxWidth: .infinity)
                             }
-                            .buttonStyle(.glassProminent)
+                            .buttonStyle(.liquidGlassProminent)
                             Text(p.hint).font(.caption).foregroundStyle(.secondary)
                             if UpdateChecker.installedVia == p {
                                 Label("You installed TravelRadio with \(p.rawValue).", systemImage: "checkmark.seal")
@@ -208,7 +208,7 @@ struct UpdateView: View {
                             }
                         }
                         DisclosureGroup("Other ways to install", isExpanded: $showOthers) {
-                            GlassEffectContainer {
+                            GlassGroup {
                                 VStack(spacing: 10) {
                                     ForEach(installers.filter { $0 != primary }) { inst in
                                         Button { install(inst, ipa) } label: {
@@ -219,7 +219,7 @@ struct UpdateView: View {
                                             }
                                             .padding(.vertical, 6).frame(maxWidth: .infinity)
                                         }
-                                        .buttonStyle(.glass)
+                                        .buttonStyle(.liquidGlass)
                                         .disabled(!inst.installed)
                                     }
                                     Button {
@@ -228,11 +228,11 @@ struct UpdateView: View {
                                     } label: {
                                         Label("Copy update link", systemImage: "doc.on.doc").padding(.vertical, 6).frame(maxWidth: .infinity)
                                     }
-                                    .buttonStyle(.glass)
+                                    .buttonStyle(.liquidGlass)
                                     Button { if let u = URL(string: ipa) { openURL(u) } } label: {
                                         Label("Download the IPA in Safari", systemImage: "safari").padding(.vertical, 6).frame(maxWidth: .infinity)
                                     }
-                                    .buttonStyle(.glass)
+                                    .buttonStyle(.liquidGlass)
                                 }
                                 .padding(.top, 8)
                             }
@@ -287,13 +287,13 @@ struct WhatsNewView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .padding()
-                .glassEffect(.regular, in: .rect(cornerRadius: 20))
+                .liquidGlass(.regular, in: .rect(cornerRadius: 20))
             } else if let url = URL(string: update.pageURL) {
                 Link("Read what's new on GitHub", destination: url)
             }
             Text("Your favorites, recordings and settings came with you.").font(.footnote).foregroundStyle(.secondary)
             Button { dismiss() } label: { Text("Continue").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6) }
-                .buttonStyle(.glassProminent)
+                .buttonStyle(.liquidGlassProminent)
         }
         .padding(24)
         .presentationDetents([.large])
@@ -341,7 +341,7 @@ struct WrappedView: View {
                             Text(Self.duration(e.seconds)).font(.caption.weight(.bold))
                         }
                         .padding(10)
-                        .glassEffect(.regular, in: .rect(cornerRadius: 14))
+                        .liquidGlass(.regular, in: .rect(cornerRadius: 14))
                         .offset(x: appear ? 0 : 300)
                         .animation(.spring.delay(Double(i) * 0.12), value: appear)
                     }
@@ -387,14 +387,14 @@ struct WrappedView: View {
                     ShareLink(item: shareSummary(top: top, total: total)) {
                         Label("Share my Wrapped", systemImage: "square.and.arrow.up").padding(.horizontal).padding(.vertical, 8)
                     }
-                    .buttonStyle(.glassProminent)
+                    .buttonStyle(.liquidGlassProminent)
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .always))
             .foregroundStyle(.white)
             .overlay(alignment: .topTrailing) {
                 Button { dismiss() } label: { Image(systemName: "xmark").padding(10) }
-                    .buttonStyle(.glass).buttonBorderShape(.circle).padding()
+                    .buttonStyle(.liquidGlass).buttonBorderShape(.circle).padding()
             }
         }
         .onAppear { withAnimation { appear = true } }

@@ -204,7 +204,7 @@ struct RootView: View {
                 Text(notice)
                     .font(.footnote.weight(.medium))
                     .padding(.horizontal, 16).padding(.vertical, 10)
-                    .glassEffect(.regular, in: .capsule)
+                    .liquidGlass(.regular, in: .capsule)
                     .padding(.top, 4)
                     .transition(.move(edge: .top).combined(with: .opacity))
                     .task {

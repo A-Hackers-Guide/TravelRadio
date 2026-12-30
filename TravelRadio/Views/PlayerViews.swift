@@ -1,6 +1,13 @@
 import SwiftUI
 import AVKit
 
+#if os(visionOS)
+/// Vision Pro routes audio from Control Center, so there's no in-app picker.
+struct AirPlayButton: View {
+    var tint: UIColor = .label
+    var body: some View { Image(systemName: "airplayaudio").foregroundStyle(Color(tint)).accessibilityHidden(true) }
+}
+#else
 struct AirPlayButton: UIViewRepresentable {
     var tint: UIColor = .label
     func makeUIView(context: Context) -> AVRoutePickerView {
@@ -12,6 +19,7 @@ struct AirPlayButton: UIViewRepresentable {
     }
     func updateUIView(_ v: AVRoutePickerView, context: Context) { v.tintColor = tint }
 }
+#endif
 
 struct MiniPlayer: View {
     @Environment(RadioPlayer.self) private var player
@@ -260,7 +268,7 @@ struct NowPlayingView: View {
                 Label("Muted by your filter until the next song", systemImage: "speaker.slash.fill")
                     .font(.caption.weight(.semibold))
                     .padding(.horizontal, 10).padding(.vertical, 5)
-                    .glassEffect(.regular.tint(.red.opacity(0.4)), in: .capsule)
+                    .liquidGlass(.regular.tint(.red.opacity(0.4)), in: .capsule)
             }
             HStack(spacing: 6) {
                 Circle().fill(player.state == .playing ? .red : .gray).frame(width: 8, height: 8)
@@ -283,10 +291,10 @@ struct NowPlayingView: View {
     }
 
     private var transport: some View {
-        GlassEffectContainer(spacing: 24) {
+        GlassGroup(spacing: 24) {
             HStack(spacing: 24) {
                 Button { player.previous() } label: { Image(systemName: "backward.fill").font(.title).frame(width: 64, height: 64) }
-                    .buttonStyle(.glass).buttonBorderShape(.circle)
+                    .buttonStyle(.liquidGlass).buttonBorderShape(.circle)
                 Button { player.togglePlayPause() } label: {
                     Group {
                         if player.state == .loading { ProgressView().controlSize(.large) }
@@ -294,9 +302,9 @@ struct NowPlayingView: View {
                     }
                     .font(.system(size: 40)).frame(width: 92, height: 92)
                 }
-                .buttonStyle(.glassProminent).buttonBorderShape(.circle)
+                .buttonStyle(.liquidGlassProminent).buttonBorderShape(.circle)
                 Button { player.next() } label: { Image(systemName: "forward.fill").font(.title).frame(width: 64, height: 64) }
-                    .buttonStyle(.glass).buttonBorderShape(.circle)
+                    .buttonStyle(.liquidGlass).buttonBorderShape(.circle)
             }
         }
         .sensoryFeedback(.impact, trigger: player.station?.id)
@@ -309,7 +317,7 @@ struct NowPlayingView: View {
                     .symbolEffect(.bounce, value: store.isFavorite(st))
                     .frame(width: 38, height: 38)
             }
-            .buttonStyle(.glass).buttonBorderShape(.circle)
+            .buttonStyle(.liquidGlass).buttonBorderShape(.circle)
             .accessibilityLabel(store.isFavorite(st) ? "Remove from favorites" : "Add to favorites")
 
             Menu {
@@ -325,29 +333,29 @@ struct NowPlayingView: View {
                 .frame(minWidth: 38, minHeight: 38)
                 .padding(.horizontal, player.sleepEnd == nil ? 0 : 8)
             }
-            .buttonStyle(.glass)
+            .buttonStyle(.liquidGlass)
             .accessibilityLabel(player.sleepEnd == nil ? "Sleep timer" : "Sleep timer on")
 
             AirPlayButton(tint: .white)
                 .frame(width: 38, height: 38)
-                .glassEffect(.regular.interactive(), in: .circle)
+                .liquidGlass(.regular.interactive(), in: .circle)
 
             ListenTogetherButton(station: st)
 
             ShareLink(item: player.nowPlaying.map { "🎶 \($0) on \(st.callSign) \(st.dialLabel) — via TravelRadio" } ?? shareText(st)) {
                 Image(systemName: "square.and.arrow.up").frame(width: 38, height: 38)
             }
-            .buttonStyle(.glass).buttonBorderShape(.circle)
+            .buttonStyle(.liquidGlass).buttonBorderShape(.circle)
             .accessibilityLabel("Share")
 
             if let song = currentSong {
                 AddToPlaylistMenu(song: song) {
                     Image(systemName: "text.badge.plus").frame(width: 38, height: 38)
                 }
-                .buttonStyle(.glass).buttonBorderShape(.circle)
+                .buttonStyle(.liquidGlass).buttonBorderShape(.circle)
                 OpenInMenu(song: song)
                     .frame(width: 38, height: 38)
-                    .glassEffect(.regular.interactive(), in: .circle)
+                    .liquidGlass(.regular.interactive(), in: .circle)
             }
         }
         .foregroundStyle(.white)
@@ -383,7 +391,7 @@ struct NowPlayingView: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(.white)
-        .glassEffect(active ? .regular.tint(.blue.opacity(0.5)).interactive() : .regular.interactive(), in: .capsule)
+        .liquidGlass(active ? .regular.tint(.blue.opacity(0.5)).interactive() : .regular.interactive(), in: .capsule)
     }
 
     @ViewBuilder private var history: some View {
@@ -404,7 +412,7 @@ struct NowPlayingView: View {
             .foregroundStyle(.white)
             .padding()
             .frame(maxWidth: .infinity, alignment: .leading)
-            .glassEffect(.regular, in: .rect(cornerRadius: 22))
+            .liquidGlass(.regular, in: .rect(cornerRadius: 22))
         }
     }
 }

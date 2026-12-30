@@ -37,7 +37,7 @@ struct RoutePlannerView: View {
                         Text("Checking the FCC database every few miles of the route.").font(.caption).foregroundStyle(.secondary)
                     }
                     .padding(24)
-                    .glassEffect(.regular, in: .rect(cornerRadius: 24))
+                    .liquidGlass(.regular, in: .rect(cornerRadius: 24))
                 }
             }
     }
@@ -116,7 +116,7 @@ struct RoutePlannerView: View {
                 } label: {
                     Label(planner.driving ? "Stop" : "Drive", systemImage: planner.driving ? "stop.fill" : "steeringwheel")
                 }
-                .buttonStyle(.glassProminent)
+                .buttonStyle(.liquidGlassProminent)
             }
             if planner.driving, let up = planner.upcoming {
                 Label("Next: \(up.leg.station.callSign) \(up.leg.station.dialLabel) in about \(Self.duration(up.minutes))",

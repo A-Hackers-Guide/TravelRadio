@@ -193,7 +193,7 @@ struct StationRow: View {
                 }
                 .frame(width: 22, height: 22)
             }
-            .buttonStyle(.glass)
+            .buttonStyle(.liquidGlass)
             .buttonBorderShape(.circle)
             .disabled(station.stream == nil && station.streamChecked)
             .opacity(station.stream == nil && station.streamChecked ? 0.35 : 1)
@@ -249,7 +249,7 @@ struct GlassCard<Content: View>: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassEffect(.regular, in: .rect(cornerRadius: 24))
+        .liquidGlass(.regular, in: .rect(cornerRadius: 24))
     }
 }
 

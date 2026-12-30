@@ -177,6 +177,7 @@
 		E5A5148DC511178DB60F56F0 /* ICYMeta.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3891DB49DFDC559FCF7A2083 /* ICYMeta.swift */; };
 		E6439A1C7C63623912B7982A /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 452B50B222672BF324A98892 /* AppInfo.swift */; };
 		E66CBD2B674AFCF1BB7F0372 /* SongInfoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCF52E3B08C94C7804E0B0F4 /* SongInfoService.swift */; };
+		E9DB103941E3DC9656E5ABD7 /* VisionCompat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8322118CE436269EF6D9DEB9 /* VisionCompat.swift */; };
 		EB439CC7E667C641FBCBB805 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79AB5F2F3D4AB36E5D74BF1 /* CloudSync.swift */; };
 		ED152BAF72E97A7D656947A5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7DE767D17D840DE4C9C4BC21 /* PrivacyInfo.xcprivacy */; };
 		ED7FD0A7D8EDD4288ECB6594 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EB67CEF0DB940F8182EBDD46 /* Assets.xcassets */; };
@@ -189,6 +190,7 @@
 		F6513002CBBEC22C9B72CBAA /* RadioActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 860D31A887879C8ABE1CAE45 /* RadioActivity.swift */; };
 		F74FF0EDD273D11580981CE2 /* NowPlayingFeeds.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D01326B221E2B53F30AC43 /* NowPlayingFeeds.swift */; };
 		F7DC7AE73DB9A69814E49625 /* WidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBE72EEA8D26F45F2136DA8C /* WidgetBridge.swift */; };
+		F7F9319254C0CFC6909DA3DF /* VisionCompat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8322118CE436269EF6D9DEB9 /* VisionCompat.swift */; };
 		F84F4E2FB57C8863B2C7B173 /* RadioGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40511033C4ACB4A109440B0A /* RadioGenerator.swift */; };
 		FC572FF8305D7152572DDB13 /* StudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 070B82594BA11B88DB4D6B77 /* StudioView.swift */; };
 		FD830E14961EC2B7657495AD /* SongViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A8D8E5DB86F81347CC358F0 /* SongViews.swift */; };
@@ -295,6 +297,7 @@
 		79686321CE6CFAD6F69D1130 /* TravelRadio.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TravelRadio.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A8BF045C41F07B10F416CAB /* TravelRadioWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TravelRadioWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		7DE767D17D840DE4C9C4BC21 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		8322118CE436269EF6D9DEB9 /* VisionCompat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionCompat.swift; sourceTree = "<group>"; };
 		85B0C639C76875EFB034DC6C /* CarPlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlay.swift; sourceTree = "<group>"; };
 		860D31A887879C8ABE1CAE45 /* RadioActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioActivity.swift; sourceTree = "<group>"; };
 		8966AC2C829CD323F82A35F4 /* RoutePlannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePlannerView.swift; sourceTree = "<group>"; };
@@ -505,6 +508,7 @@
 				2174C3A3A0F8F2B9D49679AF /* PlatformExtras.swift */,
 				1327A1895CBF574EED2E1A78 /* RoutePlanner.swift */,
 				8966AC2C829CD323F82A35F4 /* RoutePlannerView.swift */,
+				8322118CE436269EF6D9DEB9 /* VisionCompat.swift */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -837,6 +841,7 @@
 				0A4569C6706FF3C9F9DA19FD /* TVViews.swift in Sources */,
 				1A720646E38712542CBF3137 /* TravelRadioApp.swift in Sources */,
 				C6D7ECBD5F66363825FC287E /* UpdateChecker.swift in Sources */,
+				E9DB103941E3DC9656E5ABD7 /* VisionCompat.swift in Sources */,
 				C241733A91F143C09AEE609B /* WakeAlarms.swift in Sources */,
 				4DFBF48687FFD980F471B5C5 /* WakeAlarmsView.swift in Sources */,
 				065A71EBACB19F7A073AC5B2 /* WidgetBridge.swift in Sources */,
@@ -943,6 +948,7 @@
 				42614D3F288D0395A64E3664 /* TVViews.swift in Sources */,
 				8438332F0DC10996FF3EC9F4 /* TravelRadioApp.swift in Sources */,
 				BDFE1C8E012BDFA57B333C9C /* UpdateChecker.swift in Sources */,
+				F7F9319254C0CFC6909DA3DF /* VisionCompat.swift in Sources */,
 				165D324320E5E0BE8D016DAB /* WakeAlarms.swift in Sources */,
 				B2AACC6039086F7C9C09DC1E /* WakeAlarmsView.swift in Sources */,
 				8B2A3A7B47DB5B44706433D0 /* WidgetBridge.swift in Sources */,

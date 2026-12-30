@@ -12,7 +12,7 @@ struct WakeAlarmsView: View {
                 } description: {
                     Text("Set a real alarm that rings even in Silent mode, then tap Play radio to wake up to your station.")
                 } actions: {
-                    Button("Add alarm") { adding = true }.buttonStyle(.glassProminent)
+                    Button("Add alarm") { adding = true }.buttonStyle(.liquidGlassProminent)
                 }
             }
             ForEach(alarms.alarms) { a in

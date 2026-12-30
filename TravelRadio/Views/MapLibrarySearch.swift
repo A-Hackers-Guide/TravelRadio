@@ -48,10 +48,10 @@ struct StationMapView: View {
                     }
                     .pickerStyle(.segmented)
                     Toggle(isOn: $showCoverage) { Image(systemName: "circle.dashed") }
-                        .toggleStyle(.button).buttonStyle(.glass)
+                        .toggleStyle(.button).buttonStyle(.liquidGlass)
                 }
                 .padding(8)
-                .glassEffect(.regular, in: .capsule)
+                .liquidGlass(.regular, in: .capsule)
                 .padding(.horizontal)
             }
             .safeAreaInset(edge: .bottom) {
@@ -59,7 +59,7 @@ struct StationMapView: View {
                     NavigationLink(value: st) { StationRow(station: st) }
                         .buttonStyle(.plain)
                         .padding(12)
-                        .glassEffect(.regular, in: .rect(cornerRadius: 22))
+                        .liquidGlass(.regular, in: .rect(cornerRadius: 22))
                         .padding(.horizontal)
                         .padding(.bottom, 8)
                         .transition(.move(edge: .bottom).combined(with: .opacity))

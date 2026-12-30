@@ -100,7 +100,7 @@ struct DialView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 18)
-        .glassEffect(.regular, in: .rect(cornerRadius: 30))
+        .liquidGlass(.regular, in: .rect(cornerRadius: 30))
     }
 
     private var tuner: some View {
@@ -122,7 +122,7 @@ struct DialView: View {
             }
         }
         .frame(height: 110)
-        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 22))
+        .liquidGlass(.regular.interactive(), in: .rect(cornerRadius: 22))
     }
 
     private func tick(_ i: Int) -> some View {
@@ -143,10 +143,10 @@ struct DialView: View {
     }
 
     private var controls: some View {
-        GlassEffectContainer(spacing: 18) {
+        GlassGroup(spacing: 18) {
             HStack(spacing: 18) {
                 Button { seek(-1) } label: { Image(systemName: "backward.end.alt.fill").font(.title2).frame(width: 54, height: 54) }
-                    .buttonStyle(.glass).buttonBorderShape(.circle)
+                    .buttonStyle(.liquidGlass).buttonBorderShape(.circle)
                 Button {
                     if let st = stationsHere.first(where: { $0.stream != nil }) {
                         if player.station?.id == st.id { player.togglePlayPause() } else { player.play(st) }
@@ -155,10 +155,10 @@ struct DialView: View {
                     Image(systemName: player.isPlaying && stationsHere.contains { $0.id == player.station?.id } ? "pause.fill" : "play.fill")
                         .font(.largeTitle).frame(width: 76, height: 76)
                 }
-                .buttonStyle(.glassProminent).buttonBorderShape(.circle)
+                .buttonStyle(.liquidGlassProminent).buttonBorderShape(.circle)
                 .disabled(!stationsHere.contains { $0.stream != nil })
                 Button { seek(1) } label: { Image(systemName: "forward.end.alt.fill").font(.title2).frame(width: 54, height: 54) }
-                    .buttonStyle(.glass).buttonBorderShape(.circle)
+                    .buttonStyle(.liquidGlass).buttonBorderShape(.circle)
             }
         }
     }
@@ -171,7 +171,7 @@ struct DialView: View {
                         NavigationLink(value: st) { StationRow(station: st) }
                             .buttonStyle(.plain)
                             .padding(12)
-                            .glassEffect(.regular, in: .rect(cornerRadius: 20))
+                            .liquidGlass(.regular, in: .rect(cornerRadius: 20))
                     }
                 }
             }

@@ -93,7 +93,7 @@ struct StationDetailView: View {
     }
 
     private var playCard: some View {
-        GlassEffectContainer {
+        GlassGroup {
             HStack(spacing: 12) {
                 Button {
                     if isCurrent && player.stream == station.stream { player.togglePlayPause() } else { player.play(station) }
@@ -104,14 +104,14 @@ struct StationDetailView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                 }
-                .buttonStyle(.glassProminent)
+                .buttonStyle(.liquidGlassProminent)
                 .disabled(station.stream == nil)
 
                 Button { store.toggleFavorite(station) } label: {
                     Image(systemName: store.isFavorite(station) ? "star.fill" : "star")
                         .font(.headline).padding(.vertical, 6)
                 }
-                .buttonStyle(.glass)
+                .buttonStyle(.liquidGlass)
             }
         }
         .overlay(alignment: .bottom) {

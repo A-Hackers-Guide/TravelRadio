@@ -53,6 +53,8 @@ final class LocationManager: NSObject, CLLocationManagerDelegate {
             self.authorization = status
             #if os(tvOS) || os(watchOS)
             if status == .authorizedWhenInUse || status == .authorizedAlways { self.manager.requestLocation() }
+            #elseif os(visionOS)
+            if status == .authorizedWhenInUse { self.manager.startUpdatingLocation() }
             #else
             if status == .authorizedWhenInUse || status == .authorizedAlways { self.manager.startUpdatingLocation() }
             #endif

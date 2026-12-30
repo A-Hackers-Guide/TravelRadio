@@ -18,7 +18,7 @@ struct ListenTogetherButton: View {
                     }
                 }
         }
-        .buttonStyle(.glass).buttonBorderShape(.circle)
+        .buttonStyle(.liquidGlass).buttonBorderShape(.circle)
         .accessibilityLabel(shared.active ? "Stop listening together" : "Listen together with SharePlay")
     }
 }

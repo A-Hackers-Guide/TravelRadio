@@ -140,7 +140,7 @@ struct NearbyView: View {
                 StationMapView()
                     .overlay(alignment: .topTrailing) {
                         Button { showMap = false } label: { Image(systemName: "xmark").padding(8) }
-                            .buttonStyle(.glass).buttonBorderShape(.circle)
+                            .buttonStyle(.liquidGlass).buttonBorderShape(.circle)
                             .padding(.trailing, 16).padding(.top, 70)
                     }
             }
@@ -179,7 +179,7 @@ struct NearbyView: View {
                     ProgressView()
                 } else {
                     Button { model.refresh(settings: store.settings) } label: { Image(systemName: "arrow.clockwise") }
-                        .buttonStyle(.glass).buttonBorderShape(.circle)
+                        .buttonStyle(.liquidGlass).buttonBorderShape(.circle)
                 }
             }
             HStack(spacing: 10) {
@@ -204,7 +204,7 @@ struct NearbyView: View {
             .font(.caption).foregroundStyle(.secondary)
         }
         .padding(16)
-        .glassEffect(.regular.tint(store.settings.accentColor.opacity(0.15)), in: .rect(cornerRadius: 26))
+        .liquidGlass(.regular.tint(store.settings.accentColor.opacity(0.15)), in: .rect(cornerRadius: 26))
         .padding(.vertical, 4)
     }
 
@@ -215,7 +215,7 @@ struct NearbyView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
-        .glassEffect(.regular, in: .rect(cornerRadius: 14))
+        .liquidGlass(.regular, in: .rect(cornerRadius: 14))
     }
 }
 
