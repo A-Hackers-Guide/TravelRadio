@@ -102,6 +102,15 @@ One universal, **free** listing: iPhone, iPad, Mac (Mac Catalyst), Apple TV, App
 - Apple Watch (Ultra 49 mm + Series 46 mm): Now Playing · Nearby · Favorites · complication on a watch face
 - Vision Pro (3840×2160): main window with ornament · Now Playing window · Station Map window
 
+## Tested (2.0.0 build 12, Debug = store flags)
+Built and launched on the shared simulators with a simulated Denver location, all showing live FCC station data:
+- iPhone 17 and iPad Pro 13": Nearby list (239 stations), tabs Nearby/Dial/Trips/Library/Search, no Studio tab.
+- Mac (Catalyst, ad-hoc signed locally): Nearby list and search toolbar.
+- Apple TV 4K: Near You shelves (strongest signals, FM dial), area picker.
+- Apple Watch Ultra 4: standalone now-playing screen.
+- Apple Vision Pro: main window with tab ornament and player ornament.
+Store screenshots still need to be captured at the sizes App Store Connect asks for.
+
 ## What the user still has to do
 1. Team **356BJ4JVMN** is now in Xcode. In App Store Connect, accept the agreements and create the app record for `com.ahackersguide.travelradio` with every platform.
 2. In Certificates, Identifiers & Profiles, turn on these capabilities: App Groups (`group.com.ahackersguide.travelradio`) for the app, widgets, watch app and complications; iCloud key-value storage; Group Activities (SharePlay). Automatic signing does this when building with the team.
