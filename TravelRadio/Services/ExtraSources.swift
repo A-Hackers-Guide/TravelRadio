@@ -39,7 +39,8 @@ enum ExtraSources {
 
     /// TuneIn's "local radio" list for a coordinate: "95.5 | I-95 (Rock)".
     static func tuneInLocal(lat: Double, lon: Double) async -> [TuneInItem] {
-        guard let u = URL(string: "https://opml.radiotime.com/Browse.ashx?c=local&latlon=\(lat),\(lon)&render=json"),
+        guard MediaPolicy.privateDirectoryAPIs else { return [] }
+        guard let u = URL(string: "https://opml.radiotime.com/Browse.ashx?c=local&latlon=\(Geo.coarse(lat)),\(Geo.coarse(lon))&render=json"),
               let (data, _) = try? await session.data(from: u),
               let opml = try? JSONDecoder().decode(OPML.self, from: data) else { return [] }
         var out: [TuneInItem] = []
@@ -87,8 +88,9 @@ enum ExtraSources {
     /// placeholders and old iHeart links (stream.revma.ihrhls.com/zc123), which now return 404.
     static func candidates(for raw: String) async -> [String] {
         let raw = raw.trimmingCharacters(in: .whitespaces)
-        if raw.hasPrefix("tunein:") { return await tuneInURLs(String(raw.dropFirst(7))) }
+        if raw.hasPrefix("tunein:") { return MediaPolicy.privateDirectoryAPIs ? await tuneInURLs(String(raw.dropFirst(7))) : [] }
         if let id = iHeartID(raw) {
+            guard MediaPolicy.privateDirectoryAPIs else { return raw.hasPrefix("iheart:") ? [] : [raw] }
             let urls = await iHeartURLs(id)
             return urls.isEmpty ? ["https://stream.revma.ihrhls.com/zc\(id)/hls.m3u8"] : urls
         }
@@ -153,6 +155,7 @@ enum ExtraSources {
 
     /// HD subchannels near a place from iHeart and TuneIn, keyed by the main station's call letters.
     static func hdChannels(city: String, tunein: [TuneInItem]) async -> [String: [StreamInfo]] {
+        guard MediaPolicy.privateDirectoryAPIs else { return [:] }
         var out: [String: [(Int, StreamInfo)]] = [:]
         func add(_ call: String, _ n: Int, _ info: StreamInfo) {
             var list = out[call] ?? []
@@ -184,6 +187,7 @@ enum ExtraSources {
     }
 
     static func iHeart(for st: Station) async -> StreamInfo? {
+        guard MediaPolicy.privateDirectoryAPIs else { return nil }
         let call = st.baseCall
         guard let u = URL(string: "https://api.iheart.com/api/v3/search/all?keywords=\(call)&maxRows=8&bundle=false&station=true&artist=false&track=false&playlist=false&podcast=false"),
               let (data, _) = try? await session.data(from: u),

@@ -7,60 +7,278 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		004F0956BC9C71C20A37EC61 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028AA674CE8F77CB5D1FF9CF /* LocationManager.swift */; };
+		0553A559F97925C1713EE38E /* SpeechLabeler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23393070CF40CE0D62F94188 /* SpeechLabeler.swift */; };
+		065A71EBACB19F7A073AC5B2 /* WidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBE72EEA8D26F45F2136DA8C /* WidgetBridge.swift */; };
 		080E54F8F818E3C7BCCDF5BF /* Playlists.swift in Sources */ = {isa = PBXBuildFile; fileRef = C71AA1B284B682BAA26A914F /* Playlists.swift */; };
+		08165DDB947BFD8931E90A7C /* FCCService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA7056EA75BE7BB01A16654 /* FCCService.swift */; };
+		09AC27BAB0229CB116A45F47 /* LockScreenArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60C5E61C635405978D019682 /* LockScreenArt.swift */; };
+		0A412E2A88F9297474720CF0 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79AB5F2F3D4AB36E5D74BF1 /* CloudSync.swift */; };
+		0A4569C6706FF3C9F9DA19FD /* TVViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5A091BD7561D2B197565D3 /* TVViews.swift */; };
+		0A89D92803BBF57ACB68B243 /* RemoteState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C05A8BB1BC54B514661325 /* RemoteState.swift */; };
+		0A9DEB285702CCABE853FF5D /* NowPlayingFeeds.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D01326B221E2B53F30AC43 /* NowPlayingFeeds.swift */; };
 		0E7E55EAC0D4F09BF3902ABC /* PlayerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 343ADA8CB7379D74B38EE8EB /* PlayerViews.swift */; };
+		10709F437863D6A4B0C9FD73 /* PlaybackEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2681E0328D35D0E1F144699 /* PlaybackEvents.swift */; };
+		1189808D4D36346E950036DA /* ListenTogether.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193B1766C4857BC385B20E5D /* ListenTogether.swift */; };
+		11D72D4EA2EB06E845B7F89F /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043160450F33FFDE128B4321 /* Store.swift */; };
+		14125BEE43716B27032CF282 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79AB5F2F3D4AB36E5D74BF1 /* CloudSync.swift */; };
+		165B449F1F4326D6902DDCEA /* ListeningStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84419D56BF5EC13C8CABE57 /* ListeningStats.swift */; };
 		165D324320E5E0BE8D016DAB /* WakeAlarms.swift in Sources */ = {isa = PBXBuildFile; fileRef = D814982A01CB52B57ED34635 /* WakeAlarms.swift */; };
+		1669DF3394F49D3CE633F2FD /* RoutePlannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8966AC2C829CD323F82A35F4 /* RoutePlannerView.swift */; };
+		17A6E01B6C93A15CC6AF4834 /* ListeningLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCFBBCA0F6562738D547134 /* ListeningLog.swift */; };
 		18C9D8F530C038E26E02FB33 /* ContentFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABBF19E4F3185B743F079AE6 /* ContentFilter.swift */; };
+		19267A84C658F01B3BF94E80 /* Playlists.swift in Sources */ = {isa = PBXBuildFile; fileRef = C71AA1B284B682BAA26A914F /* Playlists.swift */; };
+		1A720646E38712542CBF3137 /* TravelRadioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6A916A051782323DF3D47F /* TravelRadioApp.swift */; };
+		1A73C4EFC86C5A177EC5CD0F /* ContentFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABBF19E4F3185B743F079AE6 /* ContentFilter.swift */; };
 		1BF33BD90267F2E081B16006 /* RadioGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40511033C4ACB4A109440B0A /* RadioGenerator.swift */; };
+		1C8E7D3DD6840CB029C307A4 /* RoutePlannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8966AC2C829CD323F82A35F4 /* RoutePlannerView.swift */; };
 		1E543B96F333696F4960CCC9 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028AA674CE8F77CB5D1FF9CF /* LocationManager.swift */; };
+		1F2AC46110B9C8BBF65739A9 /* Handoff.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6A92BAF4154BFFAF0795FC /* Handoff.swift */; };
+		1F88CD9D73FB214495C76A6E /* Handoff.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6A92BAF4154BFFAF0795FC /* Handoff.swift */; };
+		20E929A00042A4767439F108 /* Scanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2375855ED5DA9FC63F19813 /* Scanner.swift */; };
+		20F2D482C6705A018ED24805 /* Handoff.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6A92BAF4154BFFAF0795FC /* Handoff.swift */; };
+		218867EE7F84016219A8847E /* FCCService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA7056EA75BE7BB01A16654 /* FCCService.swift */; };
+		233C9EB04FF95FBEFCD740B3 /* TVViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2234A857BEA739BBD0E3C376 /* TVViews.swift */; };
+		24BE5B779B582A0ED8D75DD1 /* ListeningLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCFBBCA0F6562738D547134 /* ListeningLog.swift */; };
+		260719022BDCE50373AD9AD4 /* SongInfoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCF52E3B08C94C7804E0B0F4 /* SongInfoService.swift */; };
+		28F14EFF44CB266414D27FBE /* RadioActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 860D31A887879C8ABE1CAE45 /* RadioActivity.swift */; };
+		2ABF63025D45A9F489A487AB /* StationsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1110D6AF911A5077384B79B1 /* StationsModel.swift */; };
+		2AF6848638D277332C49954D /* ExtraSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1D7E59286E1BADC7046589 /* ExtraSources.swift */; };
+		2B442377371FBFEF192F2C4A /* RemoteState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C05A8BB1BC54B514661325 /* RemoteState.swift */; };
+		2B4DFE1DD825F116169AEA36 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043160450F33FFDE128B4321 /* Store.swift */; };
+		2BA2678339DDB9599B917A14 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BE4989ACAA19E57E5FA39021 /* Assets.xcassets */; };
+		2BF6C8877EF7751F1E2944FA /* StationDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CE388CAA02E9F9C7275C3B8 /* StationDetailView.swift */; };
+		2CBD9102308D88FDED4D03F3 /* SmartSplitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F8361A9B6CA219230365540 /* SmartSplitter.swift */; };
 		2D0D63EE5C97C8FE05E618FE /* NowPlayingFeeds.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D01326B221E2B53F30AC43 /* NowPlayingFeeds.swift */; };
 		2DE4021913EDE4862AC5D6A3 /* ListeningStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84419D56BF5EC13C8CABE57 /* ListeningStats.swift */; };
 		2E8152A15BDA928688AC06D0 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC6CC34ECC0CCAF26111799 /* Intents.swift */; };
+		2E9B13BCBB42FB37B92DF346 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FEBC0967C76F7B9E3303BCAC /* PrivacyInfo.xcprivacy */; };
+		2F163D7FDE7C06E0136434EC /* TravelRadioWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7A8BF045C41F07B10F416CAB /* TravelRadioWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2FE7402E622FE66994C8FC5E /* Handoff.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6A92BAF4154BFFAF0795FC /* Handoff.swift */; };
+		324CA157F5BB5613C25F5461 /* WidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D365E627C486BECCA1FB4A65 /* WidgetIntents.swift */; };
 		33EA84D93919307C569AB9A5 /* SettingsUpdateWrapped.swift in Sources */ = {isa = PBXBuildFile; fileRef = E74CCFFB99B5B17C93C8068D /* SettingsUpdateWrapped.swift */; };
+		344A86B40B299951DE2E12B8 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DE25AAC7F5875963B39002F /* WidgetSnapshot.swift */; };
+		360274D4E9477364BD2B7FE3 /* RadioActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 860D31A887879C8ABE1CAE45 /* RadioActivity.swift */; };
+		3787160941B2CCDBE63ABE69 /* ListenTogether.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193B1766C4857BC385B20E5D /* ListenTogether.swift */; };
+		38F3357B1D4CFEEEA5068E43 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AC633D5A21D422DA4D39B60 /* HistoryView.swift */; };
+		3D443DC53A45ACA5A0651703 /* DialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F5186F0B26E211D0C6AB2E /* DialView.swift */; };
 		3D742FC639BFCDFA5432DD12 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6670484E2B2025527D3870B1 /* Components.swift */; };
 		3E54EFB33FEF393CA63D0A1D /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043160450F33FFDE128B4321 /* Store.swift */; };
+		409B0AB1D2192D28DE770CE2 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DE25AAC7F5875963B39002F /* WidgetSnapshot.swift */; };
+		40A109B0459EE4AAFDC9918A /* WatchRadioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4D935A4BEBFEFECA5A6E3D5 /* WatchRadioApp.swift */; };
 		42614D3F288D0395A64E3664 /* TVViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5A091BD7561D2B197565D3 /* TVViews.swift */; };
+		42B3A7CB9B6CB32530739E5F /* ListeningStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84419D56BF5EC13C8CABE57 /* ListeningStats.swift */; };
+		4771CE908EEDBD8C32673386 /* PlatformExtras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2174C3A3A0F8F2B9D49679AF /* PlatformExtras.swift */; };
+		484BFF67D4C6CF621DAB422B /* RemoteState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C05A8BB1BC54B514661325 /* RemoteState.swift */; };
+		4A0A7B524100144EFB663B7A /* Station.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4D8041B4149859E20203D2 /* Station.swift */; };
+		4A4699C82A26ADD7F785C80C /* PlatformExtras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2174C3A3A0F8F2B9D49679AF /* PlatformExtras.swift */; };
+		4B28B38510352E21686A80A1 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DE25AAC7F5875963B39002F /* WidgetSnapshot.swift */; };
+		4DFBF48687FFD980F471B5C5 /* WakeAlarmsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48B2100E5D2DF6866BDED7BE /* WakeAlarmsView.swift */; };
+		4E6BBA1DE633C838751E1B06 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028AA674CE8F77CB5D1FF9CF /* LocationManager.swift */; };
+		4F0149BB9D1CD28CC5A95A1D /* StreamService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62572C65E779DA093F3EECC8 /* StreamService.swift */; };
 		50221DD8F280B151406DABEE /* MapLibrarySearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CEDE1171785468FBA477801 /* MapLibrarySearch.swift */; };
+		507437A0450C10F3995F09DB /* RemoteState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C05A8BB1BC54B514661325 /* RemoteState.swift */; };
+		513F4E628358AFC45B37C54C /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79AB5F2F3D4AB36E5D74BF1 /* CloudSync.swift */; };
+		5183EC4B0D935FB2825DEC6D /* PlayerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 343ADA8CB7379D74B38EE8EB /* PlayerViews.swift */; };
 		520B9296742D064AF6A2C37E /* LockScreenArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60C5E61C635405978D019682 /* LockScreenArt.swift */; };
+		5575C3BCB43399767A64A24E /* WidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D365E627C486BECCA1FB4A65 /* WidgetIntents.swift */; };
+		56C003D145D4AB0B3EFAA906 /* ListeningStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84419D56BF5EC13C8CABE57 /* ListeningStats.swift */; };
+		5789807A2537E114887D9BAA /* PlaybackEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2681E0328D35D0E1F144699 /* PlaybackEvents.swift */; };
+		58E566D599C102650936823C /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028AA674CE8F77CB5D1FF9CF /* LocationManager.swift */; };
+		5A6383284C775EEAE79C720E /* ListenTogether.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193B1766C4857BC385B20E5D /* ListenTogether.swift */; };
 		5B8554E2C6065C3C7F8C53AF /* StreamService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62572C65E779DA093F3EECC8 /* StreamService.swift */; };
 		5CC895C0FF2160DA1386D0BE /* SpeechLabeler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23393070CF40CE0D62F94188 /* SpeechLabeler.swift */; };
+		5D6B89B96549423EA389CA4D /* RadioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600AE8E8AE96D50DF1E07738 /* RadioPlayer.swift */; };
+		5E955FE0A76D03FC76B726B9 /* SongInfoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCF52E3B08C94C7804E0B0F4 /* SongInfoService.swift */; };
+		612B9E4CBBE20164188E3114 /* SettingsUpdateWrapped.swift in Sources */ = {isa = PBXBuildFile; fileRef = E74CCFFB99B5B17C93C8068D /* SettingsUpdateWrapped.swift */; };
+		6673D36135D297568848FB23 /* WidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D365E627C486BECCA1FB4A65 /* WidgetIntents.swift */; };
+		670A353CD5CE6B60D4B1E9C1 /* ICYMeta.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3891DB49DFDC559FCF7A2083 /* ICYMeta.swift */; };
+		6779F560DB49C98B7C122448 /* TravelRadioWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CAD2F65C57867615653BB94E /* TravelRadioWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		6F5746FCD12C663D3283371B /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AC633D5A21D422DA4D39B60 /* HistoryView.swift */; };
+		6F6F3D11FFBE351DF0953D44 /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = D53BFF7F60948E26E401BE3C /* WatchBridge.swift */; };
 		6F9D25616B83099825F9C376 /* RadioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600AE8E8AE96D50DF1E07738 /* RadioPlayer.swift */; };
+		718984DCB47FAFE4F2211890 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 452B50B222672BF324A98892 /* AppInfo.swift */; };
 		74AA06F24D3CF6FE878F9DF2 /* CarPlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85B0C639C76875EFB034DC6C /* CarPlay.swift */; };
+		76A80E52A14643E5345CC5C1 /* PlaybackEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2681E0328D35D0E1F144699 /* PlaybackEvents.swift */; };
+		76FA4F3538EDF3CCEB7CD45A /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC6CC34ECC0CCAF26111799 /* Intents.swift */; };
 		772C410632FF7C4C10E0E88F /* SmartSplitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F8361A9B6CA219230365540 /* SmartSplitter.swift */; };
+		7914A2BA026AE502EB5C2BB5 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DE25AAC7F5875963B39002F /* WidgetSnapshot.swift */; };
+		7BF39A8C0C2B29947728FA23 /* Widgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF9A1C0E83F0D1B5A8A608C1 /* Widgets.swift */; };
 		7C05356CC4F873FDA83F0D08 /* ExtraSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1D7E59286E1BADC7046589 /* ExtraSources.swift */; };
 		7D0391BABA4045A2BA4F788F /* DialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F5186F0B26E211D0C6AB2E /* DialView.swift */; };
+		81CCD53110962BB53CD0CD89 /* RadioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600AE8E8AE96D50DF1E07738 /* RadioPlayer.swift */; };
 		8438332F0DC10996FF3EC9F4 /* TravelRadioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6A916A051782323DF3D47F /* TravelRadioApp.swift */; };
+		86EF9078CBEA711456D21768 /* ListeningLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCFBBCA0F6562738D547134 /* ListeningLog.swift */; };
+		8891CFAFCB38928F4CFC7D9C /* ContentFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABBF19E4F3185B743F079AE6 /* ContentFilter.swift */; };
+		89AF73DC5443F37FE0AD949B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0C76E757D2F62C752AD820CD /* Assets.xcassets */; };
+		8B2A3A7B47DB5B44706433D0 /* WidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBE72EEA8D26F45F2136DA8C /* WidgetBridge.swift */; };
 		8C853CDFF757D122DE6985EA /* NearbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC21E1D6B4D3F24F0307180F /* NearbyView.swift */; };
+		90930DCBA764BFE20A4E1DD5 /* Scanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2375855ED5DA9FC63F19813 /* Scanner.swift */; };
+		91F8FEB56C097CB88AC4DA94 /* StudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 070B82594BA11B88DB4D6B77 /* StudioView.swift */; };
+		946B10C61952007C6CC62104 /* RemoteActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58F87EF45F0035F93F2C45F6 /* RemoteActions.swift */; };
+		95E69825A1D8D6F6FD592F2E /* Station.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4D8041B4149859E20203D2 /* Station.swift */; };
+		9633E9F49FA2027787C7348A /* Station.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4D8041B4149859E20203D2 /* Station.swift */; };
 		97F51FE309C71A76966B5561 /* StationDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CE388CAA02E9F9C7275C3B8 /* StationDetailView.swift */; };
+		9BB80D8F985C7FEDB06E2985 /* ExtraSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1D7E59286E1BADC7046589 /* ExtraSources.swift */; };
+		9BF5C27172495E49A9241ABB /* RadioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600AE8E8AE96D50DF1E07738 /* RadioPlayer.swift */; };
+		9FE1640D17B7B44E2970BEC3 /* NearbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC21E1D6B4D3F24F0307180F /* NearbyView.swift */; };
+		A34A30A5A502DCE7A8845C36 /* RemoteActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58F87EF45F0035F93F2C45F6 /* RemoteActions.swift */; };
+		A597B5042D271C0434CC111A /* ExtraSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1D7E59286E1BADC7046589 /* ExtraSources.swift */; };
+		A5EF6B9891B86B4744F25979 /* LiveActivityController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAE264D21D2333A9F5280E60 /* LiveActivityController.swift */; };
+		A7102F88D897C2886D838810 /* FCCService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA7056EA75BE7BB01A16654 /* FCCService.swift */; };
+		A790825D8F068E5E5128997B /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A535993D80E236F6607ECB73 /* DiscoverView.swift */; };
+		A884EC0508053B5BDC05A209 /* RoutePlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1327A1895CBF574EED2E1A78 /* RoutePlanner.swift */; };
+		A8D4852F8661DE053CA92929 /* Scanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2375855ED5DA9FC63F19813 /* Scanner.swift */; };
+		AA1DC1C792916B05B9772AEB /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DE25AAC7F5875963B39002F /* WidgetSnapshot.swift */; };
+		AA64D1791E99AFC9B68404C2 /* ICYMeta.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3891DB49DFDC559FCF7A2083 /* ICYMeta.swift */; };
+		AB21159398197CBEB1D0A5FC /* ICYMeta.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3891DB49DFDC559FCF7A2083 /* ICYMeta.swift */; };
+		ABD4C1FCC0CFE9DD7C8DF6CB /* StationsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1110D6AF911A5077384B79B1 /* StationsModel.swift */; };
+		AC9AE97B666095C71F7B5951 /* TVRadioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70831C806CDADAFCEB513C20 /* TVRadioApp.swift */; };
+		AF66A8AEB4A9390DDA40D445 /* PhoneWatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F853FE0722B804AD7E4F57F0 /* PhoneWatchBridge.swift */; };
+		B11C370596C7CAF45B042C03 /* LiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = E73B8428D24BF66B844DE6A6 /* LiveActivity.swift */; };
+		B167B77CB604E2DCC32D5913 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FEBC0967C76F7B9E3303BCAC /* PrivacyInfo.xcprivacy */; };
+		B201028BEE70D4F1E1813F91 /* StationsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1110D6AF911A5077384B79B1 /* StationsModel.swift */; };
 		B2AACC6039086F7C9C09DC1E /* WakeAlarmsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48B2100E5D2DF6866BDED7BE /* WakeAlarmsView.swift */; };
+		B33B4287E1ABE526A4BBF319 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FEBC0967C76F7B9E3303BCAC /* PrivacyInfo.xcprivacy */; };
+		B50A41EDDEF5533ADB002488 /* ListenTogether.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193B1766C4857BC385B20E5D /* ListenTogether.swift */; };
 		B5BF4F80CD62F062C87D8286 /* Scanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2375855ED5DA9FC63F19813 /* Scanner.swift */; };
+		B6A07883BFF8A3CC03CD6FA2 /* StreamService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62572C65E779DA093F3EECC8 /* StreamService.swift */; };
+		B6B8C782F680FC308D2148BA /* RemoteActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58F87EF45F0035F93F2C45F6 /* RemoteActions.swift */; };
+		B8581985B9718AE86D1221BF /* RoutePlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1327A1895CBF574EED2E1A78 /* RoutePlanner.swift */; };
 		BA7D33C16562973A4E8584FA /* TVService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 588A4C2A0EDA1458E6CAAF2A /* TVService.swift */; };
 		BC384A54346FA4DDE5495041 /* FCCService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA7056EA75BE7BB01A16654 /* FCCService.swift */; };
 		BDFE1C8E012BDFA57B333C9C /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A888334F8E8E217E7CA6A7 /* UpdateChecker.swift */; };
+		BF4957A5EEC427780479E027 /* PhoneWatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F853FE0722B804AD7E4F57F0 /* PhoneWatchBridge.swift */; };
+		BFA9A5D6BAA50AD92D3F4E52 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7570835DF388E6D5AE761D81 /* PrivacyInfo.xcprivacy */; };
+		C0B2B4ACB0899D875470027F /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A535993D80E236F6607ECB73 /* DiscoverView.swift */; };
+		C18AB4FCEB9AF8C374676220 /* WatchViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3055DFB203D190FC13F2172B /* WatchViews.swift */; };
+		C19904586708F441816D1946 /* StreamService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62572C65E779DA093F3EECC8 /* StreamService.swift */; };
+		C241733A91F143C09AEE609B /* WakeAlarms.swift in Sources */ = {isa = PBXBuildFile; fileRef = D814982A01CB52B57ED34635 /* WakeAlarms.swift */; };
+		C54B9AEDF0050AE3202CAC69 /* Recorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 534E4ED9FC23F82B4B6F277A /* Recorder.swift */; };
+		C5756376FBA1693CA6F4C984 /* TVService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 588A4C2A0EDA1458E6CAAF2A /* TVService.swift */; };
+		C65AAA653DDFAF71F6663F21 /* ContentFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABBF19E4F3185B743F079AE6 /* ContentFilter.swift */; };
+		C6D7ECBD5F66363825FC287E /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A888334F8E8E217E7CA6A7 /* UpdateChecker.swift */; };
+		C7C556B8D814CB0040505EAE /* TravelRadioWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = FDADE5F592587ED4636168B7 /* TravelRadioWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C88E94A4C1E4B7EEFC55A89F /* NowPlayingFeeds.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D01326B221E2B53F30AC43 /* NowPlayingFeeds.swift */; };
+		C9A3EB28D0A73D656A6A6F66 /* Complications.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3BA8B89C9E0253812359B20 /* Complications.swift */; };
+		CBF958B9DFEEC4044F8B8216 /* WidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBE72EEA8D26F45F2136DA8C /* WidgetBridge.swift */; };
+		CC06A5817CE69A2B22A21971 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 452B50B222672BF324A98892 /* AppInfo.swift */; };
 		CF4FA3C64E776224A7665290 /* Station.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4D8041B4149859E20203D2 /* Station.swift */; };
 		CFB37BDAD4E0CBAC017000E6 /* SongViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A8D8E5DB86F81347CC358F0 /* SongViews.swift */; };
 		D13061AA14290851490B1F4B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2EBB90FAF7043F8F8D1F2AF4 /* Assets.xcassets */; };
+		D2A7588A0BAF2B278D8678E5 /* PlaybackEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2681E0328D35D0E1F144699 /* PlaybackEvents.swift */; };
+		D4CE717B6131B1BA508C8443 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043160450F33FFDE128B4321 /* Store.swift */; };
+		D99B5134ED03F30FAFC5697E /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6670484E2B2025527D3870B1 /* Components.swift */; };
+		DAAA320A169391D6B900B520 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FEBC0967C76F7B9E3303BCAC /* PrivacyInfo.xcprivacy */; };
+		E2240B83D574F952D4526D67 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 452B50B222672BF324A98892 /* AppInfo.swift */; };
+		E2CF592216F0B22246DC62A9 /* ListeningLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCFBBCA0F6562738D547134 /* ListeningLog.swift */; };
+		E2E200F907FEA7605544264E /* LiveActivityController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAE264D21D2333A9F5280E60 /* LiveActivityController.swift */; };
+		E447DD7F19FA1BA75453C67B /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DE25AAC7F5875963B39002F /* WidgetSnapshot.swift */; };
 		E5A5148DC511178DB60F56F0 /* ICYMeta.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3891DB49DFDC559FCF7A2083 /* ICYMeta.swift */; };
+		E6439A1C7C63623912B7982A /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 452B50B222672BF324A98892 /* AppInfo.swift */; };
 		E66CBD2B674AFCF1BB7F0372 /* SongInfoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCF52E3B08C94C7804E0B0F4 /* SongInfoService.swift */; };
+		EB439CC7E667C641FBCBB805 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79AB5F2F3D4AB36E5D74BF1 /* CloudSync.swift */; };
+		ED152BAF72E97A7D656947A5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7DE767D17D840DE4C9C4BC21 /* PrivacyInfo.xcprivacy */; };
+		ED7FD0A7D8EDD4288ECB6594 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EB67CEF0DB940F8182EBDD46 /* Assets.xcassets */; };
+		EDAD6257F0D08F2DEAC690B2 /* SongInfoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCF52E3B08C94C7804E0B0F4 /* SongInfoService.swift */; };
+		F01ED280E2BDC42F4605B6A1 /* MapLibrarySearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CEDE1171785468FBA477801 /* MapLibrarySearch.swift */; };
 		F173705D0E63BA5C3FCA72FA /* StationsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1110D6AF911A5077384B79B1 /* StationsModel.swift */; };
+		F2A47A83B933E16092EBCC84 /* CarPlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85B0C639C76875EFB034DC6C /* CarPlay.swift */; };
 		F34750E7335C7A6C9F22328C /* Recorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 534E4ED9FC23F82B4B6F277A /* Recorder.swift */; };
+		F5D69E24BBF3236E5005E084 /* RemoteActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58F87EF45F0035F93F2C45F6 /* RemoteActions.swift */; };
+		F6513002CBBEC22C9B72CBAA /* RadioActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 860D31A887879C8ABE1CAE45 /* RadioActivity.swift */; };
+		F74FF0EDD273D11580981CE2 /* NowPlayingFeeds.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D01326B221E2B53F30AC43 /* NowPlayingFeeds.swift */; };
+		F7DC7AE73DB9A69814E49625 /* WidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBE72EEA8D26F45F2136DA8C /* WidgetBridge.swift */; };
+		F84F4E2FB57C8863B2C7B173 /* RadioGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40511033C4ACB4A109440B0A /* RadioGenerator.swift */; };
 		FC572FF8305D7152572DDB13 /* StudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 070B82594BA11B88DB4D6B77 /* StudioView.swift */; };
+		FD830E14961EC2B7657495AD /* SongViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A8D8E5DB86F81347CC358F0 /* SongViews.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0750264302FA1C7ABBE24ED2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F382DC70F2ADF2798956ACED /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CECDB49A439D8937939D779D;
+			remoteInfo = TravelRadioWatch;
+		};
+		1E47B550F028D6F397944496 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F382DC70F2ADF2798956ACED /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9EEE08B70A9C82EBD04B3F2D;
+			remoteInfo = TravelRadioWatchWidgets;
+		};
+		AFD4FC1C8887747A04F31D37 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F382DC70F2ADF2798956ACED /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0AE0040449711C748DEE9906;
+			remoteInfo = TravelRadioWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CE285D38B7DB1194307D5EDB /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				2F163D7FDE7C06E0136434EC /* TravelRadioWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D2830E75CBC9ECEA1DCFB991 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6779F560DB49C98B7C122448 /* TravelRadioWatchWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FC1E23F959B3BD4BB4AAD6C5 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				C7C556B8D814CB0040505EAE /* TravelRadioWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		028AA674CE8F77CB5D1FF9CF /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		043160450F33FFDE128B4321 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		070B82594BA11B88DB4D6B77 /* StudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioView.swift; sourceTree = "<group>"; };
+		0AC633D5A21D422DA4D39B60 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		0C76E757D2F62C752AD820CD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1110D6AF911A5077384B79B1 /* StationsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationsModel.swift; sourceTree = "<group>"; };
+		1327A1895CBF574EED2E1A78 /* RoutePlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePlanner.swift; sourceTree = "<group>"; };
+		193B1766C4857BC385B20E5D /* ListenTogether.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenTogether.swift; sourceTree = "<group>"; };
+		2174C3A3A0F8F2B9D49679AF /* PlatformExtras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformExtras.swift; sourceTree = "<group>"; };
+		2234A857BEA739BBD0E3C376 /* TVViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVViews.swift; sourceTree = "<group>"; };
 		23393070CF40CE0D62F94188 /* SpeechLabeler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechLabeler.swift; sourceTree = "<group>"; };
 		2EBB90FAF7043F8F8D1F2AF4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3055DFB203D190FC13F2172B /* WatchViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchViews.swift; sourceTree = "<group>"; };
 		343ADA8CB7379D74B38EE8EB /* PlayerViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViews.swift; sourceTree = "<group>"; };
 		3891DB49DFDC559FCF7A2083 /* ICYMeta.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICYMeta.swift; sourceTree = "<group>"; };
+		3DE25AAC7F5875963B39002F /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
 		40511033C4ACB4A109440B0A /* RadioGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioGenerator.swift; sourceTree = "<group>"; };
+		452B50B222672BF324A98892 /* AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfo.swift; sourceTree = "<group>"; };
 		48B2100E5D2DF6866BDED7BE /* WakeAlarmsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeAlarmsView.swift; sourceTree = "<group>"; };
 		4A5A091BD7561D2B197565D3 /* TVViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVViews.swift; sourceTree = "<group>"; };
 		534E4ED9FC23F82B4B6F277A /* Recorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recorder.swift; sourceTree = "<group>"; };
+		575D51DB079AB86A90CB26D0 /* TravelRadioTV.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TravelRadioTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		588A4C2A0EDA1458E6CAAF2A /* TVService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVService.swift; sourceTree = "<group>"; };
+		58F87EF45F0035F93F2C45F6 /* RemoteActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteActions.swift; sourceTree = "<group>"; };
 		59A888334F8E8E217E7CA6A7 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		5CEDE1171785468FBA477801 /* MapLibrarySearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapLibrarySearch.swift; sourceTree = "<group>"; };
 		600AE8E8AE96D50DF1E07738 /* RadioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioPlayer.swift; sourceTree = "<group>"; };
@@ -72,26 +290,71 @@
 		6CE388CAA02E9F9C7275C3B8 /* StationDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationDetailView.swift; sourceTree = "<group>"; };
 		6EC6CC34ECC0CCAF26111799 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
 		6F1D7E59286E1BADC7046589 /* ExtraSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtraSources.swift; sourceTree = "<group>"; };
+		70831C806CDADAFCEB513C20 /* TVRadioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVRadioApp.swift; sourceTree = "<group>"; };
+		7570835DF388E6D5AE761D81 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		79686321CE6CFAD6F69D1130 /* TravelRadio.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TravelRadio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7A8BF045C41F07B10F416CAB /* TravelRadioWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TravelRadioWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7DE767D17D840DE4C9C4BC21 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		85B0C639C76875EFB034DC6C /* CarPlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlay.swift; sourceTree = "<group>"; };
+		860D31A887879C8ABE1CAE45 /* RadioActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioActivity.swift; sourceTree = "<group>"; };
+		8966AC2C829CD323F82A35F4 /* RoutePlannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePlannerView.swift; sourceTree = "<group>"; };
+		8CCFBBCA0F6562738D547134 /* ListeningLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListeningLog.swift; sourceTree = "<group>"; };
 		8F8361A9B6CA219230365540 /* SmartSplitter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartSplitter.swift; sourceTree = "<group>"; };
 		9A8D8E5DB86F81347CC358F0 /* SongViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongViews.swift; sourceTree = "<group>"; };
 		9B4D8041B4149859E20203D2 /* Station.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Station.swift; sourceTree = "<group>"; };
-		9B808B0AEA744305EA52EED3 /* TravelRadio.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TravelRadio.entitlements; sourceTree = "<group>"; };
+		A535993D80E236F6607ECB73 /* DiscoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverView.swift; sourceTree = "<group>"; };
+		A79AB5F2F3D4AB36E5D74BF1 /* CloudSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSync.swift; sourceTree = "<group>"; };
 		A84419D56BF5EC13C8CABE57 /* ListeningStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListeningStats.swift; sourceTree = "<group>"; };
 		ABBF19E4F3185B743F079AE6 /* ContentFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentFilter.swift; sourceTree = "<group>"; };
 		AC21E1D6B4D3F24F0307180F /* NearbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyView.swift; sourceTree = "<group>"; };
+		AF9A1C0E83F0D1B5A8A608C1 /* Widgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widgets.swift; sourceTree = "<group>"; };
+		B2681E0328D35D0E1F144699 /* PlaybackEvents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackEvents.swift; sourceTree = "<group>"; };
 		BBA7056EA75BE7BB01A16654 /* FCCService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FCCService.swift; sourceTree = "<group>"; };
+		BE4989ACAA19E57E5FA39021 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C71AA1B284B682BAA26A914F /* Playlists.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playlists.swift; sourceTree = "<group>"; };
+		CAD2F65C57867615653BB94E /* TravelRadioWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TravelRadioWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D150A3A04698D0BF7BA05102 /* TravelRadioVision.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TravelRadioVision.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D365E627C486BECCA1FB4A65 /* WidgetIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetIntents.swift; sourceTree = "<group>"; };
+		D3BA8B89C9E0253812359B20 /* Complications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Complications.swift; sourceTree = "<group>"; };
+		D53BFF7F60948E26E401BE3C /* WatchBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
 		D814982A01CB52B57ED34635 /* WakeAlarms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeAlarms.swift; sourceTree = "<group>"; };
+		DBE72EEA8D26F45F2136DA8C /* WidgetBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridge.swift; sourceTree = "<group>"; };
+		DC6A92BAF4154BFFAF0795FC /* Handoff.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Handoff.swift; sourceTree = "<group>"; };
 		DCF52E3B08C94C7804E0B0F4 /* SongInfoService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongInfoService.swift; sourceTree = "<group>"; };
-		E71231742ED44446EBC13C24 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E73B8428D24BF66B844DE6A6 /* LiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivity.swift; sourceTree = "<group>"; };
 		E74CCFFB99B5B17C93C8068D /* SettingsUpdateWrapped.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsUpdateWrapped.swift; sourceTree = "<group>"; };
+		EAE264D21D2333A9F5280E60 /* LiveActivityController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityController.swift; sourceTree = "<group>"; };
+		EB67CEF0DB940F8182EBDD46 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F2375855ED5DA9FC63F19813 /* Scanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scanner.swift; sourceTree = "<group>"; };
+		F4D935A4BEBFEFECA5A6E3D5 /* WatchRadioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRadioApp.swift; sourceTree = "<group>"; };
+		F7C05A8BB1BC54B514661325 /* RemoteState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteState.swift; sourceTree = "<group>"; };
+		F853FE0722B804AD7E4F57F0 /* PhoneWatchBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneWatchBridge.swift; sourceTree = "<group>"; };
 		FB6A916A051782323DF3D47F /* TravelRadioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelRadioApp.swift; sourceTree = "<group>"; };
+		FDADE5F592587ED4636168B7 /* TravelRadioWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TravelRadioWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FEBC0967C76F7B9E3303BCAC /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		0632375747F13DC727028B39 /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				E73B8428D24BF66B844DE6A6 /* LiveActivity.swift */,
+				7DE767D17D840DE4C9C4BC21 /* PrivacyInfo.xcprivacy */,
+				AF9A1C0E83F0D1B5A8A608C1 /* Widgets.swift */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		0A2446528D85490CB6EEFBF0 /* SharedLite */ = {
+			isa = PBXGroup;
+			children = (
+				860D31A887879C8ABE1CAE45 /* RadioActivity.swift */,
+				D365E627C486BECCA1FB4A65 /* WidgetIntents.swift */,
+				3DE25AAC7F5875963B39002F /* WidgetSnapshot.swift */,
+			);
+			path = SharedLite;
+			sourceTree = "<group>";
+		};
 		1A599C7329D4FADC6B943C86 /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -106,6 +369,7 @@
 			isa = PBXGroup;
 			children = (
 				1A599C7329D4FADC6B943C86 /* App */,
+				BEFF824273B52F51975CA17A /* Features */,
 				A41E38A7A7FCAFC6DFCF5742 /* Models */,
 				82592C6B6FB463C0ED6127B5 /* Resources */,
 				F793A82D464CFB6D0956F973 /* Services */,
@@ -114,20 +378,70 @@
 			path = TravelRadio;
 			sourceTree = "<group>";
 		};
+		6BBF1D0FC401F303023920B8 /* WatchApp */ = {
+			isa = PBXGroup;
+			children = (
+				0C76E757D2F62C752AD820CD /* Assets.xcassets */,
+				D53BFF7F60948E26E401BE3C /* WatchBridge.swift */,
+				F4D935A4BEBFEFECA5A6E3D5 /* WatchRadioApp.swift */,
+				3055DFB203D190FC13F2172B /* WatchViews.swift */,
+			);
+			path = WatchApp;
+			sourceTree = "<group>";
+		};
+		7648A5BACE48D2915D80D07E /* WatchWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				D3BA8B89C9E0253812359B20 /* Complications.swift */,
+				7570835DF388E6D5AE761D81 /* PrivacyInfo.xcprivacy */,
+			);
+			path = WatchWidgets;
+			sourceTree = "<group>";
+		};
 		82592C6B6FB463C0ED6127B5 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
 				2EBB90FAF7043F8F8D1F2AF4 /* Assets.xcassets */,
-				E71231742ED44446EBC13C24 /* Info.plist */,
-				9B808B0AEA744305EA52EED3 /* TravelRadio.entitlements */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		8604E4FABCEF145547A4E90E /* TVApp */ = {
+			isa = PBXGroup;
+			children = (
+				BE4989ACAA19E57E5FA39021 /* Assets.xcassets */,
+				70831C806CDADAFCEB513C20 /* TVRadioApp.swift */,
+				2234A857BEA739BBD0E3C376 /* TVViews.swift */,
+			);
+			path = TVApp;
+			sourceTree = "<group>";
+		};
+		8B205365CE9ABD7C46EB2717 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				452B50B222672BF324A98892 /* AppInfo.swift */,
+				A79AB5F2F3D4AB36E5D74BF1 /* CloudSync.swift */,
+				DC6A92BAF4154BFFAF0795FC /* Handoff.swift */,
+				8CCFBBCA0F6562738D547134 /* ListeningLog.swift */,
+				193B1766C4857BC385B20E5D /* ListenTogether.swift */,
+				B2681E0328D35D0E1F144699 /* PlaybackEvents.swift */,
+				FEBC0967C76F7B9E3303BCAC /* PrivacyInfo.xcprivacy */,
+				58F87EF45F0035F93F2C45F6 /* RemoteActions.swift */,
+				F7C05A8BB1BC54B514661325 /* RemoteState.swift */,
+				DBE72EEA8D26F45F2136DA8C /* WidgetBridge.swift */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 		9A06DD0435F30FCBC2C89E1E /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				79686321CE6CFAD6F69D1130 /* TravelRadio.app */,
+				575D51DB079AB86A90CB26D0 /* TravelRadioTV.app */,
+				D150A3A04698D0BF7BA05102 /* TravelRadioVision.app */,
+				FDADE5F592587ED4636168B7 /* TravelRadioWatch.app */,
+				CAD2F65C57867615653BB94E /* TravelRadioWatchWidgets.appex */,
+				7A8BF045C41F07B10F416CAB /* TravelRadioWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -161,9 +475,38 @@
 		B0AA51DC302F9136E1A59708 = {
 			isa = PBXGroup;
 			children = (
+				8B205365CE9ABD7C46EB2717 /* Shared */,
+				0A2446528D85490CB6EEFBF0 /* SharedLite */,
 				5C08CB11CEA1E4684DD1E20B /* TravelRadio */,
+				8604E4FABCEF145547A4E90E /* TVApp */,
+				BCD2BF4E2CDD7D217F32508A /* VisionApp */,
+				6BBF1D0FC401F303023920B8 /* WatchApp */,
+				7648A5BACE48D2915D80D07E /* WatchWidgets */,
+				0632375747F13DC727028B39 /* Widgets */,
 				9A06DD0435F30FCBC2C89E1E /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		BCD2BF4E2CDD7D217F32508A /* VisionApp */ = {
+			isa = PBXGroup;
+			children = (
+				EB67CEF0DB940F8182EBDD46 /* Assets.xcassets */,
+			);
+			path = VisionApp;
+			sourceTree = "<group>";
+		};
+		BEFF824273B52F51975CA17A /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				A535993D80E236F6607ECB73 /* DiscoverView.swift */,
+				0AC633D5A21D422DA4D39B60 /* HistoryView.swift */,
+				EAE264D21D2333A9F5280E60 /* LiveActivityController.swift */,
+				F853FE0722B804AD7E4F57F0 /* PhoneWatchBridge.swift */,
+				2174C3A3A0F8F2B9D49679AF /* PlatformExtras.swift */,
+				1327A1895CBF574EED2E1A78 /* RoutePlanner.swift */,
+				8966AC2C829CD323F82A35F4 /* RoutePlannerView.swift */,
+			);
+			path = Features;
 			sourceTree = "<group>";
 		};
 		F793A82D464CFB6D0956F973 /* Services */ = {
@@ -198,16 +541,112 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		082F6C746C4E9F1BA71276FF /* TravelRadioVision */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0710288C303241B53373D24A /* Build configuration list for PBXNativeTarget "TravelRadioVision" */;
+			buildPhases = (
+				92B762EAA78888188E6A63B2 /* Sources */,
+				C38EB6B6BA6709C294C5D15F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TravelRadioVision;
+			packageProductDependencies = (
+			);
+			productName = TravelRadioVision;
+			productReference = D150A3A04698D0BF7BA05102 /* TravelRadioVision.app */;
+			productType = "com.apple.product-type.application";
+		};
+		0AE0040449711C748DEE9906 /* TravelRadioWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 080F939B612270261148BBED /* Build configuration list for PBXNativeTarget "TravelRadioWidgets" */;
+			buildPhases = (
+				05F3C7FFE3AAAE7815AEC34E /* Sources */,
+				D83410077400484B81EBBE46 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TravelRadioWidgets;
+			packageProductDependencies = (
+			);
+			productName = TravelRadioWidgets;
+			productReference = 7A8BF045C41F07B10F416CAB /* TravelRadioWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		9EEE08B70A9C82EBD04B3F2D /* TravelRadioWatchWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2FA042851A7CFFF8DC5F4370 /* Build configuration list for PBXNativeTarget "TravelRadioWatchWidgets" */;
+			buildPhases = (
+				9F77A94F29EE01015D892E33 /* Sources */,
+				832604AEF931703E251C415D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TravelRadioWatchWidgets;
+			packageProductDependencies = (
+			);
+			productName = TravelRadioWatchWidgets;
+			productReference = CAD2F65C57867615653BB94E /* TravelRadioWatchWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CECDB49A439D8937939D779D /* TravelRadioWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 90D43864B4F40981FE5D1EAE /* Build configuration list for PBXNativeTarget "TravelRadioWatch" */;
+			buildPhases = (
+				CFA99D8503C0C2DABFF11F52 /* Sources */,
+				932E3C72D2F06B58A55BA9A7 /* Resources */,
+				D2830E75CBC9ECEA1DCFB991 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				219DB9756E9ABF7F92075BED /* PBXTargetDependency */,
+			);
+			name = TravelRadioWatch;
+			packageProductDependencies = (
+			);
+			productName = TravelRadioWatch;
+			productReference = FDADE5F592587ED4636168B7 /* TravelRadioWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D72B7D281595318A8ACB7502 /* TravelRadioTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 75B38925E8AEC71DF1B92EAD /* Build configuration list for PBXNativeTarget "TravelRadioTV" */;
+			buildPhases = (
+				F7835E65337042ECC7925A8F /* Sources */,
+				52C5991FCF9E4F146D6D5D16 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TravelRadioTV;
+			packageProductDependencies = (
+			);
+			productName = TravelRadioTV;
+			productReference = 575D51DB079AB86A90CB26D0 /* TravelRadioTV.app */;
+			productType = "com.apple.product-type.application";
+		};
 		F8EEC693380245096B273886 /* TravelRadio */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = DB1835B99E5BEA995C3FAF0E /* Build configuration list for PBXNativeTarget "TravelRadio" */;
 			buildPhases = (
 				DD4B0E3849B76898321C2379 /* Sources */,
 				84491E9111FE3A78D298A547 /* Resources */,
+				CE285D38B7DB1194307D5EDB /* Embed Foundation Extensions */,
+				FC1E23F959B3BD4BB4AAD6C5 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				60688BEBE3D1FA6BACCCAB37 /* PBXTargetDependency */,
+				11CAAEE76BC6C1E53D8E92C4 /* PBXTargetDependency */,
 			);
 			name = TravelRadio;
 			packageProductDependencies = (
@@ -225,7 +664,28 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					082F6C746C4E9F1BA71276FF = {
+						DevelopmentTeam = 356BJ4JVMN;
+						ProvisioningStyle = Automatic;
+					};
+					0AE0040449711C748DEE9906 = {
+						DevelopmentTeam = 356BJ4JVMN;
+						ProvisioningStyle = Automatic;
+					};
+					9EEE08B70A9C82EBD04B3F2D = {
+						DevelopmentTeam = 356BJ4JVMN;
+						ProvisioningStyle = Automatic;
+					};
+					CECDB49A439D8937939D779D = {
+						DevelopmentTeam = 356BJ4JVMN;
+						ProvisioningStyle = Automatic;
+					};
+					D72B7D281595318A8ACB7502 = {
+						DevelopmentTeam = 356BJ4JVMN;
+						ProvisioningStyle = Automatic;
+					};
 					F8EEC693380245096B273886 = {
+						DevelopmentTeam = 356BJ4JVMN;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -245,45 +705,228 @@
 			projectRoot = "";
 			targets = (
 				F8EEC693380245096B273886 /* TravelRadio */,
+				0AE0040449711C748DEE9906 /* TravelRadioWidgets */,
+				082F6C746C4E9F1BA71276FF /* TravelRadioVision */,
+				D72B7D281595318A8ACB7502 /* TravelRadioTV */,
+				CECDB49A439D8937939D779D /* TravelRadioWatch */,
+				9EEE08B70A9C82EBD04B3F2D /* TravelRadioWatchWidgets */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		52C5991FCF9E4F146D6D5D16 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2BA2678339DDB9599B917A14 /* Assets.xcassets in Resources */,
+				DAAA320A169391D6B900B520 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		832604AEF931703E251C415D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BFA9A5D6BAA50AD92D3F4E52 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		84491E9111FE3A78D298A547 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				D13061AA14290851490B1F4B /* Assets.xcassets in Resources */,
+				B33B4287E1ABE526A4BBF319 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		932E3C72D2F06B58A55BA9A7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				89AF73DC5443F37FE0AD949B /* Assets.xcassets in Resources */,
+				B167B77CB604E2DCC32D5913 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C38EB6B6BA6709C294C5D15F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED7FD0A7D8EDD4288ECB6594 /* Assets.xcassets in Resources */,
+				2E9B13BCBB42FB37B92DF346 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D83410077400484B81EBBE46 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED152BAF72E97A7D656947A5 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		05F3C7FFE3AAAE7815AEC34E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B11C370596C7CAF45B042C03 /* LiveActivity.swift in Sources */,
+				360274D4E9477364BD2B7FE3 /* RadioActivity.swift in Sources */,
+				324CA157F5BB5613C25F5461 /* WidgetIntents.swift in Sources */,
+				7914A2BA026AE502EB5C2BB5 /* WidgetSnapshot.swift in Sources */,
+				7BF39A8C0C2B29947728FA23 /* Widgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		92B762EAA78888188E6A63B2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E6439A1C7C63623912B7982A /* AppInfo.swift in Sources */,
+				F2A47A83B933E16092EBCC84 /* CarPlay.swift in Sources */,
+				14125BEE43716B27032CF282 /* CloudSync.swift in Sources */,
+				D99B5134ED03F30FAFC5697E /* Components.swift in Sources */,
+				8891CFAFCB38928F4CFC7D9C /* ContentFilter.swift in Sources */,
+				3D443DC53A45ACA5A0651703 /* DialView.swift in Sources */,
+				A790825D8F068E5E5128997B /* DiscoverView.swift in Sources */,
+				A597B5042D271C0434CC111A /* ExtraSources.swift in Sources */,
+				08165DDB947BFD8931E90A7C /* FCCService.swift in Sources */,
+				2FE7402E622FE66994C8FC5E /* Handoff.swift in Sources */,
+				38F3357B1D4CFEEEA5068E43 /* HistoryView.swift in Sources */,
+				AB21159398197CBEB1D0A5FC /* ICYMeta.swift in Sources */,
+				76FA4F3538EDF3CCEB7CD45A /* Intents.swift in Sources */,
+				5A6383284C775EEAE79C720E /* ListenTogether.swift in Sources */,
+				86EF9078CBEA711456D21768 /* ListeningLog.swift in Sources */,
+				165B449F1F4326D6902DDCEA /* ListeningStats.swift in Sources */,
+				A5EF6B9891B86B4744F25979 /* LiveActivityController.swift in Sources */,
+				4E6BBA1DE633C838751E1B06 /* LocationManager.swift in Sources */,
+				09AC27BAB0229CB116A45F47 /* LockScreenArt.swift in Sources */,
+				F01ED280E2BDC42F4605B6A1 /* MapLibrarySearch.swift in Sources */,
+				9FE1640D17B7B44E2970BEC3 /* NearbyView.swift in Sources */,
+				C88E94A4C1E4B7EEFC55A89F /* NowPlayingFeeds.swift in Sources */,
+				AF66A8AEB4A9390DDA40D445 /* PhoneWatchBridge.swift in Sources */,
+				4771CE908EEDBD8C32673386 /* PlatformExtras.swift in Sources */,
+				D2A7588A0BAF2B278D8678E5 /* PlaybackEvents.swift in Sources */,
+				5183EC4B0D935FB2825DEC6D /* PlayerViews.swift in Sources */,
+				19267A84C658F01B3BF94E80 /* Playlists.swift in Sources */,
+				28F14EFF44CB266414D27FBE /* RadioActivity.swift in Sources */,
+				F84F4E2FB57C8863B2C7B173 /* RadioGenerator.swift in Sources */,
+				5D6B89B96549423EA389CA4D /* RadioPlayer.swift in Sources */,
+				C54B9AEDF0050AE3202CAC69 /* Recorder.swift in Sources */,
+				B6B8C782F680FC308D2148BA /* RemoteActions.swift in Sources */,
+				484BFF67D4C6CF621DAB422B /* RemoteState.swift in Sources */,
+				A884EC0508053B5BDC05A209 /* RoutePlanner.swift in Sources */,
+				1669DF3394F49D3CE633F2FD /* RoutePlannerView.swift in Sources */,
+				A8D4852F8661DE053CA92929 /* Scanner.swift in Sources */,
+				612B9E4CBBE20164188E3114 /* SettingsUpdateWrapped.swift in Sources */,
+				2CBD9102308D88FDED4D03F3 /* SmartSplitter.swift in Sources */,
+				5E955FE0A76D03FC76B726B9 /* SongInfoService.swift in Sources */,
+				FD830E14961EC2B7657495AD /* SongViews.swift in Sources */,
+				0553A559F97925C1713EE38E /* SpeechLabeler.swift in Sources */,
+				9633E9F49FA2027787C7348A /* Station.swift in Sources */,
+				2BF6C8877EF7751F1E2944FA /* StationDetailView.swift in Sources */,
+				B201028BEE70D4F1E1813F91 /* StationsModel.swift in Sources */,
+				D4CE717B6131B1BA508C8443 /* Store.swift in Sources */,
+				4F0149BB9D1CD28CC5A95A1D /* StreamService.swift in Sources */,
+				91F8FEB56C097CB88AC4DA94 /* StudioView.swift in Sources */,
+				C5756376FBA1693CA6F4C984 /* TVService.swift in Sources */,
+				0A4569C6706FF3C9F9DA19FD /* TVViews.swift in Sources */,
+				1A720646E38712542CBF3137 /* TravelRadioApp.swift in Sources */,
+				C6D7ECBD5F66363825FC287E /* UpdateChecker.swift in Sources */,
+				C241733A91F143C09AEE609B /* WakeAlarms.swift in Sources */,
+				4DFBF48687FFD980F471B5C5 /* WakeAlarmsView.swift in Sources */,
+				065A71EBACB19F7A073AC5B2 /* WidgetBridge.swift in Sources */,
+				6673D36135D297568848FB23 /* WidgetIntents.swift in Sources */,
+				E447DD7F19FA1BA75453C67B /* WidgetSnapshot.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9F77A94F29EE01015D892E33 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C9A3EB28D0A73D656A6A6F66 /* Complications.swift in Sources */,
+				AA1DC1C792916B05B9772AEB /* WidgetSnapshot.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CFA99D8503C0C2DABFF11F52 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E2240B83D574F952D4526D67 /* AppInfo.swift in Sources */,
+				EB439CC7E667C641FBCBB805 /* CloudSync.swift in Sources */,
+				C65AAA653DDFAF71F6663F21 /* ContentFilter.swift in Sources */,
+				2AF6848638D277332C49954D /* ExtraSources.swift in Sources */,
+				A7102F88D897C2886D838810 /* FCCService.swift in Sources */,
+				20F2D482C6705A018ED24805 /* Handoff.swift in Sources */,
+				AA64D1791E99AFC9B68404C2 /* ICYMeta.swift in Sources */,
+				1189808D4D36346E950036DA /* ListenTogether.swift in Sources */,
+				17A6E01B6C93A15CC6AF4834 /* ListeningLog.swift in Sources */,
+				56C003D145D4AB0B3EFAA906 /* ListeningStats.swift in Sources */,
+				58E566D599C102650936823C /* LocationManager.swift in Sources */,
+				F74FF0EDD273D11580981CE2 /* NowPlayingFeeds.swift in Sources */,
+				5789807A2537E114887D9BAA /* PlaybackEvents.swift in Sources */,
+				81CCD53110962BB53CD0CD89 /* RadioPlayer.swift in Sources */,
+				A34A30A5A502DCE7A8845C36 /* RemoteActions.swift in Sources */,
+				0A89D92803BBF57ACB68B243 /* RemoteState.swift in Sources */,
+				90930DCBA764BFE20A4E1DD5 /* Scanner.swift in Sources */,
+				EDAD6257F0D08F2DEAC690B2 /* SongInfoService.swift in Sources */,
+				4A0A7B524100144EFB663B7A /* Station.swift in Sources */,
+				2ABF63025D45A9F489A487AB /* StationsModel.swift in Sources */,
+				2B4DFE1DD825F116169AEA36 /* Store.swift in Sources */,
+				C19904586708F441816D1946 /* StreamService.swift in Sources */,
+				6F6F3D11FFBE351DF0953D44 /* WatchBridge.swift in Sources */,
+				40A109B0459EE4AAFDC9918A /* WatchRadioApp.swift in Sources */,
+				C18AB4FCEB9AF8C374676220 /* WatchViews.swift in Sources */,
+				F7DC7AE73DB9A69814E49625 /* WidgetBridge.swift in Sources */,
+				4B28B38510352E21686A80A1 /* WidgetSnapshot.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		DD4B0E3849B76898321C2379 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				718984DCB47FAFE4F2211890 /* AppInfo.swift in Sources */,
 				74AA06F24D3CF6FE878F9DF2 /* CarPlay.swift in Sources */,
+				513F4E628358AFC45B37C54C /* CloudSync.swift in Sources */,
 				3D742FC639BFCDFA5432DD12 /* Components.swift in Sources */,
 				18C9D8F530C038E26E02FB33 /* ContentFilter.swift in Sources */,
 				7D0391BABA4045A2BA4F788F /* DialView.swift in Sources */,
+				C0B2B4ACB0899D875470027F /* DiscoverView.swift in Sources */,
 				7C05356CC4F873FDA83F0D08 /* ExtraSources.swift in Sources */,
 				BC384A54346FA4DDE5495041 /* FCCService.swift in Sources */,
+				1F2AC46110B9C8BBF65739A9 /* Handoff.swift in Sources */,
+				6F5746FCD12C663D3283371B /* HistoryView.swift in Sources */,
 				E5A5148DC511178DB60F56F0 /* ICYMeta.swift in Sources */,
 				2E8152A15BDA928688AC06D0 /* Intents.swift in Sources */,
+				B50A41EDDEF5533ADB002488 /* ListenTogether.swift in Sources */,
+				E2CF592216F0B22246DC62A9 /* ListeningLog.swift in Sources */,
 				2DE4021913EDE4862AC5D6A3 /* ListeningStats.swift in Sources */,
+				E2E200F907FEA7605544264E /* LiveActivityController.swift in Sources */,
 				1E543B96F333696F4960CCC9 /* LocationManager.swift in Sources */,
 				520B9296742D064AF6A2C37E /* LockScreenArt.swift in Sources */,
 				50221DD8F280B151406DABEE /* MapLibrarySearch.swift in Sources */,
 				8C853CDFF757D122DE6985EA /* NearbyView.swift in Sources */,
 				2D0D63EE5C97C8FE05E618FE /* NowPlayingFeeds.swift in Sources */,
+				BF4957A5EEC427780479E027 /* PhoneWatchBridge.swift in Sources */,
+				4A4699C82A26ADD7F785C80C /* PlatformExtras.swift in Sources */,
+				10709F437863D6A4B0C9FD73 /* PlaybackEvents.swift in Sources */,
 				0E7E55EAC0D4F09BF3902ABC /* PlayerViews.swift in Sources */,
 				080E54F8F818E3C7BCCDF5BF /* Playlists.swift in Sources */,
+				F6513002CBBEC22C9B72CBAA /* RadioActivity.swift in Sources */,
 				1BF33BD90267F2E081B16006 /* RadioGenerator.swift in Sources */,
 				6F9D25616B83099825F9C376 /* RadioPlayer.swift in Sources */,
 				F34750E7335C7A6C9F22328C /* Recorder.swift in Sources */,
+				F5D69E24BBF3236E5005E084 /* RemoteActions.swift in Sources */,
+				507437A0450C10F3995F09DB /* RemoteState.swift in Sources */,
+				B8581985B9718AE86D1221BF /* RoutePlanner.swift in Sources */,
+				1C8E7D3DD6840CB029C307A4 /* RoutePlannerView.swift in Sources */,
 				B5BF4F80CD62F062C87D8286 /* Scanner.swift in Sources */,
 				33EA84D93919307C569AB9A5 /* SettingsUpdateWrapped.swift in Sources */,
 				772C410632FF7C4C10E0E88F /* SmartSplitter.swift in Sources */,
@@ -302,12 +945,83 @@
 				BDFE1C8E012BDFA57B333C9C /* UpdateChecker.swift in Sources */,
 				165D324320E5E0BE8D016DAB /* WakeAlarms.swift in Sources */,
 				B2AACC6039086F7C9C09DC1E /* WakeAlarmsView.swift in Sources */,
+				8B2A3A7B47DB5B44706433D0 /* WidgetBridge.swift in Sources */,
+				5575C3BCB43399767A64A24E /* WidgetIntents.swift in Sources */,
+				344A86B40B299951DE2E12B8 /* WidgetSnapshot.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F7835E65337042ECC7925A8F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC06A5817CE69A2B22A21971 /* AppInfo.swift in Sources */,
+				0A412E2A88F9297474720CF0 /* CloudSync.swift in Sources */,
+				1A73C4EFC86C5A177EC5CD0F /* ContentFilter.swift in Sources */,
+				9BB80D8F985C7FEDB06E2985 /* ExtraSources.swift in Sources */,
+				218867EE7F84016219A8847E /* FCCService.swift in Sources */,
+				1F88CD9D73FB214495C76A6E /* Handoff.swift in Sources */,
+				670A353CD5CE6B60D4B1E9C1 /* ICYMeta.swift in Sources */,
+				3787160941B2CCDBE63ABE69 /* ListenTogether.swift in Sources */,
+				24BE5B779B582A0ED8D75DD1 /* ListeningLog.swift in Sources */,
+				42B3A7CB9B6CB32530739E5F /* ListeningStats.swift in Sources */,
+				004F0956BC9C71C20A37EC61 /* LocationManager.swift in Sources */,
+				0A9DEB285702CCABE853FF5D /* NowPlayingFeeds.swift in Sources */,
+				76A80E52A14643E5345CC5C1 /* PlaybackEvents.swift in Sources */,
+				9BF5C27172495E49A9241ABB /* RadioPlayer.swift in Sources */,
+				946B10C61952007C6CC62104 /* RemoteActions.swift in Sources */,
+				2B442377371FBFEF192F2C4A /* RemoteState.swift in Sources */,
+				20E929A00042A4767439F108 /* Scanner.swift in Sources */,
+				260719022BDCE50373AD9AD4 /* SongInfoService.swift in Sources */,
+				95E69825A1D8D6F6FD592F2E /* Station.swift in Sources */,
+				ABD4C1FCC0CFE9DD7C8DF6CB /* StationsModel.swift in Sources */,
+				11D72D4EA2EB06E845B7F89F /* Store.swift in Sources */,
+				B6A07883BFF8A3CC03CD6FA2 /* StreamService.swift in Sources */,
+				AC9AE97B666095C71F7B5951 /* TVRadioApp.swift in Sources */,
+				233C9EB04FF95FBEFCD740B3 /* TVViews.swift in Sources */,
+				CBF958B9DFEEC4044F8B8216 /* WidgetBridge.swift in Sources */,
+				409B0AB1D2192D28DE770CE2 /* WidgetSnapshot.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		11CAAEE76BC6C1E53D8E92C4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CECDB49A439D8937939D779D /* TravelRadioWatch */;
+			targetProxy = 0750264302FA1C7ABBE24ED2 /* PBXContainerItemProxy */;
+		};
+		219DB9756E9ABF7F92075BED /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9EEE08B70A9C82EBD04B3F2D /* TravelRadioWatchWidgets */;
+			targetProxy = 1E47B550F028D6F397944496 /* PBXContainerItemProxy */;
+		};
+		60688BEBE3D1FA6BACCCAB37 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0AE0040449711C748DEE9906 /* TravelRadioWidgets */;
+			targetProxy = AFD4FC1C8887747A04F31D37 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		08C9FFD3E6CAFECCC41697A0 /* Sideload */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/WatchWidgets.entitlements;
+				INFOPLIST_FILE = "Config/WatchWidgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio.watchkitapp.widgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Sideload;
+		};
 		563A432FD47D25A690FD2F91 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -341,9 +1055,12 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 356BJ4JVMN;
+				ENABLE_PREVIEWS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -361,17 +1078,131 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.4.3;
+				MARKETING_VERSION = 2.0.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG APPSTORE";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+				XROS_DEPLOYMENT_TARGET = 26.0;
 			};
 			name = Debug;
+		};
+		56C633694FF4B4D7AB008FA1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/Watch.entitlements;
+				INFOPLIST_FILE = "Config/Watch-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio.watchkitapp;
+				PRODUCT_NAME = TravelRadio;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		5CF636D9ED4FC83C6ADF227E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/Watch.entitlements;
+				INFOPLIST_FILE = "Config/Watch-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio.watchkitapp;
+				PRODUCT_NAME = TravelRadio;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		85199D65C4CFE915085732EF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_ENTITLEMENTS = Config/TV.entitlements;
+				INFOPLIST_FILE = "Config/TV-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio;
+				PRODUCT_NAME = TravelRadio;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		869DBAA5222F2D75D10921BF /* Sideload */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 12;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 356BJ4JVMN;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 2.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Sideload;
 		};
 		887E770EE7B0017CBC739362 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -406,10 +1237,13 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 356BJ4JVMN;
 				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -420,26 +1254,192 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.4.3;
+				MARKETING_VERSION = 2.0.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = APPSTORE;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+				XROS_DEPLOYMENT_TARGET = 26.0;
 			};
 			name = Release;
+		};
+		906A5A7C2146AA0CFA9EC3FB /* Sideload */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/Vision.entitlements;
+				INFOPLIST_FILE = "Config/Vision-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio;
+				PRODUCT_NAME = TravelRadio;
+				SDKROOT = xros;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = APPSTORE;
+				TARGETED_DEVICE_FAMILY = 7;
+			};
+			name = Sideload;
+		};
+		961E34F19D4B38C65C4C7455 /* Sideload */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphone*]" = "Config/TravelRadio-Sideload.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/iOS-Sideload-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2,6";
+			};
+			name = Sideload;
+		};
+		986FAEE735B5D1E19E7B19EA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/Vision.entitlements;
+				INFOPLIST_FILE = "Config/Vision-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio;
+				PRODUCT_NAME = TravelRadio;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+			};
+			name = Release;
+		};
+		A4BD3E5E788E62B614B2A9C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/Vision.entitlements;
+				INFOPLIST_FILE = "Config/Vision-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio;
+				PRODUCT_NAME = TravelRadio;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+			};
+			name = Debug;
+		};
+		A710BF8B14C774DC227E5F25 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/WatchWidgets.entitlements;
+				INFOPLIST_FILE = "Config/WatchWidgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio.watchkitapp.widgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		A9D42972845C414E0FF8105E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Widgets.entitlements;
+				INFOPLIST_FILE = "Config/Widgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG APPSTORE WIDGET_EXTENSION";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A9D8F23FFF067CD2C683016D /* Sideload */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/Watch.entitlements;
+				INFOPLIST_FILE = "Config/Watch-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio.watchkitapp;
+				PRODUCT_NAME = TravelRadio;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = APPSTORE;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Sideload;
+		};
+		B032B0AE1EF537AD560CEC84 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/WatchWidgets.entitlements;
+				INFOPLIST_FILE = "Config/WatchWidgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio.watchkitapp.widgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		D4B5099856F1CFD84E6F512D /* Sideload */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_ENTITLEMENTS = Config/TV.entitlements;
+				INFOPLIST_FILE = "Config/TV-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio;
+				PRODUCT_NAME = TravelRadio;
+				SDKROOT = appletvos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = APPSTORE;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Sideload;
 		};
 		DC92564BB70FD3F67A88C7B7 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				"CODE_SIGN_ENTITLEMENTS[sdk=iphone*]" = TravelRadio/Resources/TravelRadio.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphone*]" = Config/TravelRadio.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Config/TravelRadio-Mac.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CODE_SIGN_STYLE = Automatic;
-				ENABLE_PREVIEWS = NO;
-				INFOPLIST_FILE = TravelRadio/Resources/Info.plist;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/iOS-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -449,19 +1449,76 @@
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
 			name = Debug;
+		};
+		E17A027DA66609D7B89317ED /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Widgets.entitlements;
+				INFOPLIST_FILE = "Config/Widgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "APPSTORE WIDGET_EXTENSION";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F85115F0FA6A41BB07419480 /* Sideload */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "";
+				INFOPLIST_FILE = "Config/Widgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = WIDGET_EXTENSION;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Sideload;
+		};
+		F9354429D259A8555702B609 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_ENTITLEMENTS = Config/TV.entitlements;
+				INFOPLIST_FILE = "Config/TV-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahackersguide.travelradio;
+				PRODUCT_NAME = TravelRadio;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
 		};
 		FD68CA90D9FFB45B30B32C7E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				"CODE_SIGN_ENTITLEMENTS[sdk=iphone*]" = TravelRadio/Resources/TravelRadio.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphone*]" = Config/TravelRadio.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Config/TravelRadio-Mac.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CODE_SIGN_STYLE = Automatic;
-				ENABLE_PREVIEWS = NO;
-				INFOPLIST_FILE = TravelRadio/Resources/Info.plist;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/iOS-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -471,6 +1528,7 @@
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
 			name = Release;
@@ -478,11 +1536,62 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		0710288C303241B53373D24A /* Build configuration list for PBXNativeTarget "TravelRadioVision" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A4BD3E5E788E62B614B2A9C5 /* Debug */,
+				986FAEE735B5D1E19E7B19EA /* Release */,
+				906A5A7C2146AA0CFA9EC3FB /* Sideload */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		080F939B612270261148BBED /* Build configuration list for PBXNativeTarget "TravelRadioWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A9D42972845C414E0FF8105E /* Debug */,
+				E17A027DA66609D7B89317ED /* Release */,
+				F85115F0FA6A41BB07419480 /* Sideload */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2FA042851A7CFFF8DC5F4370 /* Build configuration list for PBXNativeTarget "TravelRadioWatchWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B032B0AE1EF537AD560CEC84 /* Debug */,
+				A710BF8B14C774DC227E5F25 /* Release */,
+				08C9FFD3E6CAFECCC41697A0 /* Sideload */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		75B38925E8AEC71DF1B92EAD /* Build configuration list for PBXNativeTarget "TravelRadioTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				85199D65C4CFE915085732EF /* Debug */,
+				F9354429D259A8555702B609 /* Release */,
+				D4B5099856F1CFD84E6F512D /* Sideload */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		90D43864B4F40981FE5D1EAE /* Build configuration list for PBXNativeTarget "TravelRadioWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5CF636D9ED4FC83C6ADF227E /* Debug */,
+				56C633694FF4B4D7AB008FA1 /* Release */,
+				A9D8F23FFF067CD2C683016D /* Sideload */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		B0817A59735771C69EC7859D /* Build configuration list for PBXProject "TravelRadio" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				563A432FD47D25A690FD2F91 /* Debug */,
 				887E770EE7B0017CBC739362 /* Release */,
+				869DBAA5222F2D75D10921BF /* Sideload */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
@@ -492,6 +1601,7 @@
 			buildConfigurations = (
 				DC92564BB70FD3F67A88C7B7 /* Debug */,
 				FD68CA90D9FFB45B30B32C7E /* Release */,
+				961E34F19D4B38C65C4C7455 /* Sideload */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

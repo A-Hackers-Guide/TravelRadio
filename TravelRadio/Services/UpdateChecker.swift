@@ -1,3 +1,5 @@
+#if !APPSTORE
+// Sideload build only: compiled out of the App Store build (see STORE.md).
 import Foundation
 import Observation
 import UIKit
@@ -238,3 +240,5 @@ final class UpdateChecker {
         }
     }
 }
+
+#endif

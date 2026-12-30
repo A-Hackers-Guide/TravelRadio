@@ -19,6 +19,10 @@ The Mac version is `TravelRadio-Mac.zip` on the same page (right-click ▸ Open 
 
 TravelRadio checks GitHub for updates by itself and hands the new IPA to SideHub, SideStore or AltStore with one tap.
 
+## 2.0: every Apple device
+
+TravelRadio 2.0 runs on **iPhone, iPad, Mac, Apple TV, Apple Watch and Apple Vision Pro**, and comes as an App Store build and a sideload build. It adds a **Road Trip planner** with station handoff while you drive, widgets, a Live Activity, a Control Center button, more Siri commands, SharePlay, iCloud-synced favorites, Handoff, listening history, Discover, a standalone watch player with complications, a big-screen TV app and Vision Pro windows. See [FEATURES.md](FEATURES.md) for the full list and [STORE.md](STORE.md) for how the two builds differ.
+
 ## Features
 
 - **Every station near you** – FCC CDBS data for AM, FM, LPFM and translators: call sign, frequency, channel, class, power (day & night), antenna height, licensee, tower coordinates, facility ID, status.

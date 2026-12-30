@@ -1,3 +1,5 @@
+#if !APPSTORE
+// Sideload build only: compiled out of the App Store build (see STORE.md).
 import SwiftUI
 import AVFoundation
 import Charts
@@ -428,3 +430,5 @@ struct SaveRecordingSheet: View {
         .presentationDetents([.medium, .large])
     }
 }
+
+#endif

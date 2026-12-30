@@ -282,6 +282,9 @@ extension Station {
 }
 
 enum Geo {
+    /// A position rounded to about 1 km, for anything sent over the network.
+    static func coarse(_ degrees: Double) -> Double { (degrees * 100).rounded() / 100 }
+
     static func distanceKm(_ a: CLLocationCoordinate2D, _ b: CLLocationCoordinate2D) -> Double {
         CLLocation(latitude: a.latitude, longitude: a.longitude)
             .distance(from: CLLocation(latitude: b.latitude, longitude: b.longitude)) / 1000

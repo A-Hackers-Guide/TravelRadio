@@ -25,7 +25,9 @@ struct FCCService {
         return (d, m, (s * 10).rounded() / 10)
     }
 
-    private static func locationQuery(lat: Double, lon: Double, radiusKm: Double) -> String {
+    private static func locationQuery(lat rawLat: Double, lon rawLon: Double, radiusKm: Double) -> String {
+        // Privacy: only a coarse (~1 km) position ever leaves the device.
+        let lat = Geo.coarse(rawLat), lon = Geo.coarse(rawLon)
         let (la, lam, las) = dms(lat)
         let (lo, lom, los) = dms(lon)
         return "dist=\(Int(radiusKm.rounded()))&dlat2=\(la)&mlat2=\(lam)&slat2=\(las)&NS=\(lat >= 0 ? "N" : "S")"

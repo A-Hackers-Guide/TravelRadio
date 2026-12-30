@@ -4,7 +4,9 @@ import UniformTypeIdentifiers
 struct SettingsView: View {
     @Environment(Store.self) private var store
     @Environment(StationsModel.self) private var model
+    #if !APPSTORE
     @Environment(UpdateChecker.self) private var updates
+    #endif
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var showUpdate = false
@@ -35,15 +37,24 @@ struct SettingsView: View {
                         }
                     }
                     Toggle("Resume last station on launch", isOn: $store.settings.autoPlayLast)
+                    #if os(iOS) && !targetEnvironment(macCatalyst)
+                    Toggle("Live Activity on the Lock Screen", isOn: $store.settings.liveActivity)
+                    #endif
                 } header: { Text("Road trip") } footer: {
                     Text("While you drive, distances, directions and signal estimates update live, and the station list reloads when you've moved far enough.")
                 }
                 Section {
-                    Toggle("Music videos on Now Playing & lock screen", isOn: $store.settings.showVideos)
-                    if store.settings.showVideos { Toggle("Play video sound", isOn: $store.settings.videoSound) }
+                    if MediaPolicy.musicVideos {
+                        Toggle("Music videos on Now Playing & lock screen", isOn: $store.settings.showVideos)
+                        if store.settings.showVideos { Toggle("Play video sound", isOn: $store.settings.videoSound) }
+                    } else {
+                        Toggle("Animated lock screen art", isOn: $store.settings.showVideos)
+                    }
                     Toggle("Album art & animations", isOn: $store.settings.albumArt)
                 } header: { Text("Songs") } footer: {
-                    Text("When a station sends the song title, TravelRadio looks up the album art, a music-video preview and links for Apple Music, Spotify and more. The lock screen shows the album art.")
+                    Text(MediaPolicy.musicVideos
+                         ? "When a station sends the song title, TravelRadio looks up the album art, a music-video preview and links for Apple Music, Spotify and more. The lock screen shows the album art."
+                         : "When a station sends the song title, TravelRadio looks up the album art and a link to the song in Apple Music. The lock screen shows the album art with a slow zoom.")
                 }
                 Section {
                     Picker("Filter mode", selection: $store.settings.filterLevel) {
@@ -65,6 +76,15 @@ struct SettingsView: View {
                         }
                     }
                 }
+                #if APPSTORE
+                Section("About this app") {
+                    HStack {
+                        Text("Version")
+                        Spacer()
+                        Text(AppInfo.versionString).foregroundStyle(.secondary)
+                    }
+                }
+                #else
                 Section {
                     HStack {
                         Text("Version")
@@ -99,6 +119,7 @@ struct SettingsView: View {
                 } header: { Text("Sideloading") } footer: {
                     Text("With the TravelRadio source added, AltStore and SideStore list new versions in their Updates tab, and SideHub shows them under Sources. TravelRadio also checks by itself and offers a one-tap update.")
                 }
+                #endif
                 Section("Your data") {
                     Button { exporting = true } label: { Label("Export favorites & settings", systemImage: "square.and.arrow.up") }
                     Button { importing = true } label: { Label("Import backup", systemImage: "square.and.arrow.down") }
@@ -106,14 +127,18 @@ struct SettingsView: View {
                     Button("Reset listening stats", role: .destructive) { ListeningStats.shared.reset() }
                 }
                 Section("About") {
+                    #if !APPSTORE
                     Link(destination: UpdateChecker.repoURL) { Label("TravelRadio on GitHub", systemImage: "chevron.left.forwardslash.chevron.right") }
+                    #endif
                     Text("Station facts come from the FCC's public CDBS database. Stream links come from the community directory at radio-browser.info. Reception ranges are estimates from each station's class, power and antenna height.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
             .navigationTitle("Settings")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            #if !APPSTORE
             .sheet(isPresented: $showUpdate) { UpdateView() }
+            #endif
             .fileExporter(isPresented: $exporting, document: BackupDocument(data: store.exportData() ?? Data()),
                           contentType: .json, defaultFilename: "TravelRadio-backup") { _ in }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
@@ -135,6 +160,7 @@ struct BackupDocument: FileDocument {
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper { FileWrapper(regularFileWithContents: data) }
 }
 
+#if !APPSTORE
 struct UpdateView: View {
     @Environment(UpdateChecker.self) private var updates
     @Environment(\.dismiss) private var dismiss
@@ -273,6 +299,8 @@ struct WhatsNewView: View {
         .presentationDetents([.large])
     }
 }
+
+#endif
 
 /// A swipeable, animated year-in-review of your radio listening.
 struct WrappedView: View {

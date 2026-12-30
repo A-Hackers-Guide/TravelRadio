@@ -1,3 +1,5 @@
+#if !APPSTORE
+// Sideload build only: compiled out of the App Store build (see STORE.md).
 import Foundation
 import AVFoundation
 import Observation
@@ -358,3 +360,5 @@ final class ClipRecorder {
         return saved
     }
 }
+
+#endif

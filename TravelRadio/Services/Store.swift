@@ -34,13 +34,14 @@ struct AppSettings: Codable, Equatable {
     var filterLevel: FilterLevel = .off
     var scanSeconds: Double = 8
     var showAhead = true
+    var liveActivity = true
 
     init() {}
     init(accent: String) { self.accent = accent }
 
     enum CodingKeys: String, CodingKey {
         case units, radiusKm, includeLowPower, includeTranslators, hideOutOfRange, onlyWithStreams, autoRefreshKm, autoRefresh,
-             checkUpdates, sort, accent, showOnlineNearby, autoPlayLast, dimInCar, showVideos, videoSound, albumArt, filterLevel, scanSeconds, showAhead
+             checkUpdates, sort, accent, showOnlineNearby, autoPlayLast, dimInCar, showVideos, videoSound, albumArt, filterLevel, scanSeconds, showAhead, liveActivity
     }
 
     /// Tolerant decoding: settings added in newer versions fall back to their defaults.
@@ -67,6 +68,7 @@ struct AppSettings: Codable, Equatable {
         filterLevel = (try? c.decode(FilterLevel.self, forKey: .filterLevel)) ?? d.filterLevel
         scanSeconds = (try? c.decode(Double.self, forKey: .scanSeconds)) ?? d.scanSeconds
         showAhead = (try? c.decode(Bool.self, forKey: .showAhead)) ?? d.showAhead
+        liveActivity = (try? c.decode(Bool.self, forKey: .liveActivity)) ?? d.liveActivity
     }
 
     var accentColor: Color {
@@ -97,9 +99,9 @@ struct SavedPlace: Codable, Identifiable, Hashable {
 final class Store {
     static let shared = Store()
 
-    var favorites: [Station] = [] { didSet { save() } }
+    var favorites: [Station] = [] { didSet { save(); syncCloud(); PlaybackEvents.changed() } }
     var recents: [Station] = [] { didSet { save() } }
-    var places: [SavedPlace] = [] { didSet { save() } }
+    var places: [SavedPlace] = [] { didSet { save(); syncCloud() } }
     var settings = AppSettings() { didSet { ContentFilter.level = settings.filterLevel; save() } }
     var lastPlayedID: String?
 
@@ -131,6 +133,11 @@ final class Store {
         guard let data = try? JSONEncoder().encode(snap) else { return }
         try? FileManager.default.createDirectory(at: Self.url.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: Self.url, options: .atomic)
+    }
+
+    private func syncCloud() {
+        guard !loading else { return }
+        CloudSync.shared.push(favorites: favorites, places: places)
     }
 
     func isFavorite(_ st: Station) -> Bool { favorites.contains { $0.id == st.id } }

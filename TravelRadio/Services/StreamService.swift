@@ -88,7 +88,7 @@ actor StreamService {
     }
 
     func nearbyOnline(lat: Double, lon: Double, radiusKm: Double, limit: Int = 80) async -> [RBStation] {
-        let items = [URLQueryItem(name: "geo_lat", value: String(lat)), URLQueryItem(name: "geo_long", value: String(lon)),
+        let items = [URLQueryItem(name: "geo_lat", value: String(Geo.coarse(lat))), URLQueryItem(name: "geo_long", value: String(Geo.coarse(lon))),
                      URLQueryItem(name: "geo_distance", value: String(Int(radiusKm * 1000))),
                      URLQueryItem(name: "has_geo_info", value: "true"), URLQueryItem(name: "hidebroken", value: "true"),
                      URLQueryItem(name: "order", value: "votes"), URLQueryItem(name: "reverse", value: "true"),

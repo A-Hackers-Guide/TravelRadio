@@ -2,7 +2,9 @@ import Foundation
 import AVFoundation
 import MediaPlayer
 import Observation
+#if canImport(UIKit)
 import UIKit
+#endif
 
 struct HeardSong: Codable, Identifiable, Hashable {
     var id = UUID()
@@ -29,6 +31,8 @@ final class RadioPlayer: NSObject {
     private(set) var artwork: UIImage?
     private(set) var songInfo: SongInfo?
     private(set) var songArtwork: UIImage?
+    /// The raw bytes of the station logo, for widgets, the watch and Live Activities.
+    private(set) var artworkData: Data?
     private(set) var mutedForFilter = false
     private(set) var rawNowPlaying: String?
     var queue: [Station] = []
@@ -45,10 +49,12 @@ final class RadioPlayer: NSObject {
     private var listenTimer: Timer?
     private var feedTask: Task<Void, Never>?
     private var resolvedURL: String?
+    #if os(iOS)
     /// Looping lock screen artwork for what's playing now, and what it was made for.
     private var lockAnimated: LockScreenArt.Animated?
     private var lockAnimatedFor: String?
     private var lockTask: Task<Void, Never>?
+    #endif
     /// When the stream itself last sent a title; while it does, the slower web feed is ignored.
     private var lastStreamTitleAt: Date?
     /// Songs shown before the current one, so a late feed can't jump back to them.
@@ -94,15 +100,21 @@ final class RadioPlayer: NSObject {
         rawNowPlaying = nil
         mutedForFilter = false
         artwork = nil
+        artworkData = nil
         lastStreamTitleAt = nil
         earlierSongs = []
         songInfo = nil
         songArtwork = nil
         state = .loading
         stallRetries = 0
+        #if !APPSTORE
         if GeneratedStationPlayer.shared.isPlaying { GeneratedStationPlayer.shared.stop() }
+        #endif
         onPlayStation?(st)
+        PlaybackEvents.stationStarted(st, stream: s)
+        #if !APPSTORE
         GeneratorEngine.shared.evaluate()
+        #endif
         Task { await start(s) }
         Task { await loadArtwork(s.favicon) }
         if let uuid = s.uuid { Task { await StreamService.shared.reportClick(uuid: uuid) } }
@@ -110,7 +122,15 @@ final class RadioPlayer: NSObject {
 
     private func start(_ s: StreamInfo) async {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, policy: .longFormAudio)
+        #if os(watchOS)
+        // The watch asks the listener to pick headphones or a speaker the first time.
+        guard (try? await AVAudioSession.sharedInstance().activate(options: [])) == true else {
+            if stream == s { state = .failed("Connect Bluetooth headphones or a speaker to listen on your watch.") }
+            return
+        }
+        #else
         try? AVAudioSession.sharedInstance().setActive(true)
+        #endif
         let list = await ExtraSources.candidates(for: s.url)
         guard stream == s else { return } // user switched meanwhile
         guard !list.isEmpty else {
@@ -248,6 +268,13 @@ final class RadioPlayer: NSObject {
         stream = nil
         nowPlaying = nil
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+        PlaybackEvents.changed()
+    }
+
+    /// Volume for this app's audio only (0...1), used by the sleep timer fade and the remote.
+    var volume: Float {
+        get { player?.volume ?? 1 }
+        set { player?.volume = newValue }
     }
 
     /// Strict filter levels silence songs marked explicit (or with filtered words in the title) until the next title.
@@ -286,6 +313,7 @@ final class RadioPlayer: NSObject {
         sleepTask?.cancel()
         guard let minutes else { sleepEnd = nil; return }
         sleepEnd = Date().addingTimeInterval(Double(minutes) * 60)
+        PlaybackEvents.changed()
         sleepTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: UInt64(minutes) * 60 * 1_000_000_000)
             guard !Task.isCancelled else { return }
@@ -332,6 +360,7 @@ final class RadioPlayer: NSObject {
         guard let f = favicon, let u = URL(string: f), let (data, _) = try? await URLSession.shared.data(from: u),
               let img = UIImage(data: data) else { return }
         artwork = img
+        artworkData = data
         updateNowPlayingInfo()
     }
 
@@ -345,15 +374,28 @@ final class RadioPlayer: NSObject {
             MPNowPlayingInfoPropertyPlaybackRate: state == .playing ? 1.0 : 0.0,
         ]
         if let album = songInfo?.album { info[MPMediaItemPropertyAlbumTitle] = album }
+        #if os(iOS)
         let img = LockScreenArt.fullSize(songArtwork ?? artwork ?? Self.placeholderArt(for: st))
         info[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(boundsSize: img.size) { _ in img }
         if let a = lockAnimated {
             for (k, v) in LockScreenArt.keys(for: a) { info[k] = v }
         }
+        #elseif os(watchOS)
+        if let img = songArtwork ?? artwork {
+            info[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(boundsSize: img.size) { _ in img }
+        }
+        #else
+        let img = songArtwork ?? artwork ?? Self.placeholderArt(for: st)
+        info[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(boundsSize: img.size) { _ in img }
+        #endif
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+        #if !os(watchOS)
         MPNowPlayingInfoCenter.default().playbackState = state == .playing ? .playing : .paused
+        #endif
+        PlaybackEvents.changed()
     }
 
+    #if !os(watchOS)
     static func placeholderArt(for st: Station) -> UIImage {
         let size = CGSize(width: 600, height: 600)
         return UIGraphicsImageRenderer(size: size).image { ctx in
@@ -367,14 +409,22 @@ final class RadioPlayer: NSObject {
                 .font: UIFont.systemFont(ofSize: 44, weight: .semibold), .foregroundColor: UIColor.white.withAlphaComponent(0.8), .paragraphStyle: p])
         }
     }
+    #endif
 
     private func setupRemoteCommands() {
         let c = MPRemoteCommandCenter.shared()
+        #if !APPSTORE
         let gen = GeneratedStationPlayer.shared
         c.playCommand.addTarget { [weak self] _ in if gen.profile != nil { if !gen.isPlaying { gen.toggle() } } else { self?.resume() }; return .success }
         c.pauseCommand.addTarget { [weak self] _ in if gen.profile != nil { if gen.isPlaying { gen.toggle() } } else { self?.pause() }; return .success }
         c.togglePlayPauseCommand.addTarget { [weak self] _ in if gen.profile != nil { gen.toggle() } else { self?.togglePlayPause() }; return .success }
         c.nextTrackCommand.addTarget { [weak self] _ in if gen.profile != nil { gen.skip() } else { self?.next() }; return .success }
+        #else
+        c.playCommand.addTarget { [weak self] _ in self?.resume(); return .success }
+        c.pauseCommand.addTarget { [weak self] _ in self?.pause(); return .success }
+        c.togglePlayPauseCommand.addTarget { [weak self] _ in self?.togglePlayPause(); return .success }
+        c.nextTrackCommand.addTarget { [weak self] _ in self?.next(); return .success }
+        #endif
         c.previousTrackCommand.addTarget { [weak self] _ in self?.previous(); return .success }
         c.stopCommand.addTarget { [weak self] _ in self?.stop(); return .success }
     }
@@ -488,6 +538,7 @@ final class RadioPlayer: NSObject {
     /// Make looping lock screen art for the current song (its music video, else its cover)
     /// or, between songs, for the station's picture.
     func refreshLockAnimation() {
+        #if os(iOS)
         guard Store.shared.settings.showVideos, LockScreenArt.supported, let st = station else {
             lockTask?.cancel(); lockAnimated = nil; lockAnimatedFor = nil; return
         }
@@ -496,7 +547,8 @@ final class RadioPlayer: NSObject {
         let cover: UIImage
         if let info = songInfo, let art = songArtwork {
             key = "\(info.artist)-\(info.title)"
-            video = info.videoPreviewURL.flatMap(URL.init(string:))
+            // App Store build: never download music-video previews (see STORE.md); the cover zooms instead.
+            video = MediaPolicy.musicVideos ? info.videoPreviewURL.flatMap(URL.init(string:)) : nil
             cover = art
         } else {
             key = "station-\(st.id)"
@@ -513,6 +565,7 @@ final class RadioPlayer: NSObject {
             self.lockAnimated = a
             self.updateNowPlayingInfo()
         }
+        #endif
     }
 }
 

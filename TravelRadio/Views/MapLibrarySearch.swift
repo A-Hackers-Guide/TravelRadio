@@ -100,6 +100,15 @@ struct LibraryView: View {
                     )
                 }
                 Section {
+                    NavigationLink { RoutePlannerView() } label: {
+                        Label("Road Trip planner", systemImage: "car.rear.road.lane.dashed")
+                    }
+                    NavigationLink { DiscoverView() } label: {
+                        Label("Discover by genre", systemImage: "sparkle.magnifyingglass")
+                    }
+                    NavigationLink { HistoryView() } label: {
+                        Label("Listening history", systemImage: "clock.arrow.circlepath")
+                    }
                     NavigationLink { TVListView() } label: {
                         Label("Over-the-air TV", systemImage: "tv.and.mediabox")
                     }

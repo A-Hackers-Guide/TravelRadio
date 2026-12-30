@@ -3,26 +3,199 @@ options:
   bundleIdPrefix: com.ahackersguide
   deploymentTarget:
     iOS: "26.0"
+    tvOS: "26.0"
+    watchOS: "26.0"
+    visionOS: "26.0"
+# Debug and Release are the App Store build (APPSTORE). Sideload is the AltStore/SideStore/SideHub
+# build made by scripts/build_release.sh: it keeps the updater, Studio recording and the Radio
+# Generator, music-video lock screen art and CarPlay. See STORE.md.
+configs:
+  Debug: debug
+  Release: release
+  Sideload: release
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.4.3"
-    CURRENT_PROJECT_VERSION: "11"
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "12"
+    DEVELOPMENT_TEAM: 356BJ4JVMN
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_PREVIEWS: NO
+    SWIFT_EMIT_LOC_STRINGS: YES
+  configs:
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG APPSTORE"
+    Release:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: "APPSTORE"
+    Sideload:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: ""
+
+# The TV and Watch apps share the core of TravelRadio/ (models, station data, player); the
+# iPhone/iPad/Mac/Vision apps use all of it.
 targets:
+  # iPhone, iPad and Mac (Mac Catalyst)
   TravelRadio:
     type: application
     platform: iOS
     sources:
       - TravelRadio
+      - Shared
+      - SharedLite
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ahackersguide.travelradio
-        INFOPLIST_FILE: TravelRadio/Resources/Info.plist
+        INFOPLIST_FILE: Config/iOS-Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1,2,6"
         SUPPORTS_MACCATALYST: YES
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
         MACOSX_DEPLOYMENT_TARGET: "26.0"
-        CODE_SIGN_STYLE: Automatic
-        "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": TravelRadio/Resources/TravelRadio.entitlements
-        ENABLE_PREVIEWS: NO
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": Config/TravelRadio.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Config/TravelRadio-Mac.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+      configs:
+        Sideload:
+          INFOPLIST_FILE: Config/iOS-Sideload-Info.plist
+          "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": Config/TravelRadio-Sideload.entitlements
+          "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": ""
+    dependencies:
+      - target: TravelRadioWidgets
+        platformFilter: ios
+      - target: TravelRadioWatch
+        platformFilter: ios
+    scheme: {}
+
+  TravelRadioWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widgets
+      - SharedLite
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ahackersguide.travelradio.widgets
+        INFOPLIST_FILE: Config/Widgets-Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        "CODE_SIGN_ENTITLEMENTS": Config/Widgets.entitlements
+        SKIP_INSTALL: YES
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG APPSTORE WIDGET_EXTENSION"
+        Release:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "APPSTORE WIDGET_EXTENSION"
+        Sideload:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "WIDGET_EXTENSION"
+          "CODE_SIGN_ENTITLEMENTS": ""
+
+  # Apple Vision Pro: the iPad app's code, built natively, plus Now Playing and Map windows.
+  TravelRadioVision:
+    type: application
+    platform: visionOS
+    sources:
+      - path: TravelRadio
+        excludes:
+          - Resources/Assets.xcassets
+      - Shared
+      - SharedLite
+      - VisionApp
+    settings:
+      base:
+        PRODUCT_NAME: TravelRadio
+        PRODUCT_BUNDLE_IDENTIFIER: com.ahackersguide.travelradio
+        INFOPLIST_FILE: Config/Vision-Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "7"
+        CODE_SIGN_ENTITLEMENTS: Config/Vision.entitlements
+      configs:
+        Sideload:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "APPSTORE"
+    scheme: {}
+
+  # Apple TV
+  TravelRadioTV:
+    type: application
+    platform: tvOS
+    sources:
+      - TVApp
+      - Shared
+      - SharedLite/WidgetSnapshot.swift
+      - TravelRadio/Models/Station.swift
+      - TravelRadio/Services/Store.swift
+      - TravelRadio/Services/StationsModel.swift
+      - TravelRadio/Services/LocationManager.swift
+      - TravelRadio/Services/FCCService.swift
+      - TravelRadio/Services/StreamService.swift
+      - TravelRadio/Services/ExtraSources.swift
+      - TravelRadio/Services/ContentFilter.swift
+      - TravelRadio/Services/ICYMeta.swift
+      - TravelRadio/Services/NowPlayingFeeds.swift
+      - TravelRadio/Services/SongInfoService.swift
+      - TravelRadio/Services/ListeningStats.swift
+      - TravelRadio/Services/RadioPlayer.swift
+      - TravelRadio/Services/Scanner.swift
+    settings:
+      base:
+        PRODUCT_NAME: TravelRadio
+        PRODUCT_BUNDLE_IDENTIFIER: com.ahackersguide.travelradio
+        INFOPLIST_FILE: Config/TV-Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: "App Icon & Top Shelf Image"
+        TARGETED_DEVICE_FAMILY: "3"
+        CODE_SIGN_ENTITLEMENTS: Config/TV.entitlements
+      configs:
+        Sideload:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "APPSTORE"
+    scheme: {}
+
+  # Apple Watch (runs on its own over Wi-Fi/LTE, and remote-controls the iPhone)
+  TravelRadioWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - WatchApp
+      - Shared
+      - SharedLite/WidgetSnapshot.swift
+      - TravelRadio/Models/Station.swift
+      - TravelRadio/Services/Store.swift
+      - TravelRadio/Services/StationsModel.swift
+      - TravelRadio/Services/LocationManager.swift
+      - TravelRadio/Services/FCCService.swift
+      - TravelRadio/Services/StreamService.swift
+      - TravelRadio/Services/ExtraSources.swift
+      - TravelRadio/Services/ContentFilter.swift
+      - TravelRadio/Services/ICYMeta.swift
+      - TravelRadio/Services/NowPlayingFeeds.swift
+      - TravelRadio/Services/SongInfoService.swift
+      - TravelRadio/Services/ListeningStats.swift
+      - TravelRadio/Services/RadioPlayer.swift
+      - TravelRadio/Services/Scanner.swift
+    settings:
+      base:
+        PRODUCT_NAME: TravelRadio
+        PRODUCT_BUNDLE_IDENTIFIER: com.ahackersguide.travelradio.watchkitapp
+        INFOPLIST_FILE: Config/Watch-Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "4"
+        CODE_SIGN_ENTITLEMENTS: Config/Watch.entitlements
+        SKIP_INSTALL: YES
+      configs:
+        Sideload:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "APPSTORE"
+    dependencies:
+      - target: TravelRadioWatchWidgets
+    scheme: {}
+
+  TravelRadioWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - WatchWidgets
+      - SharedLite/WidgetSnapshot.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ahackersguide.travelradio.watchkitapp.widgets
+        INFOPLIST_FILE: Config/WatchWidgets-Info.plist
+        TARGETED_DEVICE_FAMILY: "4"
+        CODE_SIGN_ENTITLEMENTS: Config/WatchWidgets.entitlements
+        SKIP_INSTALL: YES

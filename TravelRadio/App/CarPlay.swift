@@ -1,3 +1,4 @@
+#if canImport(CarPlay) && os(iOS) && !targetEnvironment(macCatalyst)
 import CarPlay
 import UIKit
 
@@ -54,6 +55,17 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         let recT = CPListTemplate(title: "Recents", sections: [CPListSection(items: store.recents.prefix(limit).map(item))])
         recT.tabImage = UIImage(systemName: "clock")
 
+        // Road Trip lineup (planned on the iPhone), one row per leg.
+        let legs = RoutePlanner.shared.trip?.legs ?? []
+        let tripItems = legs.filter { $0.station.stream != nil }.prefix(limit).map { leg -> CPListItem in
+            let i = item(leg.station)
+            i.setDetailText("\(RoutePlannerView.clock(leg.fromMinutes))–\(RoutePlannerView.clock(leg.toMinutes)) · \(leg.station.genreGuess ?? leg.station.city.capitalized)")
+            return i
+        }
+        let tripT = CPListTemplate(title: "Road Trip", sections: [CPListSection(items: Array(tripItems))])
+        tripT.tabImage = UIImage(systemName: "car.rear.road.lane.dashed")
+        tripT.emptyViewTitleVariants = ["Plan a road trip on your iPhone"]
+        #if !APPSTORE
         let genItems = GeneratorEngine.shared.profiles.map { p -> CPListItem in
             let i = CPListItem(text: p.name, detailText: "Styled after \(p.station.callSign)", image: UIImage(systemName: "wand.and.sparkles"))
             i.handler = { [weak self] _, done in
@@ -68,7 +80,10 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         let genT = CPListTemplate(title: "Studio", sections: [CPListSection(items: genItems)])
         genT.tabImage = UIImage(systemName: "wand.and.sparkles")
         genT.emptyViewTitleVariants = ["Make a generated station in the Studio tab"]
-        return [nearbyT, favT, recT, genT]
+        return [nearbyT, favT, tripT, recT, genT]
+        #else
+        return [nearbyT, favT, tripT, recT]
+        #endif
     }
 
     private func item(_ st: Station) -> CPListItem {
@@ -112,3 +127,4 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         return img
     }
 }
+#endif

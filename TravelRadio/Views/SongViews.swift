@@ -244,6 +244,7 @@ struct PlaylistDetailView: View {
                         .onDelete { lists.playlists[idx].stations.remove(atOffsets: $0) }
                     }
                 }
+                #if !APPSTORE
                 if !p.recordingIDs.isEmpty {
                     Section("Recordings · plays offline") {
                         ForEach(p.recordingIDs, id: \.self) { rid in
@@ -252,6 +253,7 @@ struct PlaylistDetailView: View {
                         .onDelete { lists.playlists[idx].recordingIDs.remove(atOffsets: $0) }
                     }
                 }
+                #endif
                 Section("Songs") {
                     if p.songs.isEmpty {
                         Text("Add songs from Now Playing or your listening history with the ＋ button.")

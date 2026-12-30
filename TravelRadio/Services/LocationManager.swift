@@ -28,8 +28,21 @@ final class LocationManager: NSObject, CLLocationManagerDelegate {
 
     func start() {
         if authorization == .notDetermined { manager.requestWhenInUseAuthorization() }
+        #if os(tvOS)
+        // Apple TV has no GPS: one approximate fix from Wi-Fi is all it can do.
+        manager.requestLocation()
+        #else
         manager.startUpdatingLocation()
+        #if !os(visionOS) && !os(watchOS)
         if CLLocationManager.headingAvailable() { manager.startUpdatingHeading() }
+        #endif
+        #endif
+    }
+
+    /// One fix and done (Apple Watch, Apple TV): saves battery.
+    func startOneShot() {
+        if authorization == .notDetermined { manager.requestWhenInUseAuthorization() }
+        manager.requestLocation()
     }
 
     func requestOnce() { manager.requestLocation() }
@@ -38,7 +51,11 @@ final class LocationManager: NSObject, CLLocationManagerDelegate {
         let status = m.authorizationStatus
         Task { @MainActor in
             self.authorization = status
+            #if os(tvOS) || os(watchOS)
+            if status == .authorizedWhenInUse || status == .authorizedAlways { self.manager.requestLocation() }
+            #else
             if status == .authorizedWhenInUse || status == .authorizedAlways { self.manager.startUpdatingLocation() }
+            #endif
         }
     }
 
@@ -53,10 +70,12 @@ final class LocationManager: NSObject, CLLocationManagerDelegate {
         }
     }
 
+    #if !os(tvOS) && !os(visionOS)
     nonisolated func locationManager(_ m: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
         let h = newHeading.trueHeading >= 0 ? newHeading.trueHeading : newHeading.magneticHeading
         Task { @MainActor in self.heading = h }
     }
+    #endif
 
     nonisolated func locationManager(_ m: CLLocationManager, didFailWithError error: Error) {}
 }

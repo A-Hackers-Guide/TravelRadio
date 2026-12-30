@@ -119,6 +119,23 @@ struct StationRow: View {
 
     var isCurrent: Bool { player.station?.id == station.id }
 
+    private var accessibilityText: String {
+        var parts: [String] = []
+        if station.band == .online { parts.append(station.displayName) }
+        else {
+            parts.append("\(station.frequencyNumber) \(station.band == .am ? "AM" : "FM"), \(station.callSign)")
+            if let f = station.friendlyName { parts.append(f) }
+            parts.append(station.location)
+            if showDistance { parts.append("\(store.settings.units.format(km: station.distanceKm)) \(station.compassDirection)") }
+            parts.append("signal \(station.signalLabel)")
+        }
+        if !station.hdStreams.isEmpty { parts.append("has HD channels") }
+        if store.isFavorite(station) { parts.append("favorite") }
+        if isCurrent && player.state == .playing { parts.append("now playing") }
+        if station.stream == nil && station.streamChecked { parts.append("no stream, radio only") }
+        return parts.joined(separator: ", ")
+    }
+
     var body: some View {
         HStack(spacing: 12) {
             StationArt(station: station, size: 50)
@@ -183,6 +200,12 @@ struct StationRow: View {
         }
         .padding(.vertical, 2)
         .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(accessibilityText)
+        .accessibilityAction(named: isCurrent && player.isPlaying ? "Pause" : "Play") {
+            if isCurrent { player.togglePlayPause() } else { player.play(station) }
+        }
+        .accessibilityAction(named: store.isFavorite(station) ? "Remove favorite" : "Add favorite") { store.toggleFavorite(station) }
         .contextMenu {
             Button(store.isFavorite(station) ? "Remove Favorite" : "Add to Favorites",
                    systemImage: store.isFavorite(station) ? "star.slash" : "star") { store.toggleFavorite(station) }

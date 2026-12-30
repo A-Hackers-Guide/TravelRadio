@@ -15,10 +15,48 @@ struct AirPlayButton: UIViewRepresentable {
 
 struct MiniPlayer: View {
     @Environment(RadioPlayer.self) private var player
+    #if os(visionOS)
+    private var isInline: Bool { false }
+    #else
     @Environment(\.tabViewBottomAccessoryPlacement) private var placement
+    private var isInline: Bool { placement == .inline }
+    #endif
+    #if !APPSTORE
     @Environment(GeneratedStationPlayer.self) private var gen
+    #endif
     @Environment(Scanner.self) private var scanner
     @Binding var showPlayer: Bool
+
+    private var generatorActive: Bool {
+        #if !APPSTORE
+        gen.profile != nil && gen.current != nil
+        #else
+        false
+        #endif
+    }
+
+    @ViewBuilder private var generatorBar: some View {
+        #if !APPSTORE
+        if let p = gen.profile, let item = gen.current {
+            HStack(spacing: 10) {
+                Image(systemName: item.kind == .imaging ? "megaphone.fill" : "wand.and.sparkles")
+                    .font(.title3).foregroundStyle(.purple).frame(width: 30)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(item.title).font(.subheadline.weight(.semibold)).lineLimit(1)
+                    if !isInline {
+                        Text("\(p.name) · generated").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                }
+                Spacer(minLength: 0)
+                Button { gen.toggle() } label: { Image(systemName: gen.isPlaying ? "pause.fill" : "play.fill") }
+                    .buttonStyle(.plain).frame(width: 28)
+                Button { gen.skip() } label: { Image(systemName: "forward.fill") }
+                    .buttonStyle(.plain).frame(width: 28)
+            }
+            .padding(.horizontal, 14)
+        }
+        #endif
+    }
 
     var body: some View {
         if scanner.active, let st = scanner.current {
@@ -34,7 +72,7 @@ struct MiniPlayer: View {
                     if let a = scanner.dwellStart, let b = scanner.dwellEnd {
                         ProgressView(timerInterval: a...b, countsDown: false) { EmptyView() } currentValueLabel: { EmptyView() }
                             .progressViewStyle(.linear).tint(.red)
-                    } else if placement != .inline {
+                    } else if !isInline {
                         Text("Tuning \(scanner.position + 1) of \(scanner.total)…").font(.caption).foregroundStyle(.secondary)
                     }
                 }
@@ -48,23 +86,8 @@ struct MiniPlayer: View {
                     .accessibilityLabel("Next station")
             }
             .padding(.horizontal, 14)
-        } else if let p = gen.profile, let item = gen.current {
-            HStack(spacing: 10) {
-                Image(systemName: item.kind == .imaging ? "megaphone.fill" : "wand.and.sparkles")
-                    .font(.title3).foregroundStyle(.purple).frame(width: 30)
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(item.title).font(.subheadline.weight(.semibold)).lineLimit(1)
-                    if placement != .inline {
-                        Text("\(p.name) · generated").font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                    }
-                }
-                Spacer(minLength: 0)
-                Button { gen.toggle() } label: { Image(systemName: gen.isPlaying ? "pause.fill" : "play.fill") }
-                    .buttonStyle(.plain).frame(width: 28)
-                Button { gen.skip() } label: { Image(systemName: "forward.fill") }
-                    .buttonStyle(.plain).frame(width: 28)
-            }
-            .padding(.horizontal, 14)
+        } else if generatorActive {
+            generatorBar
         } else if let st = player.station {
             HStack(spacing: 10) {
                 Button { showPlayer = true } label: {
@@ -72,7 +95,7 @@ struct MiniPlayer: View {
                 StationArt(station: st, stream: player.stream, size: 30)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(player.nowPlaying ?? player.title).font(.subheadline.weight(.semibold)).lineLimit(1)
-                    if placement != .inline {
+                    if !isInline {
                         Text(player.nowPlaying == nil ? player.subtitle : "\(player.title) · \(st.dialLabel)")
                             .font(.caption).foregroundStyle(.secondary).lineLimit(1)
                     }
@@ -90,7 +113,7 @@ struct MiniPlayer: View {
                 }
                 .buttonStyle(.plain)
                 .frame(width: 28)
-                if placement != .inline {
+                if !isInline {
                     Button { player.next() } label: { Image(systemName: "forward.fill") }
                         .buttonStyle(.plain)
                         .frame(width: 28)
@@ -114,7 +137,9 @@ struct NowPlayingView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showDetail = false
     @State private var savingRecording = false
+    #if !APPSTORE
     @Environment(ClipRecorder.self) private var recorder
+    #endif
 
     var body: some View {
         NavigationStack {
@@ -137,6 +162,7 @@ struct NowPlayingView: View {
                     ToolbarItem(placement: .topBarLeading) {
                         Button { dismiss() } label: { Image(systemName: "chevron.down") }
                     }
+                    #if !APPSTORE
                     ToolbarItem(placement: .topBarTrailing) {
                         Button {
                             if recorder.isRecording { savingRecording = true }
@@ -152,11 +178,14 @@ struct NowPlayingView: View {
                         .accessibilityLabel(recorder.isRecording ? "Stop recording" : "Record")
                     }
                     ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                    #endif
                     ToolbarItem(placement: .topBarTrailing) {
                         Button { showDetail = true } label: { Image(systemName: "info.circle") }
                     }
                 }
+                #if !APPSTORE
                 .sheet(isPresented: $savingRecording) { SaveRecordingSheet() }
+                #endif
                 .sheet(isPresented: $showDetail) {
                     NavigationStack { StationDetailView(station: st) }
                 }
@@ -169,7 +198,7 @@ struct NowPlayingView: View {
     @ViewBuilder private func background(_ st: Station) -> some View {
         ZStack {
             AuroraBackground(color: st.band.color)
-            if store.settings.showVideos, let v = player.songInfo?.videoPreviewURL, let u = URL(string: v) {
+            if MediaPolicy.musicVideos, store.settings.showVideos, let v = player.songInfo?.videoPreviewURL, let u = URL(string: v) {
                 VideoBackground(url: u, muted: !store.settings.videoSound)
                     .ignoresSafeArea()
                     .transition(.opacity)
@@ -222,9 +251,11 @@ struct NowPlayingView: View {
             Text(player.title).font(player.nowPlaying == nil ? .title2.weight(.bold) : .headline)
                 .foregroundStyle(player.nowPlaying == nil ? .primary : .secondary)
             Text(player.subtitle).font(.subheadline).foregroundStyle(.secondary)
+            #if !APPSTORE
             if let e = recorder.lastError {
                 Text(e).font(.caption).foregroundStyle(.orange)
             }
+            #endif
             if player.mutedForFilter {
                 Label("Muted by your filter until the next song", systemImage: "speaker.slash.fill")
                     .font(.caption.weight(.semibold))
@@ -279,6 +310,7 @@ struct NowPlayingView: View {
                     .frame(width: 38, height: 38)
             }
             .buttonStyle(.glass).buttonBorderShape(.circle)
+            .accessibilityLabel(store.isFavorite(st) ? "Remove from favorites" : "Add to favorites")
 
             Menu {
                 if player.sleepEnd != nil { Button("Cancel sleep timer", role: .destructive) { player.setSleep(minutes: nil) } }
@@ -294,15 +326,19 @@ struct NowPlayingView: View {
                 .padding(.horizontal, player.sleepEnd == nil ? 0 : 8)
             }
             .buttonStyle(.glass)
+            .accessibilityLabel(player.sleepEnd == nil ? "Sleep timer" : "Sleep timer on")
 
             AirPlayButton(tint: .white)
                 .frame(width: 38, height: 38)
                 .glassEffect(.regular.interactive(), in: .circle)
 
+            ListenTogetherButton(station: st)
+
             ShareLink(item: player.nowPlaying.map { "🎶 \($0) on \(st.callSign) \(st.dialLabel) — via TravelRadio" } ?? shareText(st)) {
                 Image(systemName: "square.and.arrow.up").frame(width: 38, height: 38)
             }
             .buttonStyle(.glass).buttonBorderShape(.circle)
+            .accessibilityLabel("Share")
 
             if let song = currentSong {
                 AddToPlaylistMenu(song: song) {

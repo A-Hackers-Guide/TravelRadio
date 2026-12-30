@@ -120,7 +120,9 @@ struct StopRadioIntent: AudioPlaybackIntent {
     func perform() async throws -> some IntentResult {
         Scanner.shared.hold()
         RadioPlayer.shared.stop()
+        #if !APPSTORE
         GeneratedStationPlayer.shared.stop()
+        #endif
         return .result()
     }
 }
@@ -137,7 +139,7 @@ struct WhatsPlayingIntent: AppIntent {
     }
 }
 
-#if !targetEnvironment(macCatalyst)
+#if os(iOS) && !targetEnvironment(macCatalyst)
 /// Runs when you tap "Play radio" on a TravelRadio wake-up alarm.
 struct WakeToRadioIntent: LiveActivityIntent {
     static var title: LocalizedStringResource = "Wake to Radio"
@@ -158,6 +160,38 @@ struct WakeToRadioIntent: LiveActivityIntent {
 }
 #endif
 
+struct SleepTimerIntent: AppIntent {
+    static var title: LocalizedStringResource = "Set Radio Sleep Timer"
+    static var description = IntentDescription("Fades TravelRadio out and stops after a number of minutes.")
+
+    @Parameter(title: "Minutes", default: 30, inclusiveRange: (1, 240)) var minutes: Int
+
+    static var parameterSummary: some ParameterSummary { Summary("Stop the radio in \(\.$minutes) minutes") }
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        guard RadioPlayer.shared.station != nil else { return .result(dialog: "TravelRadio isn't playing anything.") }
+        RadioPlayer.shared.setSleep(minutes: minutes)
+        return .result(dialog: "The radio will fade out in \(minutes) minutes.")
+    }
+}
+
+struct PlayStrongestIntent: AudioPlaybackIntent {
+    static var title: LocalizedStringResource = "Play Strongest Local Station"
+    static var description = IntentDescription("Plays the clearest over-the-air station near you, optionally in a format like Country or News.")
+
+    @Parameter(title: "Format", description: "Country, News, Rock, Jazz…") var genre: String?
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        guard let st = RemoteActions.strongestNearby(genre: genre) else {
+            return .result(dialog: genre == nil ? "I couldn't find a nearby station that streams. Open TravelRadio to look around." : "I couldn't find a nearby \(genre!) station.")
+        }
+        RemoteActions.play(st)
+        return .result(dialog: "Playing \(st.callSign), \(st.dialLabel).")
+    }
+}
+
 struct TravelRadioShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: PlayStationIntent(), phrases: [
@@ -175,6 +209,16 @@ struct TravelRadioShortcuts: AppShortcutsProvider {
         AppShortcut(intent: WhatsPlayingIntent(), phrases: [
             "What's playing on \(.applicationName)",
         ], shortTitle: "What's Playing", systemImageName: "music.note")
+        AppShortcut(intent: PlayStrongestIntent(), phrases: [
+            "Play a local station on \(.applicationName)",
+            "Find a strong station with \(.applicationName)",
+        ], shortTitle: "Strongest Station", systemImageName: "antenna.radiowaves.left.and.right")
+        AppShortcut(intent: NextFavoriteIntent(), phrases: [
+            "Next favorite on \(.applicationName)",
+        ], shortTitle: "Next Favorite", systemImageName: "forward.fill")
+        AppShortcut(intent: SleepTimerIntent(), phrases: [
+            "Set a sleep timer in \(.applicationName)",
+        ], shortTitle: "Sleep Timer", systemImageName: "moon.zzz")
         AppShortcut(intent: StopRadioIntent(), phrases: [
             "Stop \(.applicationName)",
         ], shortTitle: "Stop", systemImageName: "stop.circle")
