@@ -72,8 +72,8 @@ One universal, **free** listing: iPhone, iPad, Mac (Mac Catalyst), Apple TV, App
 
   Station data: FCC CDBS (public). Streams: radio-browser.info community directory and the stations' own stream providers. TravelRadio isn't affiliated with any station or network.
 
-- **Support URL:** the user must give one (GitHub Pages or the repo's Issues page are fine).
-- **Privacy Policy URL:** needed. Short text: "TravelRadio has no accounts and no analytics. To find nearby stations it sends an approximate location (about 1 km) to the FCC and radio-browser.info. Favorites sync through your own iCloud account."
+- **Support URL:** https://a-hackers-guide.github.io/apps/travelradio/
+- **Privacy Policy URL:** https://a-hackers-guide.github.io/apps/travelradio/privacy.html (also linked from Settings › About in the app; shown as text on Apple TV)
 
 ### Age rating questionnaire (answers)
 - Cartoon/realistic violence: None · Sexual content/nudity: None · Profanity or crude humor: **Infrequent/Mild** (live third-party radio) · Alcohol/tobacco/drugs references: **Infrequent/Mild** (song lyrics, talk radio) · Mature/suggestive themes: **Infrequent/Mild** · Horror/fear: None · Medical: None · Gambling/simulated gambling: None · Contests: None
@@ -103,10 +103,10 @@ One universal, **free** listing: iPhone, iPad, Mac (Mac Catalyst), Apple TV, App
 - Vision Pro (3840×2160): main window with ornament · Now Playing window · Station Map window
 
 ## What the user still has to do
-1. Add the Apple ID for team **356BJ4JVMN** in Xcode › Settings › Accounts. In App Store Connect, accept the agreements and create the app record for `com.ahackersguide.travelradio` with every platform.
+1. Team **356BJ4JVMN** is now in Xcode. In App Store Connect, accept the agreements and create the app record for `com.ahackersguide.travelradio` with every platform.
 2. In Certificates, Identifiers & Profiles, turn on these capabilities: App Groups (`group.com.ahackersguide.travelradio`) for the app, widgets, watch app and complications; iCloud key-value storage; Group Activities (SharePlay). Automatic signing does this when building with the team.
 3. Request the CarPlay audio entitlement (step 5 above).
-4. Give a support URL and privacy policy URL.
+4. ~~Support and privacy URLs~~: done (GitHub Pages).
 5. Archive each platform (Product › Archive with the iOS, tvOS and visionOS schemes; Mac via "My Mac (Mac Catalyst)"; the watch app goes inside the iOS archive), then upload and submit. Claude never uploads or signs in.
 
 ## Risks still open

@@ -1,6 +1,7 @@
 name: TravelRadio
 options:
   bundleIdPrefix: com.ahackersguide
+  postGenCommand: scripts/fix_platform_filters.sh
   deploymentTarget:
     iOS: "26.0"
     tvOS: "26.0"
@@ -61,9 +62,9 @@ targets:
           "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": ""
     dependencies:
       - target: TravelRadioWidgets
-        platformFilter: ios
+        platformFilters: [iOS]
       - target: TravelRadioWatch
-        platformFilter: ios
+        platformFilters: [iOS]
     scheme: {}
 
   TravelRadioWidgets:

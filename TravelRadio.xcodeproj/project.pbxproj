@@ -53,7 +53,7 @@
 		2DE4021913EDE4862AC5D6A3 /* ListeningStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84419D56BF5EC13C8CABE57 /* ListeningStats.swift */; };
 		2E8152A15BDA928688AC06D0 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC6CC34ECC0CCAF26111799 /* Intents.swift */; };
 		2E9B13BCBB42FB37B92DF346 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FEBC0967C76F7B9E3303BCAC /* PrivacyInfo.xcprivacy */; };
-		2F163D7FDE7C06E0136434EC /* TravelRadioWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7A8BF045C41F07B10F416CAB /* TravelRadioWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2F163D7FDE7C06E0136434EC /* TravelRadioWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; platformFilter = ios; fileRef = 7A8BF045C41F07B10F416CAB /* TravelRadioWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2FE7402E622FE66994C8FC5E /* Handoff.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6A92BAF4154BFFAF0795FC /* Handoff.swift */; };
 		324CA157F5BB5613C25F5461 /* WidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D365E627C486BECCA1FB4A65 /* WidgetIntents.swift */; };
 		33EA84D93919307C569AB9A5 /* SettingsUpdateWrapped.swift in Sources */ = {isa = PBXBuildFile; fileRef = E74CCFFB99B5B17C93C8068D /* SettingsUpdateWrapped.swift */; };
@@ -158,7 +158,7 @@
 		C5756376FBA1693CA6F4C984 /* TVService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 588A4C2A0EDA1458E6CAAF2A /* TVService.swift */; };
 		C65AAA653DDFAF71F6663F21 /* ContentFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABBF19E4F3185B743F079AE6 /* ContentFilter.swift */; };
 		C6D7ECBD5F66363825FC287E /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A888334F8E8E217E7CA6A7 /* UpdateChecker.swift */; };
-		C7C556B8D814CB0040505EAE /* TravelRadioWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = FDADE5F592587ED4636168B7 /* TravelRadioWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C7C556B8D814CB0040505EAE /* TravelRadioWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; platformFilter = ios; fileRef = FDADE5F592587ED4636168B7 /* TravelRadioWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C88E94A4C1E4B7EEFC55A89F /* NowPlayingFeeds.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D01326B221E2B53F30AC43 /* NowPlayingFeeds.swift */; };
 		C9A3EB28D0A73D656A6A6F66 /* Complications.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3BA8B89C9E0253812359B20 /* Complications.swift */; };
 		CBF958B9DFEEC4044F8B8216 /* WidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBE72EEA8D26F45F2136DA8C /* WidgetBridge.swift */; };
@@ -995,6 +995,7 @@
 /* Begin PBXTargetDependency section */
 		11CAAEE76BC6C1E53D8E92C4 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
+			platformFilter = ios;
 			target = CECDB49A439D8937939D779D /* TravelRadioWatch */;
 			targetProxy = 0750264302FA1C7ABBE24ED2 /* PBXContainerItemProxy */;
 		};
@@ -1005,6 +1006,7 @@
 		};
 		60688BEBE3D1FA6BACCCAB37 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
+			platformFilter = ios;
 			target = 0AE0040449711C748DEE9906 /* TravelRadioWidgets */;
 			targetProxy = AFD4FC1C8887747A04F31D37 /* PBXContainerItemProxy */;
 		};

@@ -127,6 +127,8 @@ struct SettingsView: View {
                     Button("Reset listening stats", role: .destructive) { ListeningStats.shared.reset() }
                 }
                 Section("About") {
+                    Link(destination: AppInfo.supportURL) { Label("Help & support", systemImage: "questionmark.circle") }
+                    Link(destination: AppInfo.privacyURL) { Label("Privacy policy", systemImage: "hand.raised") }
                     #if !APPSTORE
                     Link(destination: UpdateChecker.repoURL) { Label("TravelRadio on GitHub", systemImage: "chevron.left.forwardslash.chevron.right") }
                     #endif

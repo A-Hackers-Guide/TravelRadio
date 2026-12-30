@@ -434,6 +434,8 @@ struct TVSettings: View {
                 }
                 Section("About") {
                     LabeledContent("Version", value: AppInfo.versionString)
+                    LabeledContent("Support", value: "a-hackers-guide.github.io/apps/travelradio")
+                    LabeledContent("Privacy policy", value: "a-hackers-guide.github.io/apps/travelradio/privacy.html")
                     Text("Station facts come from the FCC's public database. Streams come from the community directory at radio-browser.info. Favorites sync with your other devices through iCloud.")
                         .font(.caption).foregroundStyle(.secondary)
                 }

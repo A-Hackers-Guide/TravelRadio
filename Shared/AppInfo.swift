@@ -6,6 +6,9 @@ enum AppInfo {
     static var build: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1" }
     static var versionString: String { "\(version) (\(build))" }
 
+    static let supportURL = URL(string: "https://a-hackers-guide.github.io/apps/travelradio/")!
+    static let privacyURL = URL(string: "https://a-hackers-guide.github.io/apps/travelradio/privacy.html")!
+
     /// True in the App Store build, false in the sideload build.
     static var isStoreBuild: Bool {
         #if APPSTORE
